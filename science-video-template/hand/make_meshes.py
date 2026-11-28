@@ -30,6 +30,9 @@ POSES = {   # name: (script, js argument, replacements, anchor)
     "hook": ("make_pose2.py", "hook", {"SPAN": "520"}, None),
     "pad": ("make_pose2.py", "pad", {"SPAN": "520"}, None),
     "mouse": ("make_pose2.py", "mouse", {"SPAN": "520"}, None),
+    # a raised open hand, wrist straight (chapter 9 video 2: the hand before the mirror, the hand behind the glass);
+    # angles in open.json (make_open.py), anchor = the middle of the palm's surface
+    "open": ("make_open.py", "open", {"PARAMS": json.dumps(json.loads((HERE / "open.json").read_text(encoding="utf-8"))["params"]) if (HERE / "open.json").exists() else "null"}, None),
 }
 EXPORT = r"""
 () => {
