@@ -93,7 +93,8 @@ frameV3 = function (o) {
   _f9c(o);
   const Q = V9C, b = o.tb, list = (o.rays9b || []).slice();
   Q.G.visible = !!b; Q.tor.visible = !!(b && b.torch !== false); Q.spot.visible = false;
-  if (b) {
+  if (b && b.thing === 'none') { Q.plate.visible = Q.hl.visible = Q.plate.userData.disc.visible = Q.paper.visible = false; }   /* the table and walls only */
+  else if (b) {
     Q.plate.visible = Q.hl.visible = Q.plate.userData.disc.visible = b.thing === 'plate'; Q.paper.visible = b.thing === 'paper';
     const a = b.th * Math.PI / 180, R = tbRays(b.th, b.thing), d = [-Math.sin(a), -Math.cos(a), 0];
     if (Q.tor.visible) placeTorch9b(Q.tor, R[2].L, d);
