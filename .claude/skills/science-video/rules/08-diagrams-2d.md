@@ -14,3 +14,10 @@ These ways of showing an idea were taken from the 3brown1blue Manim skill (MIT l
 4. **The set-up stays on screen.** While an explanation builds step by step, the figure it explains stays in view (smaller, to one side); do not jump to an empty card in the middle of an explanation.
 5. **One colour per quantity.** Give each quantity in the video one colour and keep it in every part (light and energy stay yellow, as in 07). List the colours in the plan.
 6. **Dim, do not remove.** When moving on to the next step, dim what is done instead of removing it, so the student can still see where the step came from; remove it only when the scene changes.
+7. **A number on screen agrees with the narration when it is spoken.** A value that counts up (an angle, a distance) reaches its final value before the narration says that value, and an angle's wedge always reaches its ray while its number is shown (my correction, 2026-11-28: in chapter 9 video 2, ৫গ, the caption said "৩০ ডিগ্রি" while the counter still showed ১৯°).
+
+## Lessons (do not repeat)
+
+| What was wrong | Rule for every video |
+|---|---|
+| (Chapter 9 video 2, ৫গ) The angle counted up while the sentence was spoken and showed ১৯° when the narration said ৩০°; the wedge did not yet reach the ray, so the angle looked different from its number. | Finish every count before the narration says its value (find the word's time from the caption timing); the wedge reaches the ray whenever the number is shown. |
