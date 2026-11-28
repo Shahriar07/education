@@ -7,8 +7,8 @@ part('s05_p03', { scene: 5, label: '৫গ', title: "চিত্র ৯.৬ ও
   { c: "এবার টর্চটা কাত করে ধরো।" },
   { c: "আলো যেখানে পড়ে, সেখানে আয়নার ওপর একটা খাড়া রেখা কল্পনা করো। এর নাম অভিলম্ব।" },
   { c: "আসা আলো অভিলম্বের সাথে কোণ করেছে ৩০ ডিগ্রি। এটা আপতন কোণ।" },
-  { c: "ফেরা আলো অভিলম্বের সাথে কত ডিগ্রি কোণ করবে? একটু ভাবো।", d: 5.6 },
-  { c: "এটাও ৩০ ডিগ্রি! এর নাম প্রতিফলন কোণ।" },
+  { c: "ফেরা আলো অভিলম্বের সাথে কত ডিগ্রি কোণ করবে? একটু ভাবো।", d: 4.6 },
+  { c: "দেখো, ফেরা আলোর কোণটাও মাপি: এটাও ৩০ ডিগ্রি! এর নাম প্রতিফলন কোণ।" },
   { c: "তাহলে, আপতন কোণ সমান প্রতিফলন কোণ।" }
 ], function (t, S) {
   const TH = 30, th = TH * ease(S.P(0, 0.1, 0.95));
@@ -24,14 +24,14 @@ part('s05_p03', { scene: 5, label: '৫গ', title: "চিত্র ৯.৬ ও
   /* the diagram, on the same clock */
   const d = fig97({ th, panel: S.P(0, 0, 0.25), inP: 1, outP: 1,
     normal: ease(S.P(1, 0.15, 0.5)), labN: S.P(1, 0.4, 0.55),
-    angI: ease(S.P(2, 0.1, 0.55)), labI: S.P(2, 0.05, 0.2), valI: t >= S.A(2) ? TH * ease(S.P(2, 0.1, 0.55)) : undefined,
+    angI: ease(S.P(2, 0.02, 0.38)), labI: S.P(2, 0, 0.12), valI: t >= S.A(2) ? TH * ease(S.P(2, 0.02, 0.38)) : undefined,
     ask: t >= S.A(3) && t < S.A(4) ? 0.8 + 0.2 * Math.sin((t - S.A(3)) * 5) : 0, labR: t >= S.A(3) ? 1 : 0,
-    angR: ease(S.P(4, 0.05, 0.45)), valR: t >= S.A(4) ? TH * ease(S.P(4, 0.05, 0.45)) : undefined,
+    angR: ease(S.P(4, 0.02, 0.36)), valR: t >= S.A(4) ? TH * ease(S.P(4, 0.02, 0.36)) : undefined,
     eq: [S.P(5, 0.15, 0.3), S.P(5, 0.45, 0.55), S.P(5, 0.65, 0.8)] });
   s += d.svg; u += d.ui;
   /* term cards over the 3D side, after the thing is seen */
   u += termCard('অভিলম্ব', 'Normal', S.P(1, 0.62, 0.75), 1 - S.P(2, 0, 0.12), 530, 700, 0.85);
   u += termCard('আপতন কোণ', 'Angle of incidence', S.P(2, 0.6, 0.72), 1 - S.P(3, 0, 0.12), 530, 700, 0.85);
-  u += termCard('প্রতিফলন কোণ', 'Angle of reflection', S.P(4, 0.5, 0.62), 1 - S.P(5, 0, 0.12), 530, 700, 0.85);
+  u += termCard('প্রতিফলন কোণ', 'Angle of reflection', S.P(4, 0.66, 0.76), 1 - S.P(5, 0, 0.12), 530, 700, 0.85);
   return { gl: true, svg: s, ui: u };
 });
