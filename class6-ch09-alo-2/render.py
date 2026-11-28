@@ -9,6 +9,7 @@
   python render.py phone <part:t> [...]       frames shrunk to phone size (640x360), tiled -> out/phone.png
   python render.py p360 <part:t> [...]        the same frames after a 400 kbps 360p H.264 encode (YouTube on mobile data) -> out/p360.png
   python render.py chunks [MB]                whole parts grouped into out/send/ pieces of at most 30 MB
+  python render.py up1440                     out/video_1440.mp4: the joined video scaled to 2560x1440 for upload
 
 Run with the project venv:  ..\\.venv\\Scripts\\python.exe render.py ...
 """
@@ -44,8 +45,8 @@ def frames(part):
     return int(round(part["dur"] * FPS))
 
 
-SCENES = {1: "হুক ও শিরোনাম", 2: "আলো কী", 3: "আলো কোন পথে চলে", 4: "আমরা কীভাবে দেখি", 5: "বইয়ের চিত্র চলমান",
-          6: "কেন দেখি", 7: "চারপাশে", 8: "নিজে করো", 9: "রিক্যাপ ও পরের ভিডিও"}
+SCENES = {1: "হুক ও শিরোনাম", 2: "প্রতিফলন ও শোষণ", 3: "প্রতিফলনের নিয়ম", 4: "দর্পণে প্রতিবিম্ব", 5: "বইয়ের চিত্র চলমান",
+          6: "কেন এমন হয়", 7: "চারপাশে", 8: "নিজে করো", 9: "রিক্যাপ ও পরের ভিডিও"}
 
 
 def script():
@@ -172,6 +173,13 @@ def main():
         return chunks(float(sys.argv[2]) if len(sys.argv) > 2 else 30.0)   # MiB, the same unit as the 30 MiB send limit
     if mode == "script":
         return script()
+    if mode == "up1440":
+        # the upload copy (rule 10, 2026-11-28): the joined 1080p video scaled to 2560x1440, so YouTube gives it a better
+        # encode and text stays sharp at lower qualities; the clips stay 1080p
+        subprocess.check_call([FFMPEG, "-y", "-loglevel", "error", "-i", "video.mp4", "-vf", "scale=2560:1440:flags=lanczos,format=yuv420p",
+                               "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-r", str(FPS), "-an", "video_1440.mp4"], cwd=OUT)
+        print("wrote video_1440.mp4", round((OUT / "video_1440.mp4").stat().st_size / 2**20, 1), "MiB")
+        return
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME, args=["--allow-file-access-from-files", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader", "--hide-scrollbars"])
         pg = b.new_page(viewport={"width": 1920, "height": 1080})
