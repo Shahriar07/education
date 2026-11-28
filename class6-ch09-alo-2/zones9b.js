@@ -113,6 +113,7 @@ const C9B = {
   /* fig 9.6: the room seen from its open front, a little raised, the mirror, your hand and the ceiling spot in the left part
      of the picture (the right part holds the fig 9.7 diagram) */
   fmSide: () => ({ pos: [FM.X + 1.38, 1.26, 1.85], look: [FM.X + 1.38, 1.26, -1.0], fov: 68 }),   // 2.8 m of room height in about 785 px, the scene centred at x ≈ 520 px
+  fmMid: () => ({ pos: [FM.X - 0.45, 1.35, 1.75], look: [FM.X - 0.3, 1.3, -1.0], fov: 60 }),   // the room alone, the mirror a little left of centre
   fmWide: () => ({ pos: [FM.X + 0.2, 1.6, 2.6], look: [FM.X - 0.1, 1.3, -1.0], fov: 60 }),
 };
 

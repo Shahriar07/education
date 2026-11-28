@@ -229,9 +229,9 @@ buildV3 = function (k) {
       const lens = new THREE.Mesh(new THREE.CircleGeometry(0.024, 24), new THREE.MeshBasicMaterial({ color: '#fffbe6' })); lens.rotation.y = Math.PI / 2; lens.position.x = 0.1305; tor.add(lens); box(0.02, 0.006, 0.012, mat('#c0392b'), 0, 0.017, 0, tor, false); }
     const torL = new THREE.SpotLight('#fff4d6', 0, 6, 7 * Math.PI / 180, 0.35, 1.2); torL.position.set(0.13, 0, 0); tor.add(torL); const torT = new THREE.Object3D(); torT.position.set(1, 0, 0); tor.add(torT); torL.target = torT; torL.castShadow = true; torL.shadow.mapSize.set(1024, 1024);
     const mir = new THREE.Group(); S0.add(mir);
-    { box(0.004, 0.13, 0.16, mat('#5d4a32'), -0.003, 0.0, 0, mir); const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.12), new THREE.MeshStandardMaterial({ color: '#dfe9ee', roughness: 0.02, metalness: 1 })); gl.rotation.y = Math.PI / 2; gl.position.x = 0.0005; mir.add(gl); box(0.05, 0.01, 0.06, mat('#5d4a32'), -0.02, -0.07, 0, mir); }
+    { box(0.004, 0.13, 0.16, mat('#5d4a32'), -0.003, 0.0, 0, mir); const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.12), new THREE.MeshStandardMaterial({ color: '#dfe9ee', roughness: 0.02, metalness: 1, emissive: '#6d7f8a', emissiveIntensity: 0.55 })); gl.rotation.y = Math.PI / 2; gl.position.x = 0.0005; mir.add(gl); /* video 2: a faint silver sheen, so the mirror reads as a mirror in the dark room */ box(0.05, 0.01, 0.06, mat('#5d4a32'), -0.02, -0.07, 0, mir); }
     const paper = new THREE.Group(); S0.add(paper);
-    { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.13), new THREE.MeshStandardMaterial({ color: '#f7f5ee', roughness: 1, side: THREE.DoubleSide })); q.rotation.y = Math.PI / 2; paper.add(q); box(0.05, 0.01, 0.06, mat('#5d4a32'), -0.02, -0.07, 0, paper); }
+    { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.13), new THREE.MeshStandardMaterial({ color: '#f7f5ee', roughness: 1, side: THREE.DoubleSide, emissive: '#fff1cf', emissiveIntensity: 0 })); q.rotation.y = Math.PI / 2; paper.add(q); paper.userData.sheet = q; box(0.05, 0.01, 0.06, mat('#5d4a32'), -0.02, -0.07, 0, paper); }
     const spot = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ map: glowTex('rgba(255,250,225,0.95)', 'rgba(255,240,200,0.55)', 'rgba(255,230,180,0)'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); S0.add(spot);
     const stCandle = mkCandle(S0, 0.135, 0.11, 0.013); stCandle.G.position.set(ST.CANDLE.x, T, ST.CANDLE.z);
     Object.assign(stParts, { outM, texDay, texNight, curtains, bulbM, bulbGlow, bulbL, deskThings, food, ball, sb, frontM, tape, lid, pebble, tor, torL, mir, paper, spot, stCandle, chair });
@@ -411,7 +411,7 @@ frameV3 = function (o) {
     P.tor.visible = !!s.torch; P.torL.intensity = s.torch ? 2.2 * (s.torch.on === undefined ? 1 : s.torch.on) : 0;
     if (s.torch) { P.tor.position.set(s.torch.x, ST.top + 0.026, s.torch.z); P.tor.rotation.set(0, -(s.torch.yaw || 0) * Math.PI / 180, 0); }
     P.mir.visible = !!s.mirror; if (s.mirror) { P.mir.position.set(s.mirror.x, ST.top + 0.075, s.mirror.z); P.mir.rotation.set(0, -(s.mirror.yaw || 0) * Math.PI / 180, 0); }
-    P.paper.visible = !!s.paper; if (s.paper) { P.paper.position.set(s.paper.x, ST.top + 0.075, s.paper.z); P.paper.rotation.set(0, -(s.paper.yaw || 0) * Math.PI / 180, 0); }
+    P.paper.visible = !!s.paper; if (s.paper) { P.paper.userData.sheet.material.emissiveIntensity = s.paper.black ? 0 : 0.85 * (s.paper.glow || 0); P.paper.userData.sheet.material.color.set(s.paper.black ? '#141414' : '#f7f5ee');   /* video 2: black cloth in the same place */ P.paper.position.set(s.paper.x, ST.top + 0.075, s.paper.z); P.paper.rotation.set(0, -(s.paper.yaw || 0) * Math.PI / 180, 0); }
     P.spot.visible = !!s.spot; if (s.spot) { P.spot.position.set(s.spot.p[0] - ST.X, s.spot.p[1], s.spot.p[2]); P.spot.lookAt(s.spot.p[0] + s.spot.n[0], s.spot.p[1] + s.spot.n[1], s.spot.p[2] + s.spot.n[2]); P.spot.scale.set(s.spot.r, s.spot.ry || s.spot.r, 1); P.spot.material.opacity = s.spot.o === undefined ? 1 : s.spot.o; }
   }
   /* ROOF: o.roof = {sunEl (deg above the horizon), night, moonEl} */
