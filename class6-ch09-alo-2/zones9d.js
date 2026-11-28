@@ -37,9 +37,9 @@ function vyRay(tilt) {
   const k = (VY.WALL_Z - VY.M[2]) / r[2], W = VY.M.map((v, i) => v + r[i] * k);
   return { d, n, r, W, dist: k };
 }
-const CT = { X: 10500, FL: 3.0, WIN: { x0: -0.8, x1: 0.8, y0: 3.9, y1: 5.1 }, DEPTH: 4.2, GLASS: { x: 0.0, y: 12, z: -12 } };
+const CT = { X: 10500, FL: 3.0, WIN: { x0: -0.8, x1: 0.8, y0: 3.9, y1: 5.1 }, DEPTH: 6.0, GLASS: { x: 0.0, y: 12, z: -12 } };
 function ctRay(e, dx = 0) {
-  const a = e * Math.PI / 180, d = [0.12, -Math.sin(a), -Math.cos(a)], dl = Math.hypot(...d), dd = d.map(v => v / dl);
+  const a = e * Math.PI / 180, d = [0, -Math.sin(a), -Math.cos(a)],   /* the sun straight behind your building, so the reflected light comes back through your window */ dl = Math.hypot(...d), dd = d.map(v => v / dl);
   const r = [dd[0], dd[1], -dd[2]];                                                    // glass n = +z
   const G = [CT.X + CT.GLASS.x + dx, CT.GLASS.y, CT.GLASS.z], kW = (0 - G[2]) / r[2], Wp = G.map((v, i) => v + r[i] * kW);
   const kF = (CT.FL - G[1]) / r[1], Fp = G.map((v, i) => v + r[i] * kF);
@@ -69,9 +69,12 @@ buildV3 = function (k) {
   const sunSpot = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: '#fff7d6', transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(sunSpot); sunSpot.visible = false;
   /* ---- CT: your room and the glass building across the street ---- */
   const C = new THREE.Group(); C.position.set(CT.X, 0, 0); scene.add(C); C.visible = false;
-  const wallM = new THREE.MeshStandardMaterial({ color: '#e7dfcf', roughness: 0.95 }), Wn = CT.WIN;
-  box(6, 0.12, CT.DEPTH, new THREE.MeshStandardMaterial({ color: '#c8b8a0', roughness: 0.8 }), 0, CT.FL - 0.06, CT.DEPTH / 2, C);          // floor (tiles)
-  box(6, 0.12, CT.DEPTH, wallM, 0, CT.FL + 2.9, CT.DEPTH / 2, C);                                                                        // ceiling
+  const wallT = canvasTex(512, 512, c => { c.fillStyle = '#cfe0d2'; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 2500; i++) { c.fillStyle = `rgba(${rnd() < 0.5 ? '90,120,100' : '255,255,250'},${0.03 + rnd() * 0.05})`; c.fillRect(rnd() * 512, rnd() * 512, 2 + rnd() * 3, 2 + rnd() * 3); } });
+  const wallM = new THREE.MeshStandardMaterial({ map: wallT, roughness: 0.95 }), Wn = CT.WIN;   /* pale green painted walls */
+  const tileT = canvasTex(512, 512, c => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = (i + j) % 2 ? '#d8cbb4' : '#a9876a'; c.fillRect(i * 128, j * 128, 128, 128); } c.strokeStyle = '#6e5a46'; c.lineWidth = 3; for (let k = 0; k <= 512; k += 128) { c.beginPath(); c.moveTo(k, 0); c.lineTo(k, 512); c.stroke(); c.beginPath(); c.moveTo(0, k); c.lineTo(512, k); c.stroke(); } });
+  tileT.wrapS = tileT.wrapT = THREE.RepeatWrapping; tileT.repeat.set(6, 4);   /* the floor: 25 cm tiles in two colours, unlike the walls */
+  box(6, 0.12, CT.DEPTH, new THREE.MeshStandardMaterial({ map: tileT, roughness: 0.7 }), 0, CT.FL - 0.06, CT.DEPTH / 2, C);          // floor (tiles)
+  box(6, 0.12, CT.DEPTH, new THREE.MeshStandardMaterial({ color: '#f2efe8' }), 0, CT.FL + 2.9, CT.DEPTH / 2, C);                       // ceiling
   box(6, Wn.y0 - CT.FL, 0.2, wallM, 0, (Wn.y0 + CT.FL) / 2, -0.1, C);                                                                    // the window wall, below,
   box(6, CT.FL + 2.9 - Wn.y1, 0.2, wallM, 0, (Wn.y1 + CT.FL + 2.9) / 2, -0.1, C);                                                       // above,
   box(3 + Wn.x0, Wn.y1 - Wn.y0, 0.2, wallM, (-3 + Wn.x0) / 2, (Wn.y0 + Wn.y1) / 2, -0.1, C); box(3 - Wn.x1, Wn.y1 - Wn.y0, 0.2, wallM, (3 + Wn.x1) / 2, (Wn.y0 + Wn.y1) / 2, -0.1, C);   // and beside the opening
@@ -105,6 +108,6 @@ frameV3 = function (o) {
 const C9D = {
   wall: () => ({ pos: [WL.X - 1.1, 3.1, 2.9], look: [WL.X + 0.25, 0.75, 0.75], fov: 46 }),                  // raised three-quarter view from the front left, as fig 9.5; high enough for the angles on the ground to read
   yard: () => ({ pos: [840 - 0.5, 1.6, -3.55], look: [840 - 1.75, 1.25, -6.0], fov: 58 }),                    // behind your shoulder, past the clothesline: the mirror and the house wall
-  room: () => ({ pos: [CT.X - 2.35, CT.FL + 2.15, 3.85], look: [CT.X + 0.35, CT.FL + 0.55, 1.0], fov: 66 }),   // from the back corner: the window, the rays and the floor
+  room: () => ({ pos: [CT.X + 0.25, CT.FL + 2.3, 5.8], look: [CT.X, CT.FL + 0.6, 0.6], fov: 58 }),   // from the middle of the back: the whole window wall, the rays and the floor
   street: () => ({ pos: [CT.X + 4.5, 1.7, -4.2], look: [CT.X - 0.3, 9.5, -12], fov: 58 }),                  // on the street, looking up at the glass building
 };
