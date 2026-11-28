@@ -49,7 +49,10 @@ function mkTorch9b(cyl, box, mat, parent) {
 /* place a torch so that its lens centre is at L and it points along d */
 function placeTorch9b(tor, L, d) { const dv = new THREE.Vector3(...d).normalize(); tor.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dv); tor.position.set(L[0] - dv.x * 0.1305, L[1] - dv.y * 0.1305, L[2] - dv.z * 0.1305); }
 /* the right hand holding a torch whose lens is at L and points along d: a grip round the body, the forearm towards the shoulder */
-function torchHand(L, d, shoulder) { return { n: 'gripX', at: L.map((v, i) => v - d[i] * 0.12), rod: d, toward: shoulder }; }   /* gripX: the forearm runs along the torch, as a torch is really held */
+/* gripX: the forearm runs along the torch, as a torch is really held: the rod points from the lens to the tail, so the
+   tail and the arm are on the same side and the light goes out the other way (the user's photo, 2026-11-28); the forearm
+   is aimed at a point 0.9 m behind the torch along its axis and a little lower */
+function torchHand(L, d) { const back = L.map((v, i) => v - d[i] * 0.9 - (i === 1 ? 0.12 : 0)); return { n: 'gripT', at: L.map((v, i) => v - d[i] * 0.15), rod: d.map(v => -v), toward: back }; }
 
 let V9C = null;
 const _b9c = buildV3, _f9c = frameV3;

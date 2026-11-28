@@ -9,7 +9,7 @@ part('s02_p03', { scene: 2, label: '২গ', title: "চিত্র ৯.৪ক:
 ], function (t, S) {
   const th = 50, a = th * Math.PI / 180, d = [-Math.sin(a), -Math.cos(a), 0];
   const R0 = tbRays(th, 'plate');
-  const P = W3.frame({ cam: C9C.side(), t, dim: 0.6, sunK: 0, bg: '#0b0e16', tb: { thing: 'plate', th, rays: ease(S.P(0, 0.55, 0.95)), out: ease(S.P(1, 0.35, 0.75)) }, hands: [torchHand(R0[2].L, d, SHOULDER4())] });
+  const P = W3.frame({ cam: C9C.side(), t, dim: 0.6, sunK: 0, bg: '#0b0e16', tb: { thing: 'plate', th, rays: ease(S.P(0, 0.55, 0.95)), out: ease(S.P(1, 0.35, 0.75)) }, hands: [torchHand(R0[2].L, d)] });
   let s = '', u = '';
   u += `<div class="abs" style="left:50px;top:150px;opacity:${S.P(0, 0, 0.2).toFixed(2)}"><span class="fig">চিত্র ৯.৪ক</span></div>`;
   { const [x, y] = P(TB.X + 0.09, TB.TOP, TB.PLATE.z + 0.16); u += lab(x - 420, y - 10, 'নতুন স্টিলের থালা', 'name', S.P(0, 0.2, 0.35)); }

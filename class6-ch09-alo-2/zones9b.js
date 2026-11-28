@@ -106,8 +106,7 @@ frameV3 = function (o) {
 
 /* your right hand holding the torch: a power grip round the body, 4 cm behind its middle, the forearm towards your shoulder */
 function fmHand(th) {
-  const R = fmRay(th), at = R.L.map((v, i) => v - R.d[i] * 0.125);
-  return { n: 'grip', at, rod: R.d, toward: fmPt(...FM.SHOULDER) };
+  const R = fmRay(th); return torchHand(R.L, R.d);   /* zones9c.js: the tail and the arm on the same side */
 }
 const C9B = {
   /* fig 9.6: the room seen from its open front, a little raised, the mirror, your hand and the ceiling spot in the left part

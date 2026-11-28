@@ -9,7 +9,7 @@ part('s02_p04', { scene: 2, label: '২ঘ', last: true, title: "চিত্র
 ], function (t, S) {
   const th = 50, a = th * Math.PI / 180, d = [-Math.sin(a), -Math.cos(a), 0];
   const R0 = tbRays(th, 'paper');
-  const P = W3.frame({ cam: C9C.side(), t, dim: 0.6, sunK: 0, bg: '#0b0e16', tb: { thing: 'paper', th, rays: ease(S.P(0, 0.5, 0.95)), out: ease(S.P(1, 0.35, 0.75)) }, hands: [torchHand(R0[2].L, d, SHOULDER4())] });
+  const P = W3.frame({ cam: C9C.side(), t, dim: 0.6, sunK: 0, bg: '#0b0e16', tb: { thing: 'paper', th, rays: ease(S.P(0, 0.5, 0.95)), out: ease(S.P(1, 0.35, 0.75)) }, hands: [torchHand(R0[2].L, d)] });
   let s = '', u = '';
   u += `<div class="abs" style="left:50px;top:150px;opacity:${S.P(0, 0, 0.2).toFixed(2)}"><span class="fig">চিত্র ৯.৪খ</span></div>`;
   { const [x, y] = P(TB.X + 0.06, TB.TOP, TB.PAPER.z + 0.12); u += lab(x - 360, y - 10, 'কোঁচকানো কাগজ', 'name', S.P(0, 0.2, 0.35)); }
