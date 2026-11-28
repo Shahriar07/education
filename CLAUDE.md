@@ -12,7 +12,7 @@ This project lives on two computers, each with a clone of the same git repositor
 |---|---|---|
 | Project root | `D:\Personal\Self-Study\education\education` (moved here from `C:\Users\h.m.shahriar\Downloads\goti` on 2026-11-18) | `D:\Projects\AI-educational-video\education` (cloned 2026-11-25) |
 | Class six science book | `Science_compressed.pdf` in the root | `C:\Users\H M Shahriar\Downloads\books\Science_compressed-6.pdf` (the path contains spaces: always quote it). The same folder has the class 7, class 8 and class 9-10 books |
-| Python environment | `.venv` in the root | Not created yet: follow "Setting up on a new computer" in `README.md` before the first render |
+| Python environment | `.venv` in the root | `.venv` in the root (set up 2026-11-26; chapter 9 video 1 was rendered with it) |
 | Used for | Chapters 10 and 11 | Chapter 9 (the first videos), review and backup |
 
 - `C:\Users\H M Shahriar\Downloads\books` on the home PC is where chapter 9 was first built (`class6-ch09-alo\`, using `template\`). Its source is now in this repository as `class6-ch09-alo\`. Read the textbooks there, but do not build in that folder.
