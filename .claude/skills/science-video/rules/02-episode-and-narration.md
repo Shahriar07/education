@@ -28,6 +28,7 @@ The book's নমুনা প্রশ্ন get hints only, no answers, so stu
 - About 1,100 to 1,200 Bangla words in total, at roughly 2 words per second.
 - Every new term is introduced once, slowly, with a term card showing the Bangla word and the English word below it. Use the textbook's own Bangla terms.
 - Use examples that both village and city students know: tin roof, pond, clay pot, clothesline, rickshaw, bus window, mango, load-shedding. Avoid examples that need expensive items.
+- The videos are for Bangladeshi students (my rule, 2026-11-28). Use what they really have at home and see around them: a mobile phone's flashlight or a rechargeable light rather than only a torch, a taped tennis ball from street cricket, a steel থালা, a dressing-table mirror, a shoe box or biscuit box rather than a milk carton.
 
 ## Teaching checks (added 2026-11-28, from the review of the 3brown1blue skill)
 
