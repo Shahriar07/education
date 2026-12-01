@@ -26,6 +26,8 @@ The book's নমুনা প্রশ্ন get hints only, no answers, so stu
 - Friendly storyteller tone, not a classroom lecture. Short sentences. Standard Bangla (চলিত).
 - Put the student inside each situation ("ধরো, তুমি ..."), and ask real questions with a pause before answering.
 - About 1,100 to 1,200 Bangla words in total, at roughly 2 words per second.
+- The narration never cites the textbook: no "বই বলে", "বইয়ে বলা হয়েছে", "বইয়ের চিত্র", "বইয়ের কাজ", and no figure or activity numbers ("চিত্র ৯.৫", "চিত্র ৯.৬-এর কাজ") spoken. The idea, the example or the experiment is simply told and shown ("এসো, একটা পরীক্ষা করি"). On-screen text follows the same rule (a banner says "করে দেখি" or "দলের কাজ", not "বইয়ের কাজ"; a label says "সংজ্ঞা", not "বইয়ের সংজ্ঞা"); only the figure number may stay on screen as a silent tag, so a student with the book can find the page (my rule, 2026-12-01: "amra video te bolbo na je 'boi bole' ... era sudhu video ta dekhe bisoygulo bujhte cay").
+- The narration never says "হুক" or talks about the video's own parts and plan; those are our working words, and the viewer does not know them (my rule, 2026-12-01: "huk somporke audience jane na"). When a later scene answers the opening puzzle, it asks the puzzle again in full, with the same objects back on screen ("তাহলে আয়নায় টর্চ ফেললে দেয়ালে উজ্জ্বল দাগ পড়ে কেন?"), so the answer makes sense without remembering the opening.
 - Every new term is introduced once, slowly, with a term card showing the Bangla word and the English word below it. Use the textbook's own Bangla terms.
 - Use examples that both village and city students know: tin roof, pond, clay pot, clothesline, rickshaw, bus window, mango, load-shedding. Avoid examples that need expensive items.
 - The videos are for Bangladeshi students (my rule, 2026-11-28). Use what they really have at home and see around them: a mobile phone's flashlight or a rechargeable light rather than only a torch, a taped tennis ball from street cricket, a steel থালা, a dressing-table mirror, a shoe box or biscuit box rather than a milk carton.
@@ -39,3 +41,10 @@ Check the plan and the script against these before sending them:
 - The student guesses the next step: in a worked example or a figure built step by step, ask what comes next, pause, then show it. The student should feel they could have found it themselves.
 - The wrong belief is shown, not only told: in scene 4, first let the wrong idea play out on screen and fail (red cross), then show the right one with the same objects (green tick).
 - One worked case with the book's own numbers comes before the general rule in words.
+
+## Lessons (do not repeat)
+
+| What was wrong | Rule for every video |
+|---|---|
+| (Chapter 9 video 2, ২গ, ২ঘ, ৩ক, ৫ক, ৫খ, ৫ঙ, ৬খ, ৬গ, ৭খ) The narration said "বই বলে", "বইয়ের চিত্র ৯.৫ দেখো", "এবার চিত্র ৯.৬-এর কাজ" (2026-12-01). | The narration never cites the book or its figure and activity numbers; it just tells and shows. A silent figure tag on screen is enough. |
+| (Chapter 9 video 2, ২ঘ, ৬ঙ) The narration said "হুকের সাদা কাগজ", "এবার হুকের উত্তর"; the viewer does not know what the hook is (2026-12-01). | Never say "হুক" or name the video's own parts. Ask the opening puzzle again in full when answering it. |
