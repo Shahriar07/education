@@ -23,6 +23,7 @@ These caught problems before and must be done every time:
 - [ ] Every hand does an action that is shown, is a 3D mesh at true scale, and a person's two hands are a right hand and its mirror image.
 - [ ] The video is made of separate parts of 10 to 30 seconds, and the parts list is included.
 - [ ] Bangla text renders correctly, and captions do not cover anything important.
+- [ ] The narration never cites the book ("বই বলে", "বইয়ের চিত্র", spoken figure or activity numbers) and never says "হুক"; an answer to the opening puzzle asks the puzzle again in full.
 - [ ] Title, chip and term cards follow the fixed format.
 - [ ] Every "who sees what" is filmed from that person's eyes, after one outside view of who is where.
 - [ ] Every moving thing stays in view for its whole sentence, including near the end of each part.

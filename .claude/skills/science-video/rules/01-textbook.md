@@ -28,7 +28,7 @@ The main purpose of the series is to show, as animation, what the textbook can o
 ## Changes from the textbook
 
 - A textbook person may be moved to another place to fit a scene (Anusheh at the bus stand was), but list every such change in the plan and in the delivery note for approval.
-- A rickshaw or a cycle cannot be shown without drawing its rider. Use a closed vehicle (car, bus, train with dark windows), say in the narration what the book uses, and ask for approval in the plan.
+- A rickshaw or a cycle cannot be shown without drawing its rider. Use a closed vehicle (car, bus, train with dark windows) and ask for approval in the plan. The narration does not say what the book uses (rule of 2026-12-01 in 02-episode-and-narration.md: the narration never cites the book); the change is listed in the plan and the delivery note.
 - Every change from the textbook (a person moved, an object replaced or left out) is listed in the plan and in the delivery note, and is approved by me.
 
 ## Lessons (do not repeat)
@@ -37,4 +37,4 @@ The main purpose of the series is to show, as animation, what the textbook can o
 |---|---|
 | Electrons and waves were used to explain light for class six. | Stay inside the textbook for that class. |
 | (Motion video) A textbook person (Anusheh at the bus stand) was moved to another place to fit a scene. | Allowed, but list every such change in the plan and in the delivery note for approval. |
-| (Motion video) A rickshaw and a cycle could not be shown without their riders. | Use a closed vehicle, say in the narration what the book uses, and get approval in the plan. |
+| (Motion video) A rickshaw and a cycle could not be shown without their riders. | Use a closed vehicle and get approval in the plan. (Chapter 10 said in the narration what the book uses; from 2026-12-01 the narration never cites the book.) |
