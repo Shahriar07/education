@@ -14,6 +14,11 @@ The main purpose of the series is to show, as animation, what the textbook can o
 - In the plan, include a table: textbook figure or activity number, what it shows, which scene animates it. A figure may be left out only if I approve it.
 - If you cannot read the textbook pages, say so and ask me to attach them. Do not guess what the figures contain.
 
+## Every equation and rule of the book, in the book's own form
+
+- Every equation, rule and definition the chapter states (a নীতি, a সূত্র, a boxed or displayed formula) is shown in the video in the book's own form and words, built term by term (08-diagrams-2d.md, pattern 2), with numbers from the picture that make both sides equal. When the book writes it two ways ("নিম্নোক্তভাবেও বোঝা যায়"), both forms are shown, and the step from one to the other is shown, not skipped. Anything a later part uses (a hint, a worked example, a recap) must have been shown first (my correction, 2026-12-02: "etai to ei chapter er main part. eta keno thikvabe dekhano hoy ni").
+- The brief lists every such equation with its page, and the plan says which part shows each form.
+
 ## Stay inside the textbook for that class
 
 - Teach only what the textbook chapter for that class teaches, at the depth it teaches it, using its terms and definitions.
@@ -36,5 +41,6 @@ The main purpose of the series is to show, as animation, what the textbook can o
 | What was wrong | Rule for every video |
 |---|---|
 | Electrons and waves were used to explain light for class six. | Stay inside the textbook for that class. |
+| (Chapter 11 video 2, ২ঘ) The chapter's main equation was shown only as বল × বলবাহু = ভার × ভারবাহু on one card for one sentence; the book's second form, ভার/বল = বলবাহুর দৈর্ঘ্য/ভারবাহুর দৈর্ঘ্য (p. 96), was left out of the plan, yet ৩ঙ and the ৯খ hint used it (2026-12-02). | Every equation of the book, in the book's form and words, both forms when there are two, built term by term with numbers; the brief lists them and the plan places each one. |
 | (Motion video) A textbook person (Anusheh at the bus stand) was moved to another place to fit a scene. | Allowed, but list every such change in the plan and in the delivery note for approval. |
 | (Motion video) A rickshaw and a cycle could not be shown without their riders. | Use a closed vehicle and get approval in the plan. (Chapter 10 said in the narration what the book uses; from 2026-12-01 the narration never cites the book.) |

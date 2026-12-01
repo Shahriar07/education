@@ -15,6 +15,8 @@ These caught problems before and must be done every time:
 
 - [ ] Every figure and activity of the topic in the textbook is animated, or its omission was approved.
 - [ ] Nothing is taught that is beyond the textbook for this class, unless approved.
+- [ ] Every equation, rule and definition of the chapter is shown in the book's own form and words (both forms when the book gives two), built term by term with numbers; nothing a later part uses is skipped.
+- [ ] Each quantity has its own colour (light green, pink, red, blue), the same in its arrow or bar, its label and its formula term, in every part.
 - [ ] Every angle, path, speed and force is calculated, and on-screen numbers agree with the motion.
 - [ ] Light direction, shadows and lit sides agree in every frame; day and night sides are correct in space scenes.
 - [ ] Every real object looks like the real thing.
