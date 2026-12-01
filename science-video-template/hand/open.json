@@ -1,0 +1,48 @@
+{
+ "params": {
+  "ai": 6,
+  "am": 1,
+  "ar": -4,
+  "al": -10,
+  "ta": 46,
+  "tb": -3,
+  "tc": 17,
+  "tf": 2,
+  "tf2": 4,
+  "f1": -4,
+  "f2": 5,
+  "ext": 0,
+  "dev": 0,
+  "palms": 0.92,
+  "palmt": 5.75,
+  "palmu": 98.3,
+  "palmv": 207.14,
+  "backs": 0.82,
+  "backt": 4.25,
+  "backu": 271.25,
+  "backv": 195.5
+ },
+ "iouBlocks": {
+  "palm": 0.7691873589164786,
+  "back": 0.7230652503793626
+ },
+ "iouSkin": {
+  "palm": 0.7569540343262972,
+  "back": 0.7001918952477706
+ },
+ "box": {
+  "palm": [
+   15,
+   40,
+   190,
+   258
+  ],
+  "back": [
+   200,
+   40,
+   372,
+   258
+  ]
+ },
+ "fitted": "2026-11-28: the push pose's fingers and thumb, wrist straight, chosen by the user beside the photo (raised right palm, left back); outlines checked"
+}

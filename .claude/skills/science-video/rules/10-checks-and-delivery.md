@@ -8,7 +8,7 @@ These caught problems before and must be done every time:
 
 1. Stills of every part before the full render: 2 to 4 frames per part, tiled into one sheet (`render.py stills`).
 2. A close look at every sign, shop and labelled object, and at every real object by itself.
-3. A phone-size sheet (`render.py phone`, 640x360 per frame) in which every word must be readable, the chip included.
+3. A phone-size sheet (`render.py phone`, 640x360 per frame) in which every word must be readable, the chip included. Then the same frames encoded as a 640x360 H.264 clip at a low bitrate (about 400 kbps, like YouTube's 360p) and looked at again: every label, angle number and thin line must still read (my rule, 2026-11-28: most students watch on a phone at 360p).
 4. After joining, one frame per part taken from the joined video near the end of each part.
 
 ## Checklist before sending
@@ -27,13 +27,14 @@ These caught problems before and must be done every time:
 - [ ] Every "who sees what" is filmed from that person's eyes, after one outside view of who is where.
 - [ ] Every moving thing stays in view for its whole sentence, including near the end of each part.
 - [ ] Every change from the textbook (a person moved, an object replaced or left out) is listed in the delivery note and was approved.
-- [ ] Every word on screen is readable in frames shrunk to phone size (640x360), the chip included.
+- [ ] Every word on screen is readable in frames shrunk to phone size (640x360), the chip included, and still readable after a low-bitrate 360p encode.
+- [ ] Diagram labels are at least 56 px and their lines at least 6 px; nothing important sits at the top or bottom edge of the frame.
 - [ ] Every sign, shop and labelled object shows what it says (a fruit shop shows fruit).
 
 ## What to deliver
 
 1. The script as a doc: a details table (title, textbook reference, length, narration style, visual rule), the table of textbook figures and where each is animated, then every scene and part with an "On screen" paragraph and the Bangla narration, then recording notes and a glossary (Bangla term, English, first used in which part).
-2. The full video as one MP4, and the separate clip for every part.
+2. The full video as one MP4, and the separate clip for every part. Also an upload copy of the full video scaled to 2560x1440 (`video_1440.mp4`, scaled from the joined 1080p video): YouTube generally gives 1440p uploads a better encode, so text stays sharper when students watch at lower qualities (my rule, 2026-11-28). The clips stay 1080p.
 3. The parts list (scene, part, start time, length, description, file name).
 4. An `.srt` file with every caption and its timing.
 5. A short note with: the physics calculations used, anything you could not verify against the textbook, and which parts you checked frame by frame (template: `templates/delivery-note.md`).

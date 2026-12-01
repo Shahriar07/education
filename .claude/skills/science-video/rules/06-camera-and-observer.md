@@ -10,6 +10,7 @@ Read at: stage 2 (the plan picks the views), stage 4 (placing every camera), sta
 - 3D is always preferred (my rule, 2026-11-18): it helps students see the content. Everything with real objects or places is built in 3D: experiments, activities, textbook figures that show objects (a box, a slope, a fan, a ruler, a pebble on a thread), rooms, yards and streets. Keep the textbook figure's arrangement and viewing angle by putting the 3D camera at that angle (a side view at eye level is a 3D camera at eye level); when depth helps, as with a swing, use a slightly raised three-quarter view. Only diagrams (paths, arrows, number lines), term cards, title, recap and question cards, and space scenes stay 2D.
 - Things whose motion needs depth to be understood (a swing, anything moving towards or away from us) are shown in 3D from a raised three-quarter view, not as a flat side view.
 - After choosing a camera spot, look at a frame and move the camera if a nearby object blocks the view.
+- Inside a room, film from the middle of the back wall towards the thing shown, so the walls are seen whole; a camera in a corner shows wall edges cutting across the frame and empty gaps that explain nothing (my correction, 2026-11-28).
 
 ## Showing what an observer sees (every video, approved 2026-11-17)
 
@@ -42,3 +43,4 @@ Read at: stage 2 (the plan picks the views), stage 4 (placing every camera), sta
 | (Motion video) A lamp post stood right in front of the balcony camera. | After choosing a camera spot, look at a frame and move the camera if a nearby object blocks the view. |
 | (Motion video) When narration was added, a part got longer and the bus drove off the screen before the end. | After any narration change, check a frame near the end of every changed part. |
 | (Motion video) A flat side view of the village swing was hard to read, and I asked for 3D from a raised angle (2026-11-18). | Things whose motion needs depth to be understood are shown in 3D from a raised three-quarter view, not as a flat side view. |
+| (Chapter 9 video 2, ৩ঘ) A room filmed from a corner showed wall edges and empty gaps at the side (2026-11-28). | Film a room from the middle of the back, so its walls are seen whole. |

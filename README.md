@@ -34,7 +34,8 @@ Both are clones of this repository. Pull `main` before starting, work on a branc
 | [`class6-ch10-goti-3/`](class6-ch10-goti-3/) | দূরত্ব ও সরণ, দ্রুতি ও বেগ | অধ্যায় ১০, পাঠ ৯-১২ | 30 | 9:21 | Finished |
 | [`class6-ch11-bol-1/`](class6-ch11-bol-1/) | বল ও সরল যন্ত্র কী | অধ্যায় ১১, পাঠ ১-৩ | 35 | 9:49 | Finished |
 | [`class6-ch11-bol-2/`](class6-ch11-bol-2/) | লিভার, হেলানো তল, কপিকল ও মানবদেহ | অধ্যায় ১১, পাঠ ৪-১২ | 36 | 11:25 | Finished |
-| [`class6-ch09-alo-1/`](class6-ch09-alo-1/) | আলো কীভাবে চলে ও আমরা কীভাবে দেখি | অধ্যায় ৯, পাঠ ১-৩ | 32 | 9:29 | Finished; replaces `class6-ch09-alo/`. Chapter 9 video 2 (পাঠ ৪-১০) goes in `class6-ch09-alo-2/` |
+| [`class6-ch09-alo-1/`](class6-ch09-alo-1/) | আলো কীভাবে চলে ও আমরা কীভাবে দেখি | অধ্যায় ৯, পাঠ ১-৩ | 32 | 9:29 | Finished; replaces `class6-ch09-alo/` |
+| [`class6-ch09-alo-2/`](class6-ch09-alo-2/) | আলোর প্রতিফলন, দর্পণ ও প্রতিবিম্ব | অধ্যায় ৯, পাঠ ৪-১০ | 35 | 11:33 | Rendered 2026-11-28, waiting for notes; ends chapter 9 |
 
 New videos start from a copy of the latest finished 3D video folder (see "Reference build" in `CLAUDE.md`).
 
