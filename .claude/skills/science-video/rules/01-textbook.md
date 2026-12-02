@@ -29,6 +29,7 @@ The main purpose of the series is to show, as animation, what the textbook can o
 ## Splitting a chapter into videos
 
 - At the start of a new chapter, also propose how the chapter is split into videos (my rule, 2026-11-26). There is no fixed number per chapter: split by content, so that each video is about 10 minutes and every textbook figure and activity gets about a minute or more. Keep lessons in book order and do not split one lesson across two videos. For example, chapter 9 (10 lessons) is two videos (lessons 1-3 and 4-10: first planned as three, merged on 2026-11-28), chapter 10 (12 lessons) is three, chapter 11 (12 lessons) is two (lessons 1-3 and 4-12); a short chapter may need one or two, a long one four. When merging lessons keeps every figure at about a minute, a video may run to about 12 minutes and about 1,400 words (chapter 11 video 2: 11 min 25 s, 1,343 words). I approve the split with the plan.
+- At the start of a new chapter, first make the timeline by পাঠ number: how many minutes each পাঠ (or group of পাঠ) gets, and which video and scene it falls in. Send it before the plan and wait for my approval; the split and the plan follow from it (my rule, 2026-12-03: "when we start a new chapter you need to identify the timeline corresponding to the path number first").
 
 ## Changes from the textbook
 
@@ -42,5 +43,6 @@ The main purpose of the series is to show, as animation, what the textbook can o
 |---|---|
 | Electrons and waves were used to explain light for class six. | Stay inside the textbook for that class. |
 | (Chapter 11 video 2, ২ঘ) The chapter's main equation was shown only as বল × বলবাহু = ভার × ভারবাহু on one card for one sentence; the book's second form, ভার/বল = বলবাহুর দৈর্ঘ্য/ভারবাহুর দৈর্ঘ্য (p. 96), was left out of the plan, yet ৩ঙ and the ৯খ hint used it (2026-12-02). | Every equation of the book, in the book's form and words, both forms when there are two, built term by term with numbers; the brief lists them and the plan places each one. |
+| (Chapter 1, 2026-12-03) A split into videos was proposed and the plan started before the time for each পাঠ was worked out; the time per পাঠ was only asked for afterwards. | At the start of a chapter, the timeline by পাঠ comes first (minutes per পাঠ, its video and scene), then the split and the plan. |
 | (Motion video) A textbook person (Anusheh at the bus stand) was moved to another place to fit a scene. | Allowed, but list every such change in the plan and in the delivery note for approval. |
 | (Motion video) A rickshaw and a cycle could not be shown without their riders. | Use a closed vehicle and get approval in the plan. (Chapter 10 said in the narration what the book uses; from 2026-12-01 the narration never cites the book.) |

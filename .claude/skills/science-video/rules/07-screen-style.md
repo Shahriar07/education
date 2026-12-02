@@ -17,6 +17,29 @@ Read at: stage 4 (building), stage 5 (the phone-size check).
 - Each scene fades in and out through navy. Parts inside a scene cut directly.
 - The caption bar, chip, cards and colours stay the same in 3D and 2D parts.
 
+## Two style sets: one set per video, alternating (my rule, 2026-12-03)
+
+So that the videos do not always look the same, there are two style sets. Each video uses one set for everything (background and cards, term cards and banners, labels on the 3D scenes), never a mix; the next video uses the other set. The plan names the set. Chapter 1 video 1 uses set ক; the video after it uses set খ (my decision, 2026-12-03: "kono ek video te sudhu ager othoba porer set bebohar korbo").
+
+| | Set ক (the style of every video up to chapter 11) | Set খ (light colours, from a reference I sent on 2026-12-03) |
+|---|---|---|
+| Background and cards | Navy `#0f1b3d`; cards and rows `#1b2b5c` with a `#33488c` border, white text 600, yellow number circles | Cream `#F6F1E6`; white panels with a soft shadow; each row or card in a quantity colour's pastel fill with a 5 px border of its mid shade, deep-shade text, and a number or icon circle in the mid shade with white text |
+| Term card and banner | Yellow `#FFC83D` with a white border, navy text (as above) | Teal: fill `#DDF4F1`, border `#3FB8A8`, Bangla term `#145C54`, English term `#2A6B62`; the banner has a small icon in a `#3FB8A8` circle |
+| Labels on 3D scenes | Solid pills: yellow (moving), green `#2a9d5c` (at rest), navy with a yellow border (names) | Pastel pills with a 4 px border in the mid shade, deep-shade text and a dot of the mid shade before the word |
+| Chip | Navy with a yellow border, chapter number yellow | White with a `#E9B12E` border, navy text, chapter number `#B07A00` |
+
+Set খ shades of each quantity colour (fill, border and icon, text). Text is always the deep shade on its own fill, at a contrast of at least 4.5 (all of these are 5.4 to 9.0):
+
+| Colour | Fill | Border, icon, arrow on a light ground | Text |
+|---|---|---|---|
+| Green | `#E4F5E3` | `#5DBE6C` | `#1F6B2E` |
+| Blue | `#E2F1FB` | `#5AA9DE` | `#174F7A` |
+| Red | `#FDE6E3` | `#F0705F` | `#9B2A1F` |
+| Pink | `#FCE5F3` | `#E57DB8` | `#8E2463` |
+| Yellow (accent) | `#FFF4D6` | `#E9B12E` | `#6E4C00` |
+
+In both sets: the caption bar stays dark; a quantity keeps its colour family (green stays green); lines and arrows drawn over a 3D picture keep the bright light colours (`#7CE38B` and the others); headings, labels and formula terms are bold (700) and sentences semi-bold (600), never 400; and a finished step is dimmed, not removed (08-diagrams-2d.md, pattern 6).
+
 ## Lessons (do not repeat)
 
 | What was wrong | Rule for every video |
