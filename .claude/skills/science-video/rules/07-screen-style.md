@@ -26,7 +26,7 @@ So that the videos do not always look the same, there are two style sets. Each v
 | Background and cards | Navy `#0f1b3d`; cards and rows `#1b2b5c` with a `#33488c` border, white text 600, yellow number circles | Cream `#F6F1E6`; white panels with a soft shadow; each row or card in a quantity colour's pastel fill with a 5 px border of its mid shade, deep-shade text, and a number or icon circle in the mid shade with white text |
 | Term card and banner | Yellow `#FFC83D` with a white border, navy text (as above) | Teal: fill `#DDF4F1`, border `#3FB8A8`, Bangla term `#145C54`, English term `#2A6B62`; the banner has a small icon in a `#3FB8A8` circle |
 | Labels on 3D scenes | Solid pills: yellow (moving), green `#2a9d5c` (at rest), navy with a yellow border (names) | Pastel pills with a 4 px border in the mid shade, deep-shade text and a dot of the mid shade before the word |
-| Chip | Navy with a yellow border, chapter number yellow | White with a `#E9B12E` border, navy text, chapter number `#B07A00` |
+| Chip | Navy with a yellow border, chapter number yellow | White with a `#E9B12E` border, navy text, chapter number `#6E4C00` |
 
 Set খ shades of each quantity colour (fill, border and icon, text). Text is always the deep shade on its own fill, at a contrast of at least 4.5 (all of these are 5.4 to 9.0):
 
@@ -38,10 +38,13 @@ Set খ shades of each quantity colour (fill, border and icon, text). Text is al
 | Pink | `#FCE5F3` | `#E57DB8` | `#8E2463` |
 | Yellow (accent) | `#FFF4D6` | `#E9B12E` | `#6E4C00` |
 
+In set খ, yellow text on a light ground is always the deep `#6E4C00` (7.8:1 on white), never a mid yellow such as `#B07A00` (3.7:1), which looked faint (my correction, 2026-12-03: "holud likhagulo light backgound e jhapsha lagche").
+
 In both sets: the caption bar stays dark; a quantity keeps its colour family (green stays green); lines and arrows drawn over a 3D picture keep the bright light colours (`#7CE38B` and the others); headings, labels and formula terms are bold (700) and sentences semi-bold (600), never 400; and a finished step is dimmed, not removed (08-diagrams-2d.md, pattern 6).
 
 ## Lessons (do not repeat)
 
 | What was wrong | Rule for every video |
 |---|---|
+| (Chapter 1 video 2) In set খ the chip's chapter number and the hint text were `#B07A00` on white (3.7:1) and looked faint (2026-12-03). | Yellow text on a light ground is `#6E4C00`. |
 | (Motion video) On my phone the chip "অধ্যায় ১০" ran together: it was 34 px and semi-bold, the smallest text in the video, and on a phone it shrank to about 11 px. Some labels were 28 to 38 px. | No text below 40 px in the 1920x1080 frame, and bold for short labels. The chip is 42 px bold and its chapter number sits in its own yellow `<span class="cn">` with a gap after অধ্যায়. Before the full render, look at frames shrunk to phone size with `render.py phone`. |

@@ -128,8 +128,9 @@ buildV3 = function (k) {
   /* the stick: a straight bamboo, 1 m above the ground */
   const stick = new THREE.Group(); scene.add(stick); stick.visible = false;
   const sm = cyl(0.018, 0.022, ST1.H, mat('#b08948', { roughness: 0.8 }), ST1.X, ST1.H / 2, ST1.Z, stick, 12); sm.castShadow = true;
-  /* the yard's earth does not take shadows; a patch of the same earth around the stick does */
-  const gp = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), mat('#b99a6a', { roughness: 1 })); gp.rotation.x = -Math.PI / 2; gp.position.set(ST1.X, 0.002, ST1.Z - 1); gp.receiveShadow = true; stick.add(gp);
+  /* the yard's earth does not take shadows; a sheet of the same earth over the whole yard does, so the stick, the kolshi, the
+     house and the clothesline all cast shadows the same way, away from the one sun (my note 2026-12-03) */
+  const gp = new THREE.Mesh(new THREE.PlaneGeometry(70, 50), mat('#b99a6a', { roughness: 1 })); gp.rotation.x = -Math.PI / 2; gp.position.set(ROAD.VIL.X, 0.002, 0); gp.receiveShadow = true; scene.add(gp);
   /* a blue plastic water jug beside the village kolshi (part ৩খ) */
   const jugV = new THREE.Group(); jugV.position.set(ROAD.VIL.X + 4.85, 0, -5.3); scene.add(jugV); jugV.visible = false;
   const pj = [[0, 0], [0.1, 0], [0.11, 0.02], [0.115, 0.25], [0.1, 0.3], [0.06, 0.33], [0.07, 0.35], [0, 0.35]].map(q => new THREE.Vector2(q[0], q[1]));

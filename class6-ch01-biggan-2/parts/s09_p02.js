@@ -7,6 +7,6 @@ part('s09_p02', { scene: 9, label: '৯খ', title: "ভেবে বলো", sc
   let s = bg2(), u = banner2('ভেবে বলো', S.P(0, 0, 0.1), 1, 100, '?');
   [['কিলোমিটার না কিলোগ্রাম: কোনটা ভরের একক?', 'দাঁড়িপাল্লায় কী মাপি?'], ['বর্গমিটার: মৌলিক না যৌগিক?', 'শ্রেণিকক্ষের মেঝে'], ['এককের গুণিতক কেন দরকার?', 'ঢাকা–সিলেট মিলিমিটারে?']].forEach(([q, h], i) => {
     const p = S.P(i, 0.05, 0.2); if (p <= 0) return;
-    u += `<div class="abs" style="left:260px;top:${270 + i * 200}px;width:1400px;opacity:${cl(p * 3).toFixed(2)}"><div class="qcard" style="font-size:50px;padding:22px 34px 16px;text-align:left">${BN(i + 1)}. ${q} <span style="font-size:40px;color:#B07A00;margin-left:16px">সূত্র: ${h}</span></div></div>`; });
+    u += `<div class="abs" style="left:260px;top:${270 + i * 200}px;width:1400px;opacity:${cl(p * 3).toFixed(2)}"><div class="qcard" style="font-size:50px;padding:22px 34px 16px;text-align:left">${BN(i + 1)}. ${q} <span style="font-size:40px;color:#6E4C00;font-weight:700;margin-left:16px">সূত্র: ${h}</span></div></div>`; });
   return { svg: s, ui: u };
 });
