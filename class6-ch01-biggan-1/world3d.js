@@ -640,13 +640,18 @@ const W3 = (function () {
     box(C.W, 0.1, C.D + 1, mat('#b9b3a6', { roughness: 0.7 }), 0, -0.05, 0.5, G, false);
     box(C.W, H, 0.12, wall, 0, H / 2, -hd - 0.06, G); box(0.12, H, C.D, wall, -hw - 0.06, H / 2, 0, G); box(0.12, H, C.D, wall, hw + 0.06, H / 2, 0, G);
     box(C.W, 1.0, 0.02, dado, 0, 0.5, -hd + 0.01, G, false); box(0.02, 1.0, C.D, dado, -hw + 0.01, 0.5, 0, G, false); box(0.02, 1.0, C.D, dado, hw - 0.01, 0.5, 0, G, false);
-    const bb = canvasTex(1024, 400, (g, w, h) => { g.fillStyle = '#244a3a'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 70px "Hind Siliguri"'; g.fillText('অধ্যায় ১০: গতি', 60, 120); g.font = '600 52px "Hind Siliguri"'; g.fillText('সোজা পথ  ⟶   সরল রৈখিক গতি', 60, 230); g.fillText('বাঁকা পথ  ⟶   বক্রগতি', 60, 320); });
+    const bb = canvasTex(1024, 400, (g, w, h) => { g.fillStyle = '#244a3a'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 56px "Hind Siliguri"'; g.fillText('অধ্যায় ১: বৈজ্ঞানিক প্রক্রিয়া ও পরিমাপ', 50, 115); g.font = '600 56px "Hind Siliguri"'; g.fillText('আজকের পাঠ: পরিমাপ', 60, 250); });
     box(3.4, 1.3, 0.05, mat('#6b4324'), 0, 1.75, -hd + 0.03, G); const b = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.15), new THREE.MeshStandardMaterial({ map: bb, roughness: 0.9 })); b.position.set(0, 1.75, -hd + 0.06); G.add(b);
     for (let row = 0; row < 2; row++) for (let k = -3; k <= 3; k++) { if (k === 0) continue;
-      const x = k * 1.3, z = -2.6 + row * 1.0, wd = mat('#8a5a30');
+      const x = k * 1.3, z = -0.7 + row * 1.0, wd = mat('#8a5a30');   // 2.6 m clear in front of the board wall (was -2.6: no room to walk)
       box(1.1, 0.04, 0.4, wd, x, 0.72, z, G); box(1.1, 0.04, 0.3, wd, x, 0.44, z + 0.42, G);
       [-0.5, 0.5].forEach(dx => { box(0.04, 0.72, 0.04, wd, x + dx, 0.36, z, G); box(0.04, 0.44, 0.04, wd, x + dx, 0.22, z + 0.42, G); }); }
     [-1, 1].forEach(s => { for (let k = -1; k <= 1; k++) { box(0.02, 1.2, 1.1, mat('#bfe1f6', { roughness: 0.1 }), s * (hw - 0.02), 1.9, k * 2.2, G, false); box(0.04, 1.3, 0.06, mat('#3b3f44'), s * (hw - 0.03), 1.9, k * 2.2, G, false); } });
+    box(C.W + 0.24, 0.1, C.D + 0.2, mat('#f6f1e6'), 0, H + 0.05, 0, G, false);   // ceiling
+    /* a door in the board wall, to the right of the board, and the teacher's table in front of the board */
+    box(1.2, 2.25, 0.06, mat('#6b4324'), 3.6, 1.125, -hd + 0.04, G); box(1.0, 2.1, 0.05, mat('#8a5a30'), 3.6, 1.05, -hd + 0.07, G);
+    cyl(0.025, 0.025, 0.04, mat('#d9b27a', { metalness: 0.6 }), 3.25, 1.0, -hd + 0.1, G, 10).rotation.x = Math.PI / 2;
+    box(1.2, 0.05, 0.6, mat('#7a4a26'), -1.0, 0.76, -hd + 0.9, G); [[-0.55, -0.25], [0.55, -0.25], [-0.55, 0.25], [0.55, 0.25]].forEach(([dx, dz]) => box(0.05, 0.74, 0.05, mat('#6b4324'), -1.0 + dx, 0.37, -hd + 0.9 + dz, G));
     const L = new THREE.PointLight('#fff6e0', 0.9, 16, 1); L.position.set(0, 3.0, 1.5); G.add(L);
   }
 
@@ -888,8 +893,16 @@ const W3 = (function () {
   const ariyan = () => { const A = ROAD.ARI; return { pos: [A.x, A.y, A.z], look: [A.x - 10, A.y + 0.9, A.z + 3.6], fov: 58 }; };
   /* your eyes in the bus: looking out of the kerb-side window, a little towards the front */
   const seat = busX => { const s = ROAD.SEAT, x = busX + s.dx, z = ROAD.LANE_Z + s.dz; return { pos: [x, s.y, z], look: [x + 1.8, s.y - 0.22, z - 2.7], fov: 64 }; };
-  const mix = (a, b, k) => ({ pos: a.pos.map((v, i) => v + (b.pos[i] - v) * k), look: a.look.map((v, i) => v + (b.look[i] - v) * k), fov: a.fov + (b.fov - a.fov) * k });
-  function setCam(c) { camera.fov = c.fov; camera.updateProjectionMatrix(); camera.position.set(...c.pos); camera.lookAt(...c.look); camera.updateMatrixWorld(); }
+  const mix = (a, b, k) => ({ pos: a.pos.map((v, i) => v + (b.pos[i] - v) * k), look: a.look.map((v, i) => v + (b.look[i] - v) * k), fov: a.fov + (b.fov - a.fov) * k, level: !!(a.level && b.level) });
+  /* c.level: the camera looks straight ahead (level), and the picture is shifted down instead, like a shift lens, so upright
+     things (glasses, walls) stay upright; the point c.look still lands at the centre of the frame */
+  function setCam(c) {
+    camera.fov = c.fov; camera.position.set(...c.pos);
+    if (c.level) { const dy = c.look[1] - c.pos[1], dh = Math.hypot(c.look[0] - c.pos[0], c.look[2] - c.pos[2]);
+      camera.lookAt(c.look[0], c.pos[1], c.look[2]); const f = 540 / Math.tan(c.fov * Math.PI / 360);
+      camera.setViewOffset(1920, 1080, 0, -f * dy / dh, 1920, 1080); }
+    else { camera.clearViewOffset(); camera.lookAt(...c.look); }
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
   /* world x where a screen edge (ndcX = -1 left, +1 right) meets the bus lane at height y, for the third-person camera */
   function edgeX(camX, ndcX, y = 1.6) {
     if (!built) build(); setCam(third(camX));

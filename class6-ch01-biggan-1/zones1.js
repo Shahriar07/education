@@ -9,6 +9,11 @@ const JUG = { H200: 200e-6 / (Math.PI * 0.030 * 0.030) };
 /* K2 = a school verandah (x 8100): cement floor, painted wall with a notice board (দেয়ালপত্রিকা), the rope of পাঠ ৪-৫
    (20 ft = 6.10 m) lying along x on the floor from x = K2.R0, and a metre stick beside it */
 const K2 = { X: 8100, R0: -3.05, RL: 6.096, RZ: 0.6 };
+/* K3 = a classroom (x 8300), laid out like a real one (my reference picture, 2026-12-03): the board in the middle of the front
+   wall, the teacher's table and chair on its left, the door in the right wall near the front, 2.6 m of open floor between the board wall and the
+   first benches, an aisle in the middle, windows along the left wall, tube lights on the ceiling. 10 m wide (wall to wall
+   along the board), 8 m deep, 3.2 m high. Front wall at z = -4 */
+const K3 = { X: 8300, W: 10, D: 8, H: 3.2 };
 const ST1 = { X: ROAD.VIL.X + 1.0, Z: 1.6, H: 1.0, LAT: 23.8 };
 
 let V1 = null;
@@ -185,7 +190,55 @@ buildV3 = function (k) {
     g.font = '700 26px "Hind Siliguri"'; for (let i = 5; i < 60; i += 5) g.fillText(BN(i), i / 60 * w - 14, 58); g.fillStyle = '#c0392b'; g.fillRect(38 / 60 * w - 3, 0, 6, h); });
   const tape = new THREE.Mesh(new THREE.BoxGeometry(1.524, 0.0015, 0.016), [mat('#e9c22e'), mat('#e9c22e'), new THREE.MeshStandardMaterial({ map: tapeT }), mat('#e9c22e'), mat('#e9c22e'), mat('#e9c22e')]);
   tape.position.set(0.1, K1.TY + 0.0055, K1.Z + 0.05); tailor.add(tape);
-  V1 = { syr, tailor, VG, mst, jugV, stick, G, glasses, fill, GL, cup, spoon, heap, grains, sbowl, jug, jw, jR, jH, plates, ices, puddles, gam };
+  /* ---- the classroom ---- */
+  const CG = new THREE.Group(); CG.position.set(K3.X, 0, 0); scene.add(CG); CG.visible = false;
+  { const hw = K3.W / 2, hd = K3.D / 2, H = K3.H, wall = mat('#cfe6b8'), skirt = mat('#7fa35e');
+    const tl = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#d9dcd6'; g.fillRect(0, 0, w, h); g.strokeStyle = '#b8bcb4'; g.lineWidth = 4; g.strokeRect(0, 0, w, h); });
+    tl.wrapS = tl.wrapT = THREE.RepeatWrapping; tl.repeat.set(K3.W / 0.6, K3.D / 0.6);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(K3.W, K3.D), new THREE.MeshStandardMaterial({ map: tl, roughness: 0.7 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; CG.add(fl);
+    const ct = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f2f3ef'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9ccc4'; g.lineWidth = 5; g.strokeRect(0, 0, w, h); });
+    ct.wrapS = ct.wrapT = THREE.RepeatWrapping; ct.repeat.set(K3.W / 1.2, K3.D / 1.2);
+    const ce = new THREE.Mesh(new THREE.PlaneGeometry(K3.W, K3.D), new THREE.MeshStandardMaterial({ map: ct, roughness: 0.9, emissive: '#ffffff', emissiveIntensity: 0.45 })); ce.rotation.x = Math.PI / 2; ce.position.y = H; CG.add(ce);
+    [[-2.2, -1.5], [2.2, -1.5], [-2.2, 1.5], [2.2, 1.5]].forEach(([x, z]) => { box(1.3, 0.05, 0.22, mat('#d0d3cc'), x, H - 0.03, z, CG, false); box(1.2, 0.03, 0.12, new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#fffbe8', emissiveIntensity: 0.9 }), x, H - 0.06, z, CG, false); });
+    /* walls: front (with the door opening at x 3.3..4.3), right, back, left with three windows */
+    box(K3.W, H, 0.12, wall, 0, H / 2, -hd - 0.06, CG);
+    /* right wall with the door opening near the front, z -3.4..-2.4 (my note 2026-12-03: the door is in the side wall) */
+    box(0.12, H, 0.6, wall, hw + 0.06, H / 2, -hd + 0.3, CG); box(0.12, H, K3.D - 1.6, wall, hw + 0.06, H / 2, -2.4 + (K3.D - 1.6) / 2, CG); box(0.12, H - 2.15, 1.0, wall, hw + 0.06, (H + 2.15) / 2, -2.9, CG); box(K3.W, H, 0.12, wall, 0, H / 2, hd + 0.06, CG);
+    /* left wall: solid below 0.9 m and above 2.4 m, windows between, piers between the windows */
+    box(0.12, 0.9, K3.D, wall, -hw - 0.06, 0.45, 0, CG); box(0.12, H - 2.4, K3.D, wall, -hw - 0.06, (H + 2.4) / 2, 0, CG);
+    [-3.6, -1.2, 1.2, 3.6].forEach(z => box(0.12, 1.5, 0.8, wall, -hw - 0.06, 1.65, z, CG));
+    const sky = new THREE.MeshBasicMaterial({ color: '#cfe9f8' });
+    [-2.4, 0, 2.4].forEach(z => { const q = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.5), sky); q.rotation.y = Math.PI / 2; q.position.set(-hw - 0.1, 1.65, z); CG.add(q);
+      const fr = mat('#f4f4f0'); box(0.08, 0.06, 1.6, fr, -hw + 0.02, 0.92, z, CG); box(0.08, 0.06, 1.6, fr, -hw + 0.02, 2.38, z, CG); box(0.08, 1.5, 0.05, fr, -hw + 0.02, 1.65, z, CG);
+      for (let k = -2; k <= 2; k++) cyl(0.008, 0.008, 1.45, mat('#3b3f44', { metalness: 0.5 }), -hw + 0.04, 1.65, z + k * 0.3, CG, 6); });
+    /* skirting all round */
+    box(K3.W, 0.14, 0.02, skirt, 0, 0.07, -hd + 0.01, CG, false); box(0.02, 0.14, K3.D, skirt, hw - 0.01, 0.07, 0, CG, false); box(0.02, 0.14, K3.D, skirt, -hw + 0.01, 0.07, 0, CG, false);
+    /* the board with its chalk ledge, the notice board, the clock, the door */
+    const bb = canvasTex(1024, 420, (g, w, h) => { g.fillStyle = '#2c4a3c'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.88)'; g.font = '700 54px "Hind Siliguri"'; g.fillText('অধ্যায় ১: বৈজ্ঞানিক প্রক্রিয়া ও পরিমাপ', 50, 110); g.font = '600 52px "Hind Siliguri"'; g.fillText('আজকের পাঠ: পরিমাপ', 50, 230); });
+    box(3.3, 1.35, 0.06, mat('#8a5a30'), 0, 1.65, -hd + 0.03, CG); const b = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 1.18), new THREE.MeshStandardMaterial({ map: bb, roughness: 0.9 })); b.position.set(0, 1.65, -hd + 0.065); CG.add(b);
+    box(3.1, 0.04, 0.09, mat('#8a5a30'), 0, 0.97, -hd + 0.07, CG);
+    const nb = canvasTex(256, 192, (g, w, h) => { g.fillStyle = '#c99a5b'; g.fillRect(0, 0, w, h); [['#fff', 20, 20, 70, 90], ['#f7e27a', 110, 30, 50, 50], ['#fff', 175, 25, 60, 80], ['#bfe3f3', 40, 120, 80, 55], ['#fff', 150, 115, 80, 60]].forEach(([c, x, y, ww, hh]) => { g.fillStyle = c; g.fillRect(x, y, ww, hh); }); });
+    box(1.15, 0.9, 0.04, mat('#7a4a26'), -2.6, 1.75, -hd + 0.03, CG); const nbm = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.8), new THREE.MeshStandardMaterial({ map: nb })); nbm.position.set(-2.6, 1.75, -hd + 0.055); CG.add(nbm);
+    const ck = canvasTex(256, 256, (g) => { g.fillStyle = '#fffdf6'; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill(); g.strokeStyle = '#1a1a2e'; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.lineWidth = 8; g.beginPath(); g.moveTo(128 + 112 * Math.sin(a), 128 - 112 * Math.cos(a)); g.lineTo(128 + 92 * Math.sin(a), 128 - 92 * Math.cos(a)); g.stroke(); }
+      g.lineCap = 'round'; g.lineWidth = 10; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + 55 * Math.sin(10 * Math.PI / 6), 128 - 55 * Math.cos(10 * Math.PI / 6)); g.stroke(); g.lineWidth = 7; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 40); g.stroke(); });
+    const cm3 = new THREE.Mesh(new THREE.CircleGeometry(0.2, 40), new THREE.MeshStandardMaterial({ map: ck })); cm3.position.set(2.35, 2.35, -hd + 0.03); CG.add(cm3);
+    const cr3 = new THREE.Mesh(new THREE.TorusGeometry(0.205, 0.02, 10, 40), mat('#2f6fa3')); cr3.position.copy(cm3.position); CG.add(cr3);
+    box(0.06, 2.2, 1.1, mat('#f2efe6'), hw + 0.02, 1.1, -2.9, CG); box(0.05, 2.08, 0.92, mat('#8a5a30'), hw - 0.02, 1.04, -2.9, CG);
+    cyl(0.025, 0.025, 0.05, mat('#d9b27a', { metalness: 0.6 }), hw - 0.06, 1.0, -2.55, CG, 10).rotation.z = Math.PI / 2;
+    /* the teacher's table and chair, left of the board */
+    const td = mat('#8a4f2a'); box(1.4, 0.05, 0.7, td, -2.4, 0.76, -hd + 1.2, CG); box(1.4, 0.7, 0.04, td, -2.4, 0.4, -hd + 0.88, CG);
+    [-0.66, 0.66].forEach(dx => box(0.05, 0.74, 0.66, td, -2.4 + dx, 0.37, -hd + 1.2, CG));
+    box(0.45, 0.05, 0.45, mat('#5c6670'), -2.4, 0.46, -hd + 0.55, CG); box(0.45, 0.5, 0.05, mat('#5c6670'), -2.4, 0.73, -hd + 0.33, CG);
+    [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]].forEach(([dx, dz]) => box(0.03, 0.46, 0.03, mat('#3b3f44'), -2.4 + dx, 0.23, -hd + 0.55 + dz, CG));
+    /* benches: a high bench (to write on) and a low bench (to sit on), 3 per row on each side of the middle aisle, 4 rows from z = -1.4 */
+    const wd = mat('#a0693a'), wl = mat('#7a4a26');
+    for (let r = 0; r < 4; r++) for (const side of [-1, 1]) for (let c = 0; c < 2; c++) {
+      const x = side * (1.25 + c * 1.75), z = -1.4 + r * 1.25;
+      box(1.5, 0.04, 0.38, wd, x, 0.74, z, CG); box(1.5, 0.04, 0.3, wd, x, 0.44, z + 0.45, CG);
+      [-0.68, 0.68].forEach(dx => { box(0.05, 0.72, 0.36, wl, x + dx, 0.36, z, CG); box(0.05, 0.42, 0.28, wl, x + dx, 0.21, z + 0.45, CG); }); }
+    const L3 = new THREE.PointLight('#fff6e0', 0.8, 14, 1); L3.position.set(0, 2.9, 0.5); CG.add(L3);
+  }
+  V1 = { CG, syr, tailor, VG, mst, jugV, stick, G, glasses, fill, GL, cup, spoon, heap, grains, sbowl, jug, jw, jR, jH, plates, ices, puddles, gam };
 };
 
 /* o.k1 = { glasses: [{x, z, h (liquid height, m), sugar (0..1 remaining, undefined = none)}],   index 0 = sherbet, 1 and 2 = water
@@ -197,7 +250,7 @@ frameV3 = function (o) {
   _f1(o);
   const V = V1, q = o.k1, on = !!q; V.G.visible = on; V.stick.visible = !!o.stick; V.jugV.visible = !!o.jugV;
   /* o.ver = {mstick: x of the metre stick's 0 end (m from the rope start) or undefined} */
-  V.VG.visible = !!o.ver; if (o.ver) { const m = o.ver.mstick; V.mst.visible = m !== undefined; if (m !== undefined) V.mst.position.set(K2.R0 + m + 0.5, 0.004, K2.RZ + 0.07); }
+  V.CG.visible = !!o.cls; V.VG.visible = !!o.ver; if (o.ver) { const m = o.ver.mstick; V.mst.visible = m !== undefined; if (m !== undefined) V.mst.position.set(K2.R0 + m + 0.5, 0.004, K2.RZ + 0.07); }
   if (!on) return;
   V.syr.visible = !!q.syrup; if (q.syrup) V.syr.position.set(q.syrup.x, K1.TY, K1.Z + q.syrup.z); V.tailor.visible = !!q.tape;
   const T = (x, z) => [x, K1.TY, K1.Z + z];
@@ -226,13 +279,13 @@ frameV3 = function (o) {
 /* cameras for this video */
 const C1 = {
   /* the table from the chair side, a little above it: glass and cup side by side */
-  table: (dx = 0) => ({ pos: [K1.X + dx, K1.TY + 0.2, K1.Z + 0.62], look: [K1.X + dx, K1.TY + 0.06, K1.Z - 0.02], fov: 34 }),
+  table: (dx = 0) => ({ pos: [K1.X + dx, K1.TY + 0.2, K1.Z + 0.62], look: [K1.X + dx, K1.TY + 0.06, K1.Z - 0.02], fov: 34, level: true }),
   /* close on one glass at eye level with its bottom */
-  glass: (x, z = 0) => ({ pos: [K1.X + x, K1.TY + 0.10, K1.Z + z + 0.42], look: [K1.X + x, K1.TY + 0.045, K1.Z + z], fov: 30 })
+  glass: (x, z = 0) => ({ pos: [K1.X + x, K1.TY + 0.10, K1.Z + z + 0.42], look: [K1.X + x, K1.TY + 0.045, K1.Z + z], fov: 30, level: true })
 };
 C1.wall = () => ({ pos: [K2.X + 0.75, 1.72, 0.6], look: [K2.X + 0.75, 1.68, -1.9], fov: 40 });
 /* the table seen with the glasses low in the picture, so a panel fits above them */
-C1.tableLow = (dx = 0) => ({ pos: [K1.X + dx, K1.TY + 0.2, K1.Z + 0.62], look: [K1.X + dx, K1.TY + 0.115, K1.Z - 0.02], fov: 34 });
+C1.tableLow = (dx = 0) => ({ pos: [K1.X + dx, K1.TY + 0.2, K1.Z + 0.62], look: [K1.X + dx, K1.TY + 0.115, K1.Z - 0.02], fov: 34, level: true });
 C1.rope = () => ({ pos: [K2.X, 1.75, 3.7], look: [K2.X, 0.0, 0.5], fov: 62 });
 C1.ropeNear = x => ({ pos: [K2.X + K2.R0 + x, 0.85, 1.75], look: [K2.X + K2.R0 + x, 0.0, 0.55], fov: 42 });
 /* screen point of a table position (x, y above the top, z) */
