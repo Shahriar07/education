@@ -15,6 +15,9 @@ These caught problems before and must be done every time:
 
 - [ ] Every figure and activity of the topic in the textbook is animated, or its omission was approved.
 - [ ] Nothing is taught that is beyond the textbook for this class, unless approved.
+- [ ] Every equation, rule and definition of the chapter is shown in the book's own form and words (both forms when the book gives two), built term by term with numbers; nothing a later part uses is skipped.
+- [ ] Each quantity has its own colour (light green, pink, red, blue), the same in its arrow or bar, its label and its formula term, in every part.
+- [ ] The whole video uses one style set (ক or খ: background and cards, term cards and banners, 3D labels), the set named in the plan, and not the same set as the video before it.
 - [ ] Every angle, path, speed and force is calculated, and on-screen numbers agree with the motion.
 - [ ] Light direction, shadows and lit sides agree in every frame; day and night sides are correct in space scenes.
 - [ ] Every real object looks like the real thing.
@@ -23,6 +26,7 @@ These caught problems before and must be done every time:
 - [ ] Every hand does an action that is shown, is a 3D mesh at true scale, and a person's two hands are a right hand and its mirror image.
 - [ ] The video is made of separate parts of 10 to 30 seconds, and the parts list is included.
 - [ ] Bangla text renders correctly, and captions do not cover anything important.
+- [ ] The narration never cites the book ("বই বলে", "বইয়ের চিত্র", spoken figure or activity numbers) and never says "হুক"; an answer to the opening puzzle asks the puzzle again in full.
 - [ ] Title, chip and term cards follow the fixed format.
 - [ ] Every "who sees what" is filmed from that person's eyes, after one outside view of who is where.
 - [ ] Every moving thing stays in view for its whole sentence, including near the end of each part.

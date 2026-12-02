@@ -3,7 +3,7 @@ part('s03_p03', { scene: 3, label: '৩গ', last: true, title: "প্রশ্
   screen: "আগের দুই জায়গা পাশাপাশি ছোট করে (রোদের রেখা, টর্চের আলো)। মাঝে প্রশ্ন-কার্ড: \"আলো কি সোজা পথে চলে, না বাঁকা পথে?\" নিচে ব্যানার: \"চলো, পরীক্ষা করি\"।" }, [
   { c: "তাহলে কী মনে হয়? আলো কি সোজা পথে চলে, নাকি বাঁকা পথে?" },
   { c: "শুধু দেখে বললে হবে না। বিজ্ঞানে আমরা পরীক্ষা করে দেখি।" },
-  { c: "চলো, বইয়ের পরীক্ষাটা করি।" }
+  { c: "চলো, একটা পরীক্ষা করি।" }
 ], function (t, S) {
   /* the two places, rendered once each into small pictures (cached), side by side on navy */
   if (!window._q3) { const cv = document.getElementById('gl'), shot = (o) => { W3.frame(o); return cv.toDataURL('image/jpeg', 0.9); };
