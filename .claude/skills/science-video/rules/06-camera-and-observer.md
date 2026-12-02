@@ -21,6 +21,8 @@ Read at: stage 2 (the plan picks the views), stage 4 (placing every camera), sta
 - Move between views with a continuous camera flight into the observer's eyes, not a cut. While looking through someone's eyes, show "কে দেখছে: <name>" at the top right and hide that person's own marker.
 - Textbook names may be kept as the student's friends in the narration ("তোমার বন্ধু আরিয়ান"), but they are never drawn: a labelled eye shows where each one is. If a textbook activity needs a person to be drawn (for example a cycle rider), redo it with a closed vehicle, after approval.
 
+- The same holds for an eye in a figure: when the narration says "look from straight above" or "look from the side", the camera flies to that eye's place and shows what that eye sees, so the student sees the right and the wrong reading for themselves (my request, 2026-12-03, for fig 1.1). A close-up a few centimetres from the object needs a near plane of about 1 cm (`near: 0.01` in the camera); when looking straight down, set `up` so the picture is not turned.
+
 ## Inside vehicles and closed spaces
 
 - Inside a vehicle, its fixed parts (window frame, seat in front) must be visible and pinned as স্থির; seats line up with the windows as in a real bus.
@@ -44,5 +46,6 @@ Read at: stage 2 (the plan picks the views), stage 4 (placing every camera), sta
 | (Motion video) A lamp post stood right in front of the balcony camera. | After choosing a camera spot, look at a frame and move the camera if a nearby object blocks the view. |
 | (Motion video) When narration was added, a part got longer and the bus drove off the screen before the end. | After any narration change, check a frame near the end of every changed part. |
 | (Motion video) A flat side view of the village swing was hard to read, and I asked for 3D from a raised angle (2026-11-18). | Things whose motion needs depth to be understood are shown in 3D from a raised three-quarter view, not as a flat side view. |
+| (Chapter 1 video 2, ৬ক, ৬খ) The two eyes of fig 1.1 were only drawn; the student never saw what each eye sees (2026-12-03). | When the narration names an eye's view, the camera goes to that eye. |
 | (Chapter 1 video 1, ১ক) The camera looked down at the table, so the glass at the left of the frame leaned to the left (2026-12-03). | Keep the camera level and shift the frame (`level: true`); upright things stay upright. |
 | (Chapter 9 video 2, ৩ঘ) A room filmed from a corner showed wall edges and empty gaps at the side (2026-11-28). | Film a room from the middle of the back, so its walls are seen whole. |

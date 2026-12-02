@@ -8,6 +8,7 @@ Read at: stage 4 (building), stage 5 (the phone-size check).
 - Persistent chip at the top left: "শ্রেণি · বিষয় · অধ্যায় নম্বর", 42 px bold, with the chapter number in its own yellow `<span class="cn">` and a clear gap after অধ্যায়.
 - Text size: nothing below 40 px in the 1920x1080 frame, labels bold. Most students watch on a phone, where the frame shrinks to about a third. Before the full render, look at frames shrunk to phone size (`render.py phone`).
 - Design for 360p on a phone (my rule, 2026-11-28: the videos are for Bangladeshi students, and most will watch on a phone, often at 360p or 480p on mobile data). The frame stays 1920x1080, 16:9, so it fills a phone held sideways and a strip at the top of a phone held upright. At 360p a 40 px label is only about 13 real pixels and YouTube's compression blurs thin lines, so in diagrams: letters, angle numbers and point names (O, I, M, N) at least 56 px; rays, normals and arrows at least 6 px thick; about four labels on screen at once at most. Keep important things out of the top and bottom edges of the frame, where the phone player's buttons and progress bar appear (the caption bar stays where it is).
+- Text stays inside its card, panel or box, with a margin: size the box from its longest line, and check the frame where the box is fullest (my correction, 2026-12-03: "box theke ber hoye geche likha").
 - Caption bar: dark rounded bar at the bottom centre, white text, at most two lines, one or two sentences at a time. Nothing important is drawn behind it.
 - Term card: yellow rounded card with a white border, large Bangla term and smaller English term, pops in and stays about 3 seconds.
 - Banner: yellow pill for segment names ("নিজে করো", "আজ যা শিখলাম", "ভেবে বলো").
@@ -37,6 +38,11 @@ Set খ shades of each quantity colour (fill, border and icon, text). Text is al
 | Red | `#FDE6E3` | `#F0705F` | `#9B2A1F` |
 | Pink | `#FCE5F3` | `#E57DB8` | `#8E2463` |
 | Yellow (accent) | `#FFF4D6` | `#E9B12E` | `#6E4C00` |
+| Teal | `#DDF4F1` | `#3FB8A8` | `#145C54` |
+| Violet | `#EEEAFD` | `#8C7AE6` | `#3F2E8C` |
+| Orange | `#FFE9DA` | `#F2965A` | `#8A3A0E` |
+
+When a list has several quantities of one kind (the seven fundamental quantities: দৈর্ঘ্য, ভর, সময়, তাপমাত্রা, বিদ্যুৎ প্রবাহ, আলোক ঔজ্জ্বল্য, পদার্থের পরিমাণ), each gets its own colour, the same in every list, table and formula of the video: green, pink, blue, red, teal, yellow, violet; derived quantities (area, volume) orange (my note, 2026-12-03: "sat ta bisoy sat ta color dite partam").
 
 In set খ, yellow text on a light ground is always the deep `#6E4C00` (7.8:1 on white), never a mid yellow such as `#B07A00` (3.7:1), which looked faint (my correction, 2026-12-03: "holud likhagulo light backgound e jhapsha lagche").
 
@@ -46,5 +52,7 @@ In both sets: the caption bar stays dark; a quantity keeps its colour family (gr
 
 | What was wrong | Rule for every video |
 |---|---|
+| (Chapter 1 video 2, ২খ, ৩গ) Only three of the seven fundamental quantities had a colour; the other four were plain white (2026-12-03). | Each quantity of a list gets its own colour, the same in every list of the video. |
+| (Chapter 1 video 2, ২গ, ৬ছ) A formula ran outside its panel and a card's words outside its card (2026-12-03). | Text stays inside its box; size the box from its longest line. |
 | (Chapter 1 video 2) In set খ the chip's chapter number and the hint text were `#B07A00` on white (3.7:1) and looked faint (2026-12-03). | Yellow text on a light ground is `#6E4C00`. |
 | (Motion video) On my phone the chip "অধ্যায় ১০" ran together: it was 34 px and semi-bold, the smallest text in the video, and on a phone it shrank to about 11 px. Some labels were 28 to 38 px. | No text below 40 px in the 1920x1080 frame, and bold for short labels. The chip is 42 px bold and its chapter number sits in its own yellow `<span class="cn">` with a gap after অধ্যায়. Before the full render, look at frames shrunk to phone size with `render.py phone`. |

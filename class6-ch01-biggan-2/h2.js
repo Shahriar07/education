@@ -4,8 +4,11 @@
 const K2C = {
   g: { f: '#E4F5E3', b: '#5DBE6C', t: '#1F6B2E' }, b: { f: '#E2F1FB', b: '#5AA9DE', t: '#174F7A' },
   r: { f: '#FDE6E3', b: '#F0705F', t: '#9B2A1F' }, p: { f: '#FCE5F3', b: '#E57DB8', t: '#8E2463' },
-  y: { f: '#FFF4D6', b: '#E9B12E', t: '#6E4C00' }, t: { f: '#DDF4F1', b: '#3FB8A8', t: '#145C54' }, w: { f: '#ffffff', b: '#e6dcc6', t: '#0f1b3d' } };
-const QK = { len: 'g', mass: 'p', time: 'b', der: 'r', num: 'y' };
+  y: { f: '#FFF4D6', b: '#E9B12E', t: '#6E4C00' }, t: { f: '#DDF4F1', b: '#3FB8A8', t: '#145C54' },
+  v: { f: '#EEEAFD', b: '#8C7AE6', t: '#3F2E8C' }, o: { f: '#FFE9DA', b: '#F2965A', t: '#8A3A0E' }, w: { f: '#ffffff', b: '#e6dcc6', t: '#0f1b3d' } };
+/* the seven fundamental quantities, each its own colour, the same wherever it appears (my note 2026-12-03); derived quantities orange */
+const QK = { len: 'g', mass: 'p', time: 'b', temp: 'r', cur: 't', lum: 'y', amt: 'v', der: 'o', num: 'y' };
+const SEVEN = [['দৈর্ঘ্য', 'মিটার', 'g'], ['ভর', 'কিলোগ্রাম', 'p'], ['সময়', 'সেকেন্ড', 'b'], ['তাপমাত্রা', 'কেলভিন', 'r'], ['বিদ্যুৎ প্রবাহ', 'অ্যাম্পিয়ার', 't'], ['আলোক ঔজ্জ্বল্য', 'ক্যান্ডেলা', 'y'], ['পদার্থের পরিমাণ', 'মোল', 'v']];
 const CREAM = '#F6F1E6';
 /* the cream ground of a 2D part */
 function bg2() { return `<rect width="1920" height="1080" fill="${CREAM}"/>`; }

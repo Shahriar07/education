@@ -34,6 +34,8 @@ These caught problems before and must be done every time:
 - [ ] Every word on screen is readable in frames shrunk to phone size (640x360), the chip included, and still readable after a low-bitrate 360p encode.
 - [ ] Diagram labels are at least 56 px and their lines at least 6 px; nothing important sits at the top or bottom edge of the frame.
 - [ ] Every sign, shop and labelled object shows what it says (a fruit shop shows fruit).
+- [ ] All text stays inside its card, panel or box; writing on objects is not stretched.
+- [ ] Each quantity of a list (the seven fundamental quantities) has its own colour, the same in every list.
 
 ## What to deliver
 

@@ -5,7 +5,9 @@
    museum: the kilogram standard under two glass covers and the metre bar. A kilometre post beside the highway (zones3). */
 const COIN = { R: 0.0269 / 2, T: 0.0020 };                 // 5 taka steel coin: 12-sided, 26.9 mm across, 2.0 mm thick
 const MARB = { R: 0.0078, M: 5.0 };                        // glass marble 15.6 mm: 4/3 pi 0.78^3 cm^3 x 2.5 g/cm^3 = 5.0 g
-const RUL = { L: 0.30, W: 0.03, T: 0.005 };                // wooden ruler: 30 cm long, 3 cm wide, 5 mm thick
+const RUL = { L: 0.30, W: 0.03, T: 0.005 };                // clear plastic ruler: 30 cm long, 3 cm wide, 5 mm thick
+/* the 7.0 cm line on the paper runs along the ruler's marked near edge (at K1.Z + 0.0285), 2 mm in front of it, as in fig 1.1 */
+const LINE_Z = 0.0305;
 const DOOR = { X: 2.6, W: 0.9, H: 2.1 };                    // door in the back wall of the K1 room (x local), frame posts 0.07 m
 const K4 = { X: 8600 };
 const BAL = { X: 0.05, Z: -0.05, H: 0.36, ARM: 0.13, DROP: 0.16 };   // the balance on the table: pivot 0.36 m up, arms 0.13 m
@@ -23,20 +25,27 @@ buildV3 = function (k) {
   cyl(0.02, 0.02, 0.05, brass, DOOR.X - DOOR.W / 2 + 0.08, 1.0, -2.39, door, 10).rotation.x = Math.PI / 2;
   [1.18, 1.32, 1.46, 1.626].forEach((h, i) => box(0.05, 0.0035, 0.002, mat(i === 3 ? '#c0392b' : '#3b3b3b'), DOOR.X + DOOR.W / 2 + 0.035, h, -2.388, door, false));
   /* the tape: 1 inch = 2.54 cm; inch marks on its left edge, cm marks on its right edge, from the floor up to 1.9 m */
-  const tapeT = canvasTex(256, 4096, (g, w, h) => { g.fillStyle = '#f5d33b'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1a2e'; const pm = h / 1.9;
-    g.font = '700 30px "Hind Siliguri"';
-    for (let i = 0; i <= 74; i++) { const y = h - i * 0.0254 * pm, L = i % 12 === 0 ? 70 : i % 6 === 0 ? 50 : 30; g.fillRect(0, y - 2, L, 4); if (i % 2 === 0 && i > 0) g.fillText(BN(i), 76, y + 10); }
-    g.fillStyle = '#c0392b'; for (let c = 0; c <= 190; c++) { const y = h - c * 0.01 * pm, L = c % 10 === 0 ? 60 : c % 5 === 0 ? 40 : 22; g.fillRect(w - L, y - 1.5, L, 3); if (c % 10 === 0 && c > 0) { g.textAlign = 'right'; g.fillText(BN(c), w - 64, y + 10); g.textAlign = 'left'; } } });
-  const tape = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 1.9), new THREE.MeshStandardMaterial({ map: tapeT, roughness: 0.6 })); tape.position.set(DOOR.X + DOOR.W / 2 + 0.11, 0.95, -2.437); door.add(tape);
+  /* the canvas has the tape's own proportions (0.05 m x 1.9 m = 200 x 7600 px, 4000 px per metre; the numbers are 1 cm tall, as on a real tape), so its numbers are not stretched */
+  const TW = 0.05, TH = 1.9, PXM = 4000;
+  const tapeT = canvasTex(TW * PXM, TH * PXM, (g, w, h) => { g.fillStyle = '#f5d33b'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1a2e';
+    g.font = '700 40px "Hind Siliguri"'; g.textBaseline = 'middle';
+    for (let i = 0; i <= 74; i++) { const y = h - i * 0.0254 * PXM, L = i % 12 === 0 ? 30 : i % 6 === 0 ? 24 : 16; g.fillRect(0, y - 2, L, 4); if (i % 2 === 0 && i > 0) g.fillText(BN(i), 34, y); }
+    g.fillStyle = '#c0392b'; g.textAlign = 'right';
+    for (let c = 0; c <= 190; c++) { const y = h - c * 0.01 * PXM, L = c % 10 === 0 ? 28 : c % 5 === 0 ? 20 : 12; g.fillRect(w - L, y - 1.5, L, 3); if (c % 10 === 0 && c > 0) g.fillText(BN(c), w - 32, y); } });
+  const tape = new THREE.Mesh(new THREE.PlaneGeometry(TW, TH), new THREE.MeshStandardMaterial({ map: tapeT, roughness: 0.6 })); tape.position.set(DOOR.X + DOOR.W / 2 + 0.115, TH / 2, -2.437); door.add(tape);
   /* ---- the ruler on paper with a 7.0 cm line ---- */
   const rulG = new THREE.Group(); G.add(rulG);
   const paper = new THREE.Mesh(new THREE.BoxGeometry(0.297, 0.0008, 0.21), mat('#fbfbf6', { roughness: 0.9 })); paper.position.set(0, TY + 0.0004, K1.Z); paper.receiveShadow = true; rulG.add(paper);
-  const line = box(0.07, 0.0003, 0.0022, mat('#1a1a2e'), -0.05 + 0.035, TY + 0.0009, K1.Z + 0.0305, rulG, false);
-  const rt = canvasTex(2048, 256, (g, w, h) => { g.fillStyle = '#d9b27a'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(120,80,30,.25)'; for (let i = 0; i < 30; i++) g.fillRect(0, Math.random() * h, w, 2);
-    g.fillStyle = '#1a1a2e'; g.font = '700 54px "Hind Siliguri"'; const pm = w / RUL.L;
-    for (let mm = 0; mm <= 300; mm++) { const x = 0.01 * pm + mm * 0.001 * pm; if (x > w - 4) break; const L = mm % 10 === 0 ? 90 : mm % 5 === 0 ? 62 : 40; g.fillRect(x - 2, h - L, 4, L); if (mm % 10 === 0) g.fillText(BN(mm / 10), x - 14, h - 100); } });
-  const rul = new THREE.Mesh(new THREE.BoxGeometry(RUL.L, RUL.T, RUL.W), [mat('#c99f63'), mat('#c99f63'), new THREE.MeshStandardMaterial({ map: rt, roughness: 0.7 }), mat('#c99f63'), mat('#c99f63'), mat('#c99f63')]);
-  rul.castShadow = true; rul.position.set(-0.05 - 0.01 + RUL.L / 2, TY + 0.0008 + RUL.T / 2, K1.Z + 0.03 - 0.0015 - RUL.W / 2); rulG.add(rul);   // its 0 mark (1 cm from its end) on the line's start, the marked edge on the line
+  const line = box(0.07, 0.0003, 0.0022, mat('#1a1a2e'), -0.05 + 0.035, TY + 0.0009, K1.Z + LINE_Z, rulG, false);
+  /* a clear plastic ruler, 5 mm thick, so the line shows through it; the marks are printed on its top face along the near edge.
+     The marks' canvas keeps the ruler's proportions (0.30 x 0.03 m = 2000 x 200 px) */
+  const rt = canvasTex(2000, 200, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#1a1a2e'; g.font = '700 40px "Hind Siliguri"'; g.textAlign = 'center'; const pm = w / RUL.L;
+    for (let mm = 0; mm <= 280; mm++) { const x = 0.01 * pm + mm * 0.001 * pm, L = mm % 10 === 0 ? 70 : mm % 5 === 0 ? 50 : 32; g.fillRect(x - 2, h - L, 4, L); if (mm % 10 === 0) g.fillText(BN(mm / 10), x, h - 84); } });
+  const rul = new THREE.Group();
+  const rb = new THREE.Mesh(new THREE.BoxGeometry(RUL.L, RUL.T, RUL.W), new THREE.MeshStandardMaterial({ color: '#d6ecf5', transparent: true, opacity: 0.3, roughness: 0.08, metalness: 0.05, depthWrite: false })); rb.renderOrder = 2; rul.add(rb);
+  const rm = new THREE.Mesh(new THREE.PlaneGeometry(RUL.L, RUL.W), new THREE.MeshBasicMaterial({ map: rt, transparent: true, depthWrite: false })); rm.rotation.x = -Math.PI / 2; rm.position.y = RUL.T / 2 + 0.0002; rm.renderOrder = 3; rul.add(rm);
+  const redge = new THREE.Mesh(new THREE.BoxGeometry(RUL.L, RUL.T, 0.0008), new THREE.MeshStandardMaterial({ color: '#9cc9dd', transparent: true, opacity: 0.6 })); redge.position.z = RUL.W / 2; rul.add(redge);
+  rul.position.set(-0.05 - 0.01 + RUL.L / 2, TY + 0.0008 + RUL.T / 2, K1.Z + 0.03 - 0.0015 - RUL.W / 2); rulG.add(rul);   // its 0 mark (1 cm from its end) on the line's start, the marked edge on the line
   /* ---- 5 taka coins and an upright ruler ---- */
   const coinT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#c8ccd0'; g.fillRect(0, 0, w, h); g.fillStyle = '#9aa0a6'; for (let i = 0; i < 48; i++) { const a = i * Math.PI / 24; g.beginPath(); g.arc(128 + 108 * Math.cos(a), 128 + 108 * Math.sin(a), 4, 0, 7); g.fill(); }
     g.fillStyle = '#7d848b'; g.font = '700 96px "Hind Siliguri"'; g.textAlign = 'center'; g.fillText('৫', 128, 120); g.font = '700 40px "Hind Siliguri"'; g.fillText('টাকা', 128, 178); });

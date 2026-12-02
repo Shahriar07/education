@@ -16,9 +16,12 @@ These ways of showing an idea were taken from the 3brown1blue Manim skill (MIT l
 6. **Dim, do not remove.** When moving on to the next step, dim what is done instead of removing it, so the student can still see where the step came from; remove it only when the scene changes.
 7. **A number on screen agrees with the narration when it is spoken.** A value that counts up (an angle, a distance) reaches its final value before the narration says that value, and an angle's wedge always reaches its ray while its number is shown (my correction, 2026-11-28: in chapter 9 video 2, ৫গ, the caption said "৩০ ডিগ্রি" while the counter still showed ১৯°).
 
+8. **A calculation is written the way students write it at school**, one step per line with the `=` signs one under another: `৬৪ ইঞ্চি = (৬৪ × ২.৫৪) সেমি`, then `= ১৬২.৬ সেমি`, then `≈ ১ মিটার ৬৩ সেমি` (my correction, 2026-12-03: "amra normally likhi 64 inch = (64 * 2.54) semi = 162.6 semi").
+
 ## Lessons (do not repeat)
 
 | What was wrong | Rule for every video |
 |---|---|
 | (Chapter 9 video 2, ৫গ) The angle counted up while the sentence was spoken and showed ১৯° when the narration said ৩০°; the wedge did not yet reach the ray, so the angle looked different from its number. | Finish every count before the narration says its value (find the word's time from the caption timing); the wedge reaches the ray whenever the number is shown. |
+| (Chapter 1 video 2, ৩ঘ) The conversion was written as loose chips (৬৪ ইঞ্চি × ২.৫৪ = ১৬২.৬ সেমি), not as students write it (2026-12-03). | Write a calculation as at school: one step per line, `=` signs aligned, the unit after the bracket. |
 | (Chapter 11 video 2, ২ঘ) The lever rule was one white card with plain text; বল and বলবাহু had the same yellow, and the labels on the picture were all alike, so nothing tied a term in the formula to its thing in the picture (2026-12-02). | Each quantity gets its own light colour (green, pink, red, blue), used alike for its arrow or bar, its label and its formula term, on a navy panel. |

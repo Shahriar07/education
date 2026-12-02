@@ -893,11 +893,11 @@ const W3 = (function () {
   const ariyan = () => { const A = ROAD.ARI; return { pos: [A.x, A.y, A.z], look: [A.x - 10, A.y + 0.9, A.z + 3.6], fov: 58 }; };
   /* your eyes in the bus: looking out of the kerb-side window, a little towards the front */
   const seat = busX => { const s = ROAD.SEAT, x = busX + s.dx, z = ROAD.LANE_Z + s.dz; return { pos: [x, s.y, z], look: [x + 1.8, s.y - 0.22, z - 2.7], fov: 64 }; };
-  const mix = (a, b, k) => ({ pos: a.pos.map((v, i) => v + (b.pos[i] - v) * k), look: a.look.map((v, i) => v + (b.look[i] - v) * k), fov: a.fov + (b.fov - a.fov) * k, level: !!(a.level && b.level) });
+  const mix = (a, b, k) => ({ pos: a.pos.map((v, i) => v + (b.pos[i] - v) * k), look: a.look.map((v, i) => v + (b.look[i] - v) * k), fov: a.fov + (b.fov - a.fov) * k, level: !!(a.level && b.level), near: Math.min(a.near || 0.12, b.near || 0.12), up: (a.up || [0, 1, 0]).map((v, i) => v + ((b.up || [0, 1, 0])[i] - v) * k) });
   /* c.level: the camera looks straight ahead (level), and the picture is shifted down instead, like a shift lens, so upright
      things (glasses, walls) stay upright; the point c.look still lands at the centre of the frame */
   function setCam(c) {
-    camera.fov = c.fov; camera.position.set(...c.pos);
+    camera.fov = c.fov; camera.position.set(...c.pos); camera.up.set(...(c.up || [0, 1, 0])); camera.near = c.near || 0.12;   /* c.near: a close-up of a few cm (the ruler) needs a near plane of 1 cm */   /* c.up: which way is up on the screen (default: world up) */
     if (c.level) { const dy = c.look[1] - c.pos[1], dh = Math.hypot(c.look[0] - c.pos[0], c.look[2] - c.pos[2]);
       camera.lookAt(c.look[0], c.pos[1], c.look[2]); const f = 540 / Math.tan(c.fov * Math.PI / 360);
       camera.setViewOffset(1920, 1080, 0, -f * dy / dh, 1920, 1080); }
