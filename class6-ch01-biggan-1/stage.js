@@ -4,6 +4,17 @@ const PARTS = {}, ORDER = [];
 const CHIP = 'ষষ্ঠ শ্রেণি · বিজ্ঞান · অধ্যায় <span class="cn">১</span>';   // number in its own span: a clear gap after অধ্যায় even on a phone
 const FADE = 0.4; // seconds, through navy, only at scene boundaries
 
+/* Narration pace, measured from my own voice (2026-12-03): 27 words read at a class-six teaching pace in 15.34 s, so
+   0.568 s per word; each sentence then keeps 0.6 s of quiet so the picture can be taken in (rule 02). A sentence given its own
+   d (a question with a pause) keeps the same pause it had at the old pace (words / 2.1 + 0.45 s), on top of the new reading time.
+   core.js (shared by older videos) is not changed: this video's parts are timed here. */
+const PACE = { SPW: 15.34 / 27, PAD: 0.6, MIN: 2.6 };
+const _mkScene = mkScene;
+mkScene = function (segs, draw) {
+  segs.forEach(sg => { const w = wc(sg.c), now = Math.max(PACE.MIN, w * PACE.SPW + PACE.PAD);
+    sg.d = sg.d ? now + Math.max(0, sg.d - Math.max(2.4, w / 2.1 + 0.45)) : now; });
+  return _mkScene(segs, draw);
+};
 /* meta: {scene, label, title, first, last}  first/last = first/last part of its scene */
 function part(name, meta, segs, draw) {
   const sc = mkScene(segs, draw); sc.name = name; sc.meta = meta;
