@@ -273,7 +273,12 @@ frameV3 = function (o) {
     V.ices[i].scale.set(s, s * 0.9, s); V.ices[i].position.set(c.x, K1.TY + 0.006 + s * 0.45, K1.Z + c.z); V.ices[i].rotation.y = 0.5;
     const pd = c.puddle || 0; V.puddles[i].visible = pd > 0.002; V.puddles[i].scale.setScalar(pd); V.puddles[i].position.set(c.x, K1.TY + 0.0075, K1.Z + c.z); });
   const w = (q.ice || []).find(c => c.wrap !== undefined && (c.wrap > 0 || c.unwrapped));
-  V.gam.visible = !!w; if (w) { const k = ease(cl(w.wrap)); V.gam.scale.set(0.06, 0.03 * k + 0.006, 0.055); V.gam.position.set(w.x + 0.13 * (1 - k), K1.TY + 0.008 + 0.026 * k, K1.Z + w.z - 0.03 * (1 - k)); }
+  V.gam.visible = !!w; if (w) {
+    /* wrapped: a bundle on the plate over the ice. Unwrapped: lifted off in an arc and laid folded on the table, wholly to the
+       right of the plate (plate radius 0.10 m, folded cloth 0.06 m half-width: centre 0.22 m from the plate's centre) */
+    const k = ease(cl(w.wrap)), u = 1 - k;
+    V.gam.scale.set(0.06, 0.03 * k + 0.012 * u, 0.055 - 0.01 * u);
+    V.gam.position.set(w.x + 0.22 * u, K1.TY + (0.008 + 0.026 * k) * k + 0.012 * u + 0.09 * Math.sin(Math.PI * u), K1.Z + w.z); }
 };
 
 /* cameras for this video */
