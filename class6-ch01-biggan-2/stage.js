@@ -8,7 +8,7 @@ const FADE = 0.4; // seconds, through navy, only at scene boundaries
    0.568 s per word; each sentence then keeps 0.6 s of quiet so the picture can be taken in (rule 02). A sentence given its own
    d (a question with a pause) keeps the same pause it had at the old pace (words / 2.1 + 0.45 s), on top of the new reading time.
    core.js (shared by older videos) is not changed: this video's parts are timed here. */
-const PACE = { SPW: 15.34 / 27, PAD: 0.6, MIN: 2.6 };
+const PACE = { SPW: 0.65, PAD: 1.3, MIN: 3.0 };   /* 2026-12-03: slower than the measured 15.34 s / 27 words, with a longer gap, so the video runs 12 minutes or more (my note) */
 const _mkScene = mkScene;
 mkScene = function (segs, draw) {
   segs.forEach(sg => { const w = wc(sg.c), now = Math.max(PACE.MIN, w * PACE.SPW + PACE.PAD);

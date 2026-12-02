@@ -9,7 +9,7 @@
 
 চিত্র ও কাজের তালিকা: plan.md
 
-<!-- generated: 30 parts, 934 words, 9 min 51 s -->
+<!-- generated: 30 parts, 934 words, 12 min 7 s -->
 
 ## দৃশ্য ১: হুক ও শিরোনাম
 
