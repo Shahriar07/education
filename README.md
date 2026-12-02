@@ -28,6 +28,7 @@ Both are clones of this repository. Pull `main` before starting, work on a branc
 
 | Folder | Video | Lessons | Parts | Length | Status |
 |---|---|---|---|---|---|
+| [`class6-ch01-biggan-1/`](class6-ch01-biggan-1/) | বিজ্ঞান, পরীক্ষণ ও পরিমাপের একক | অধ্যায় ১, পাঠ ১-৫ | 35 | 9:21 | Finished 2026-12-03. Style set ক; built as review images first, rendered after approval |
 | [`class6-ch09-alo/`](class6-ch09-alo/) | আলো কী ও কীভাবে চলে | অধ্যায় ৯, পাঠ ১-২ | 31 | 9:31 | Partly rendered: 20 of 31 parts (stopped at `s06_p04`). Older 2D build, see below |
 | [`class6-ch10-goti-1/`](class6-ch10-goti-1/) | স্থিতি ও গতি কী | অধ্যায় ১০, পাঠ ১-২ | 32 | 9:29 | Finished. Narration without book mentions, 2026-12-01 |
 | [`class6-ch10-goti-2/`](class6-ch10-goti-2/) | নানা প্রকার গতি | অধ্যায় ১০, পাঠ ৩-৮ | 34 | 9:45 | Finished. Narration without book mentions, 2026-12-01 |

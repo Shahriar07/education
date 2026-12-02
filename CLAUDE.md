@@ -46,9 +46,29 @@ How to use these files (narration only in the parts, segment indices, rendering 
 
 | Chapter | Name | PDF pages |
 |---|---|---|
+| 1 | বৈজ্ঞানিক প্রক্রিয়া ও পরিমাপ | 6 to 15 |
 | 9 | আলোর ঘটনা | 78 to 86 |
 | 10 | গতি | 87 to 97 |
 | 11 | বল ও সরল যন্ত্র | starts at 98 |
+
+### Chapter 1, বৈজ্ঞানিক প্রক্রিয়া ও পরিমাপ (PDF pages 6 to 15, printed 1 to 10; PDF = printed + 5)
+
+Brief: `class6-ch01-biggan-1\brief.md` (every lesson, figure, activity, equation and নমুনা প্রশ্ন). The PDF was read on the home PC with PyMuPDF installed into a scratch folder (`pip install --target`), since the Read tool has no poppler there either.
+
+| Lessons | Content | Figures and activities |
+|---|---|---|
+| পাঠ ১ | What science is; observation, experiment, reasoning; বিজ্ঞানমনস্ক দৃষ্টিভঙ্গি | Flowchart of the 8 steps of the scientific method |
+| পাঠ ২-৩ | পরীক্ষণ; অনুমিত সিদ্ধান্ত; one চলক changed, all else the same | Experiment: two seedlings, with and without water, 7 steps |
+| পাঠ ৪-৫ | Why exact measurement; a standard (একক); number + unit | Tasks: list 10 events; a rope measured by forearm (16 and 17 হাত); the classroom measured by foot |
+| পাঠ ৬-৭ | রাশি; 7 fundamental units; derived units; MKS, FPS, CGS, SI; metre, kilogram, second; unit tables | None |
+| পাঠ ৮-৯ | Measuring length, mass, time | চিত্র ১.১ (eye over a ruler), ১.২ (coin stack), balance with marbles, ১.৩ (sundial) |
+| পাঠ ১০-১২ and temperature | Area, volume, liquids; kelvin, Celsius, Fahrenheit | চিত্র ১.৪ (measuring cylinder), ১.৫, ১.৬ (thermometer) |
+
+Notes for this chapter:
+
+- Three videos (my decision, 2026-12-03): (1) পাঠ ১-৫, (2) পাঠ ৬-৯, (3) পাঠ ১০-১২ and temperature. The time per পাঠ was set first (rule in `01-textbook.md`).
+- Video 1 (বিজ্ঞান, পরীক্ষণ ও পরিমাপের একক) is finished in `class6-ch01-biggan-1\`: 35 parts, 9 min 21 s, 1,061 words, style set ক; rendered 2026-12-03 after every part was approved as images. Changes from the book (approved): the seedling experiment became a sugar experiment (cold or warm water, 7 steps, flowchart lit at the side); the measuring-by-foot task was left out; no time values are shown (students send theirs in the comments); the hook says only শরবত; the spoon works without a hand. Its places are in `zones1.js`: `K1` dining room and table (glasses that fill to 200 ml, sugar that dissolves, tea cup, measuring jug, ice, gamcha, syrup, tailor's tape), `K2` school verandah (wall magazine, rope, metre stick, bell, clock), `K3` a classroom laid out like a real one, `ST1` a stick whose shadow follows the Sun over Dhaka; its 2D helpers (flowchart, mini flowchart, stopwatch, time bars, steam, rain) in `h1.js`. Table cameras are level with a shifted frame (`level: true`, world3d.js `setCam`). `render.py sheet` draws the review images. Start video 2 from this folder, in style set খ.
+- The book's experiment needs plants, which may not be drawn; chapters 2 to 5 are mostly about plants and animals, so that rule will need your decision before them.
 
 ### Chapter 9, আলোর ঘটনা: lessons and figures
 
