@@ -202,7 +202,7 @@ frameV3 = function (o) {
   /* K5 room {books: n (0..12) or array of [x,z] on the table top, ghosts: n, sq: area fill 0..1, cube: bool} */
   const r = q.room; V.R.visible = !!r;
   if (r) {
-    const nb = r.books || 0; V.books.forEach((b, i) => { b.visible = i < nb; if (!b.visible) return; const rw = Math.floor(i / 4), c = rw === 0 ? i % 4 : 3 - i % 4;   /* the first row fills from the left, later rows from the right (user's note, 2026-12-04) */
+    const nb = r.books || 0; V.books.forEach((b, i) => { b.visible = i < nb; if (!b.visible) return; const c = i % 4, rw = Math.floor(i / 4);   /* from the top left: 4 in a row, then the next row, 3 rows (rule 04, 2026-12-04) */
       const drop = r.drop && i === nb - 1 ? r.drop : 0;
       b.position.set(K5.TX - K5.TW / 2 + K5.BW / 2 + c * K5.BW, K5.TY + K5.BT / 2 + drop, K5.TZ - K5.TD / 2 + K5.BD / 2 + rw * K5.BD); });
     const ng = r.ghosts || 0; V.ghosts.forEach((g, i) => { g.visible = i < ng; const c = i % 3, rw = Math.floor(i / 3); g.position.set(-K5.W / 2 + K5.TW / 2 + c * K5.TW, 0, -K5.D / 2 + K5.TD / 2 + rw * K5.TD); });
