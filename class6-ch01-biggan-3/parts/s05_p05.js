@@ -5,11 +5,12 @@ part('s05_p05', { scene: 5, label: '৫ঙ', last: true, title: "চিত্র
   { c: "তরলের আয়তন মাপতে তরলটা দাগ কাটা মাপচোঙে ঢালি। চোখ সমান রেখে পড়ি: চল্লিশ মিলিলিটার।" },
   { c: "পাশের সিলিন্ডারগুলোর তরলও এভাবে মেপে খাতায় লেখো।" }
 ], function (t, S) {
-  const jx = -0.2, mx = -0.04, f = S.P(0, 0.05, 0.6), lift = ease(cl(f * 4)), pour = cl((f - 0.3) / 0.55), back = cl((f - 0.9) / 0.1);
-  const ml = 40 * ease(pour), jh = (40 - ml) * 1e-6 / (Math.PI * 0.022 * 0.022);
-  const jar0 = { x: jx + 0.1 * lift * (1 - back), y: 0.13 * lift * (1 - back), z: 0, rz: -1.3 * lift * (1 - back), h: jh };
+  /* the jar is lifted and tipped over the cylinder (pour3.js): level water inside, the stream leaves its lip on a falling curve */
+  const jx = -0.2, mx = -0.04, F = pWin(S, 0, 0.05, 0.6);
+  const ps = pourAt({ src: 'jar0', V0: 40, d: 1, rest: { x: jx, z: 0 }, tgt: { x: mx, z: 0, top: MC_TOP(100), ml0: 0, lvl: mcLvl(100) } }, F(t), F(t - 1 / 30));
+  const ml = ps.poured, jar0 = ps.pose;
   const bench = { mc: [{ cap: 100, x: mx, z: 0, ml }], jars: [jar0, { x: 0.12, z: 0, h: 55e-6 / (Math.PI * 0.026 * 0.026) }, { x: 0.26, z: 0, h: 25e-6 / (Math.PI * 0.024 * 0.024) }] };
-  if (pour > 0 && pour < 1) bench.stream = { a: [jar0.x + 0.1, jar0.y + 0.09, 0], b: [mx, MC.Y0 + mlH(100, ml), 0], w: 0.0025 };
+  if (ps.stream) bench.stream = ps.stream;
   let cam;
   if (t < S.A(0) + 0.65 * (S.A(1) - S.A(0))) cam = W3.mix(CV3.bench(-0.05, 0.75, 0.15, 36), CV3.mark(mx, 0, 100, 40, 0.2, 30), ease(S.P(0, 0.6, 0.75)));
   else if (t < S.A(1)) cam = W3.mix(CV3.mark(mx, 0, 100, 40, 0.2, 30), CV3.bench(0.05, 0.75, 0.15, 36), ease(S.P(0, 0.85, 1)));

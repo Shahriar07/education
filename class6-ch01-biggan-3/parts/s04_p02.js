@@ -7,16 +7,18 @@ part('s04_p02', { scene: 4, label: '৪খ', title: "মাপচোঙে ম�
   { c: "তরলের আয়তন মাপার এই দাগ কাটা পাত্রকে বলে মাপচোঙ।" }
 ], function (t, S) {
   const xa = -0.07, xb = 0.07;
-  const f1 = t < S.A(0) ? 0 : S.P(0, 0.35, 0.95), f2 = t < S.A(1) ? 0 : S.P(1, 0.0, 0.45);
-  const m1 = 200 * ease(f1), m2 = 200 * ease(f2);
+  /* each glass is lifted and tipped over its cylinder (pour3.js): narrow glass into the left one, wide glass into the right one */
+  const F1 = pWin(S, 0, 0.35, 0.95), F2 = pWin(S, 1, 0.0, 0.45);
+  const p1 = pourAt({ src: 'narrow', V0: 200, d: 1, rest: { x: -0.25, z: 0.02 }, tgt: { x: xa, z: 0, top: MC_TOP(250), ml0: 0, lvl: mcLvl(250) } }, F1(t), F1(t - 1 / 30));
+  const p2 = pourAt({ src: 'wide', V0: 200, d: -1, rest: { x: 0.25, z: 0.02 }, tgt: { x: xb, z: 0, top: MC_TOP(250), ml0: 0, lvl: mcLvl(250) } }, F2(t), F2(t - 1 / 30));
+  const m1 = p1.poured, m2 = p2.poured;
   let cam;
-  if (t < S.A(1)) cam = CV3.bench(0, 0.55, 0.13, 34);
-  else if (t < S.A(1) + 0.55 * (S.A(2) - S.A(1))) cam = W3.mix(CV3.bench(0, 0.55, 0.13, 34), CV3.mark(xa, 0, 250, 200, 0.2, 32), ease(S.P(1, 0.3, 0.55)));
-  else cam = W3.mix(CV3.mark(xa, 0, 250, 200, 0.2, 32), CV3.bench(0, 0.55, 0.13, 34), ease(S.P(1, 0.75, 1)));
+  if (t < S.A(1)) cam = CV3.bench(0, 0.85, 0.17, 34);
+  else if (t < S.A(1) + 0.55 * (S.A(2) - S.A(1))) cam = W3.mix(CV3.bench(0, 0.85, 0.17, 34), CV3.mark(xa, 0, 250, 200, 0.2, 32), ease(S.P(1, 0.3, 0.55)));
+  else cam = W3.mix(CV3.mark(xa, 0, 250, 200, 0.2, 32), CV3.bench(0, 0.85, 0.17, 34), ease(S.P(1, 0.75, 1)));
   const bench = { mc: [{ cap: 250, x: xa, z: 0, ml: m1 }, { cap: 250, x: xb, z: 0, ml: m2 }],
-    glasses: { narrow: { x: -0.25, z: 0.02, ml: 200 - m1 }, wide: { x: 0.25, z: 0.02, ml: 200 - m2 } } };
-  if (f1 > 0 && f1 < 1) bench.stream = { a: [xa - 0.03, 0.24, 0], b: [xa, MC.Y0 + mlH(250, m1), 0], w: 0.003 };
-  if (f2 > 0 && f2 < 1) bench.stream = { a: [xb + 0.03, 0.24, 0], b: [xb, MC.Y0 + mlH(250, m2), 0], w: 0.003 };
+    glasses: { narrow: p1.pose, wide: p2.pose } };
+  if (p1.stream || p2.stream) bench.stream = p1.stream || p2.stream;
   const P = W3.frame({ cam, v3: { bench } });
   let s = '', u = '';
   if (t >= S.A(1)) { [[xa, S.P(1, 0.15, 0.3)], [xb, S.P(1, 0.6, 0.75)]].forEach(([x, o]) => { const [sx, sy] = bq(P, x, MC.Y0 + mlH(250, 200), 0.022); u += labQ(sx, sy - 70, '২০০ মিলি', Q3.vol, o * (t < S.A(3) ? 1 : 0.5), 52); }); }

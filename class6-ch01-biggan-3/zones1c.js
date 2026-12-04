@@ -127,7 +127,8 @@ buildV3 = function (k) {
     const sh = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.0015, r + 0.0015, H, 40, 1, true), glassM()); sh.position.y = H / 2 + 0.006; sh.renderOrder = 3; g.add(sh);
     const bs = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.5, r * 1.6, 0.008, 32), new THREE.MeshStandardMaterial({ color: '#dff0f6', transparent: true, opacity: 0.5 })); bs.position.y = 0.004; g.add(bs);
     const w = new THREE.Mesh(new THREE.CylinderGeometry(r - 0.0003, r - 0.0003, 1, 32), waterM()); w.renderOrder = 1; g.add(w);
-    g.userData = { r, H, w }; return g; }
+    const dyn = new THREE.Mesh(new THREE.BufferGeometry(), waterM()); dyn.renderOrder = 1; dyn.visible = false; g.add(dyn);
+    g.userData = { r, H, w, dyn }; return g; }
   const jars = [mkJar(0.022, 0.24), mkJar(0.026, 0.2), mkJar(0.024, 0.22)];
   /* two glasses of 200 ml */
   function mkGlass(kind) { const s = GLS[kind], g = new THREE.Group(); B.add(g);
@@ -135,7 +136,8 @@ buildV3 = function (k) {
     const bs = new THREE.Mesh(new THREE.CylinderGeometry(s.R + 0.002, s.R + 0.002, GLS.B, 40), new THREE.MeshStandardMaterial({ color: '#dff0f6', transparent: true, opacity: 0.4, depthWrite: false })); bs.position.y = GLS.B / 2; g.add(bs);
     const rm = new THREE.Mesh(new THREE.TorusGeometry(s.R + 0.002, 0.0014, 6, 48), new THREE.MeshStandardMaterial({ color: '#fff', transparent: true, opacity: 0.7 })); rm.rotation.x = Math.PI / 2; rm.position.y = s.H; g.add(rm);
     const w = new THREE.Mesh(new THREE.CylinderGeometry(s.R - 0.0003, s.R - 0.0003, 1, 40), waterM()); w.renderOrder = 1; g.add(w);
-    g.userData = { s, w }; return g; }
+    const dyn = new THREE.Mesh(new THREE.BufferGeometry(), waterM()); dyn.renderOrder = 1; dyn.visible = false; g.add(dyn);
+    g.userData = { s, w, dyn }; return g; }
   const glasses = { wide: mkGlass('wide'), wide2: mkGlass('wide'), narrow: mkGlass('narrow') };
   /* a pouring stream: a tube rebuilt along a falling curve each frame */
   const streamM = new THREE.MeshStandardMaterial({ color: '#8fd0f0', transparent: true, opacity: 0.7, roughness: 0.1, depthWrite: false });
@@ -214,11 +216,16 @@ frameV3 = function (o) {
      stone:{x,y,z}, bolt:{x,y,z}, geo:{x,z}, sci:{x,z}, cm1:{x,z}, bottle:{x,z}, stream:{a:[x,y,z], b:[x,y,z], w} } (bench-local x, z; y above the top) */
   const b = q.bench; V.B.visible = !!b; V.stream.visible = false; V.thread.visible = false; V.threads.forEach(m => m.visible = false);
   if (b) {
+    /* a tipped container (s.tilt = {src, ml}): its water is the level-topped body computed in pour3.js, in place of the upright column */
+    function tipped(g, s) { const d = g.userData.dyn; d.visible = false; if (!s || !s.tilt) return; g.userData.w.visible = false; if (s.tilt.ml < 0.05) return;
+      const pos = []; pWater(PSRC[s.tilt.src], s.rz || 0, s.tilt.ml).forEach(f => { for (let i = 1; i + 1 < f.length; i++) [f[0], f[i], f[i + 1]].forEach(p => pos.push(p[0], p[1], p[2])); });
+      d.geometry.dispose(); d.geometry = new THREE.BufferGeometry(); d.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); d.geometry.computeVertexNormals(); d.visible = true; }
     const at = (g, s) => { g.visible = !!s; if (s) { g.position.set(s.x, K6.TY + (s.y || 0), K6.Z + s.z); g.rotation.set(s.rx || 0, s.rot || 0, s.rz || 0); } };
     [100, 250].forEach(cap => V.mcs[cap].forEach((g, i) => { const s = (b.mc || []).filter(m => m.cap === cap)[i]; at(g, s); if (!s) return;
       const h = mlH(cap, s.ml || 0); g.userData.w.visible = g.userData.wt.visible = h > 0.0005; g.userData.w.scale.y = Math.max(h, 0.0001); g.userData.w.position.y = MC.Y0 + h / 2; g.userData.wt.position.y = MC.Y0 + h; }));
-    V.jars.forEach((g, i) => { const s = (b.jars || [])[i]; at(g, s); if (!s) return; const h = s.h || 0; g.userData.w.visible = h > 0.001; g.userData.w.scale.y = Math.max(h, 0.0001); g.userData.w.position.y = 0.008 + h / 2; });
-    ['wide', 'wide2', 'narrow'].forEach(kd => { const g = V.glasses[kd], s = (b.glasses || {})[kd]; at(g, s); if (!s) return; const R = GLS[kd === 'wide2' ? 'wide' : kd].R, h = (s.ml || 0) * 1e-6 / (Math.PI * R * R); g.userData.w.visible = h > 0.001; g.userData.w.scale.y = Math.max(h, 0.0001); g.userData.w.position.y = GLS.B + h / 2; });
+    V.jars.forEach((g, i) => { const s = (b.jars || [])[i]; at(g, s); if (!s) return; const h = s.h || 0; g.userData.w.visible = h > 0.001; g.userData.w.scale.y = Math.max(h, 0.0001); g.userData.w.position.y = 0.008 + h / 2; 
+      tipped(g, s); });
+    ['wide', 'wide2', 'narrow'].forEach(kd => { const g = V.glasses[kd], s = (b.glasses || {})[kd]; at(g, s); if (!s) return; const R = GLS[kd === 'wide2' ? 'wide' : kd].R, h = (s.ml || 0) * 1e-6 / (Math.PI * R * R); g.userData.w.visible = h > 0.001; g.userData.w.scale.y = Math.max(h, 0.0001); g.userData.w.position.y = GLS.B + h / 2; tipped(g, s); });
     at(V.brick, b.brick); at(V.brick2, b.brick2);
     /* slab {x, z, rot, h}: base sheet at height h, violet volume from 0 to h */
     at(V.slab, b.slab); if (b.slab) { const h = Math.max(b.slab.h || 0, 0.0005); V.slabBase.position.y = h + 0.001; V.slabVol.visible = V.slabE.visible = h > 0.001; V.slabVol.scale.y = V.slabE.scale.y = h; V.slabVol.position.y = V.slabE.position.y = h / 2; } at(V.stone, b.stone); at(V.bolt, b.bolt); at(V.geo, b.geo); at(V.sci, b.sci); at(V.cm1, b.cm1); at(V.bottle, b.bottle);
@@ -229,10 +236,12 @@ frameV3 = function (o) {
     /* threads [[a, b]] in bench-local coordinates (y above the top) */
     (b.threads || []).forEach((ab, i) => { const m = V.threads[i]; const p = ab[0].map((v, j) => v + [K6.X, K6.TY, K6.Z][j]), h = ab[1].map((v, j) => v + [K6.X, K6.TY, K6.Z][j]);
       m.visible = true; m.scale.y = Math.hypot(h[0] - p[0], h[1] - p[1], h[2] - p[2]); m.position.set((p[0] + h[0]) / 2, (p[1] + h[1]) / 2, (p[2] + h[2]) / 2); m.lookAt(h[0], h[1], h[2]); m.rotateX(Math.PI / 2); });
-    if (b.stream) { const a = b.stream.a.map((v, i) => v + [K6.X, K6.TY, K6.Z][i]), e = b.stream.b.map((v, i) => v + [K6.X, K6.TY, K6.Z][i]);
-      /* water leaving the lip falls on a parabola: x and z go evenly, y = a + (e - a) f^2 */
-      const pts = []; for (let i = 0; i <= 16; i++) { const f = i / 16; pts.push(new THREE.Vector3(a[0] + (e[0] - a[0]) * f, a[1] + (e[1] - a[1]) * f * f, a[2] + (e[2] - a[2]) * f)); }
-      V.stream.geometry.dispose(); V.stream.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, b.stream.w || 0.003, 8, false); V.stream.visible = true; }
+    /* the stream (pour3.js): points along the falling curve with their radii; a tube whose rings shrink as the water speeds up */
+    if (b.stream) { const O = [K6.X, K6.TY, K6.Z], pts = b.stream.pts.map(p => p.map((v, j) => v + O[j])), R = b.stream.r, M = 12, pos = [], idx = [];
+      pts.forEach((p, i) => { const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)], tx = q[0] - o[0], ty = q[1] - o[1], tl = Math.hypot(tx, ty) || 1, nx = -ty / tl, ny = tx / tl;
+        for (let m = 0; m < M; m++) { const a = 2 * Math.PI * m / M, ca = Math.cos(a) * R[i], sa = Math.sin(a) * R[i]; pos.push(p[0] + nx * ca, p[1] + ny * ca, p[2] + sa); } });
+      for (let i = 0; i + 1 < pts.length; i++) for (let m = 0; m < M; m++) { const a = i * M + m, b2 = i * M + (m + 1) % M, c = a + M, d = b2 + M; idx.push(a, c, b2, b2, c, d); }
+      V.stream.geometry.dispose(); V.stream.geometry = new THREE.BufferGeometry(); V.stream.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); V.stream.geometry.setIndex(idx); V.stream.geometry.computeVertexNormals(); V.stream.visible = true; }
   }
   V.T7.visible = !!q.roof;
   V.Yd.visible = !!q.yard;
