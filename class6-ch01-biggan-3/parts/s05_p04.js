@@ -6,7 +6,7 @@ part('s05_p04', { scene: 5, label: '৫ঘ', title: "এবড়োখেবড
   { c: "একই কাজ করি। ছোট পাথরটা ডোবালে পানি চল্লিশ থেকে বাহান্নতে ওঠে। পাথরের আয়তন বারো ঘন সেন্টিমিটার।" },
   { c: "একটা লোহার নাট-বল্টু ডোবালে পানি ওঠে পঁয়তাল্লিশে। এর আয়তন পাঁচ ঘন সেন্টিমিটার।" }
 ], function (t, S) {
-  const xs = FIG14.xL, xb = FIG14.xR, Hs = 0.03, Hb = 0.05;
+  const xs = FIG14.xL, xb = FIG14.xR, Hs = 0.03, Hb = 0.032;
   const ys = 0.15 - 0.145 * ease(S.P(1, 0.05, 0.45)), yb = 0.15 - 0.145 * ease(S.P(2, 0.05, 0.45));
   const ls = sinkLevel(100, 40, 12e-6 / Hs, Hs, ys), lb = sinkLevel(100, 40, 5e-6 / Hb, Hb, yb);
   const cam = t < S.A(1) ? CV3.bench(0, 0.75, 0.17, 34) : t < S.A(2) ? W3.mix(CV3.bench(0, 0.75, 0.17, 34), CV3.bench(xs, 0.5, 0.14, 34), ease(S.P(1, 0, 0.3))) : W3.mix(CV3.bench(xs, 0.5, 0.14, 34), CV3.bench(xb, 0.5, 0.14, 34), ease(S.P(2, 0, 0.3)));

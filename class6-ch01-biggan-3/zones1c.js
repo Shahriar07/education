@@ -156,9 +156,10 @@ buildV3 = function (k) {
   /* the thread's knot: two turns round the piece's middle */
   [0.45, 0.55].forEach(f => { const t = new THREE.Mesh(new THREE.TorusGeometry(Math.hypot(PIECE.L, PIECE.W) / 2 * 0.78, 0.0008, 4, 24), threadM); t.scale.set(1, PIECE.W / PIECE.L, 1); t.rotation.x = Math.PI / 2; t.position.y = PIECE.H * f; piece.add(t); });
   const stone = new THREE.Group(); B.add(stone); const stM = mkStone(stone, 12, 1.7); stM.position.y = stM.userData.halfH * 0.95;
-  /* bolt M10 x 45 mm with a nut: shank 3.5 cm^3 + head and nut 1.5 cm^3 = 5 cm^3 (made to that volume) */
+  /* bolt M10 x 25 mm with a nut, 3.2 cm tall, so it goes wholly under the water (45 ml stands 4.4 cm in the cylinder; user's note 2026-12-04):
+     shank pi 0.5² x 2.5 = 1.96 cm³ + hex head 2.598 x 0.95² x 0.7 = 1.64 cm³ + hex nut less its hole 1.88 − 0.63 = 1.25 cm³ = 4.85 ≈ 5 cm³ */
   const bolt = new THREE.Group(); B.add(bolt); const stl = mat('#9aa2a8', { metalness: 0.8, roughness: 0.35 });
-  const shank = cyl(0.005, 0.005, 0.045, stl, 0, 0.0225, 0, bolt, 16); const head = cyl(0.0095, 0.0095, 0.007, stl, 0, 0.0485, 0, bolt, 6); const nut = cyl(0.0095, 0.0095, 0.008, stl, 0, 0.015, 0, bolt, 6);
+  const shank = cyl(0.005, 0.005, 0.025, stl, 0, 0.0125, 0, bolt, 16); const head = cyl(0.0095, 0.0095, 0.007, stl, 0, 0.0285, 0, bolt, 6); const nut = cyl(0.0095, 0.0095, 0.008, stl, 0, 0.009, 0, bolt, 6);
   /* geometry box (16 x 8 x 2 cm, painted tin) and the science book (26 x 19 x 1.5 cm) */
   const geo = new THREE.Group(); B.add(geo);
   const geoT = canvasTex(640, 320, (g, w, h) => { g.fillStyle = '#c0392b'; g.fillRect(0, 0, w, h); g.fillStyle = '#f7d774'; g.fillRect(20, 20, w - 40, h - 40); g.fillStyle = '#c0392b'; g.font = '700 70px "Hind Siliguri"'; g.textAlign = 'center'; g.fillText('জ্যামিতি বাক্স', w / 2, h / 2 + 24); });
