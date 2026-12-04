@@ -16,7 +16,9 @@ part('s08_p01', { scene: 8, label: '৮ক', first: true, title: "নিজে �
   const yb = t < S.A(2) ? 0.13 : 0.13 - 0.125 * ease(S.P(2, 0.1, 0.8)), J = jugSet(yb);
   const wide = { pos: [K1.X + 0.05, K1.TY + 0.2, K1.Z + 0.68], look: [K1.X + 0.05, K1.TY + 0.17, K1.Z], fov: 34, level: true };
   const mark = { pos: [K1.X, K1.TY + 0.004 + J.h, K1.Z + 0.2], look: [K1.X, K1.TY + 0.004 + J.h, K1.Z], fov: 30, near: 0.02 };
-  const cam = t < S.A(1) ? wide : t < S.A(2) ? W3.mix(wide, mark, ease(S.P(1, 0.3, 0.6))) : W3.mix(mark, wide, ease(S.P(2, 0, 0.35)));
+  /* while the stone goes in, the jug and the hand both in the picture: 0.6 m away, the frame spans about 0 to 0.30 m above the table */
+  const low = { pos: [K1.X + 0.05, K1.TY + 0.16, K1.Z + 0.6], look: [K1.X + 0.05, K1.TY + 0.13, K1.Z], fov: 34, level: true };
+  const cam = t < S.A(1) ? wide : t < S.A(2) ? W3.mix(wide, mark, ease(S.P(1, 0.3, 0.6))) : W3.mix(mark, low, ease(S.P(2, 0, 0.35)));
   const P = W3.frame(Object.assign({ cam }, J));
   let u = banner('নিজে করো', S.P(0, 0, 0.1), t < S.A(1) ? 1 : 0, 110), s = '';
   if (t < S.A(1)) u += `<div class="abs" style="left:60px;top:260px;width:600px;background:rgba(15,27,61,.92);border:3px solid #33488c;border-radius:30px;padding:24px 30px;box-sizing:border-box;color:#fff;font-size:46px;font-weight:700;line-height:1.55;opacity:${S.P(0, 0.15, 0.3).toFixed(2)}">উপকরণ<br>• দাগ কাটা মাপের জগ<br>• পানি<br>• সুতা<br>• ছোট একটা পাথর</div>`;
