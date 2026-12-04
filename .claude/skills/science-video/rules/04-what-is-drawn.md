@@ -6,6 +6,7 @@ Read at: stage 2 (the plan: what replaces a person, tree or animal), stage 4 (bu
 
 - Never draw a complete living creature: no human, animal, bird, fish or insect, and no face, head or human-shaped shadow or silhouette.
 - A separate hand, finger or eye may be drawn when needed (a hand lighting a candle, an eye at the end of a light ray). Hands have their own rules in 05-hands.md.
+- An armpit with its upper arm may be drawn when a thermometer is held there: the side of the chest and the arm pressed down over the thermometer, in a shirt, filmed so close that no head, face or whole body shows (my decision, 2026-12-04: "you can simply draw an armpit and place a thermometer there").
 - A skull or a bone may be shown (2026-11-25: it is not a living being). In chapter 11 the jaw, foot and arm are shown as bones.
 - Do not draw trees, plants or crop fields. A fruit such as a mango is allowed. Sky, sun, moon, stars, water, buildings and objects are allowed.
 - When a textbook figure shows a person or trees, keep the arrangement of the figure but replace the person with a single eye or a hand, and trees with a lamp post (the chapter 10 book itself lists the lamp post as a thing at rest).
@@ -30,6 +31,7 @@ Read at: stage 2 (the plan: what replaces a person, tree or animal), stage 4 (bu
 
 | What was wrong | Rule for every video |
 |---|---|
+| (Chapter 1 video 3, plan) The textbook's thermometer goes under the arm, which the rules did not allow to be drawn (2026-12-04). | An armpit and upper arm may be drawn for a thermometer, never a head, face or whole body. |
 | (Video 1) The mango did not look real. | Realistic objects, checked frame by frame. |
 | (Chapter 1 video 2, ১ক) The numbers on the height tape looked stretched top to bottom: a 256 x 4096 picture was painted on a 4 cm x 1.9 m tape (2026-12-03). | A texture with writing has the object's own proportions. |
 | (Motion video) Every shop on the street showed the same coloured boxes, so the fruit shop (ফল ঘর) had no fruit. I pointed this out on 2026-11-18. | Everything on screen shows what it is or what its label says: a fruit shop shows fruit, a bookshop books, a pharmacy medicine, a tea stall a kettle and glasses. Draw goods per shop type (shopGoods in world3d.js), and before the full render take a close look at every sign, shop and labelled object. |

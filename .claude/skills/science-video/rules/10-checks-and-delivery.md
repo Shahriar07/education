@@ -28,6 +28,7 @@ These caught problems before and must be done every time:
 - [ ] Bangla text renders correctly, and captions do not cover anything important.
 - [ ] The narration never cites the book ("বই বলে", "বইয়ের চিত্র", spoken figure or activity numbers) and never says "হুক"; an answer to the opening puzzle asks the puzzle again in full.
 - [ ] Title, chip and term cards follow the fixed format.
+- [ ] Every 3D part has a camera move (pan, side to top, orbit, zoom) that shows what its narration says.
 - [ ] Every "who sees what" is filmed from that person's eyes, after one outside view of who is where.
 - [ ] Every moving thing stays in view for its whole sentence, including near the end of each part.
 - [ ] Every change from the textbook (a person moved, an object replaced or left out) is listed in the delivery note and was approved.
