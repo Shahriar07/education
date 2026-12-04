@@ -62,8 +62,8 @@ buildV3 = function (k) {
   box(K5.TW - 0.08, 0.1, K5.TD - 0.08, lg, 0, K5.TY - 0.08, 0, tbl); box(0.4, 0.07, 0.01, mat('#8a5a30'), 0.25, K5.TY - 0.08, K5.TD / 2 - 0.035, tbl); cyl(0.008, 0.008, 0.02, mat('#c9a24a', { metalness: 0.8 }), 0.25, K5.TY - 0.08, K5.TD / 2 - 0.025, tbl, 8).rotation.x = Math.PI / 2;
   /* maths books, 30 x 20 cm, 1.6 cm thick: cover printed with the title (its canvas has the cover's own 3:2 proportions) */
   /* a real book is portrait (20 cm wide, 30 cm tall): the cover is drawn upright on a 400 x 600 page and turned a quarter turn onto the 30 x 20 cm face,
-     so the book lies sideways on the table, its top towards the left (user's note, 2026-12-04: "gonit likha ta landscape na hoye portrait hobe") */
-  const coverT = canvasTex(600, 400, (g, w, h) => { g.fillStyle = '#2c6e9e'; g.fillRect(0, 0, w, h); g.translate(0, h); g.rotate(-Math.PI / 2); const W = h, H = w;
+     so the book lies sideways on the table, its top towards the right (turned 180° from the first try at the user's request, 2026-12-04) (user's note, 2026-12-04: "gonit likha ta landscape na hoye portrait hobe") */
+  const coverT = canvasTex(600, 400, (g, w, h) => { g.fillStyle = '#2c6e9e'; g.fillRect(0, 0, w, h); g.translate(w, 0); g.rotate(Math.PI / 2); const W = h, H = w;
     g.fillStyle = '#f4c542'; g.fillRect(0, 0, W, 80); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '700 92px "Hind Siliguri"'; g.fillText('গণিত', W / 2, 270);
     g.font = '600 50px "Hind Siliguri"'; g.fillText('ষষ্ঠ শ্রেণি', W / 2, 360); g.strokeStyle = '#fff'; g.lineWidth = 6; g.strokeRect(30, 120, W - 60, H - 160); });
   const pageM = mat('#f3efe4'), coverM = new THREE.MeshStandardMaterial({ map: coverT, roughness: 0.6 }), backM = mat('#2c6e9e');
