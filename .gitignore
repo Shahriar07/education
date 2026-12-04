@@ -36,3 +36,8 @@ desktop.ini
 
 *.stackdump
 **/out/make-state.json
+
+# review images (render.py sheet, stills, phone): regenerated, never committed
+*/out/sheets/
+*/out/still_*.jpg
+*/out/dbg_*.jpg

@@ -4,7 +4,7 @@ Read at: stage 4 (building), stage 6 (rendering and joining). The files of the r
 
 ## Build the video in small parts
 
-- Split every scene into short parts (shots) of roughly 10 to 30 seconds, each showing one idea. A part that grows past 30 seconds is split in two.
+- Split every scene into short parts (shots) of roughly 10 to 35 seconds, each showing one idea. A part that grows past 35 seconds is split in two (2026-12-03: 30 seconds became 35 when the pace was slowed).
 - Each part is its own source file and its own rendered clip, named by scene and part: `s03_p02.mp4`. All clips use identical size, frame rate and encoder settings.
 - The full video is made by joining the clips without re-encoding.
 - When I ask for a change, change and re-render only the affected part, then re-join. Never rebuild the whole video for a local change.
@@ -17,7 +17,7 @@ Read at: stage 4 (building), stage 6 (rendering and joining). The files of the r
 - If it is not attached, build the same thing: an HTML page with an SVG layer for drawings and an HTML layer for text, a function that draws any frame of any part, and a script that screenshots each frame with headless Chrome and pipes them to ffmpeg.
 - In this project, start from the reference build described under "Project setup" in CLAUDE.md: a copy of the latest finished 3D video folder.
 - One source file and one MP4 per part. Join with ffmpeg's concat demuxer and `-c copy`.
-- Drive all timing from the captions: each part is a list of caption segments, each segment's length is calculated from its word count, and every animation is keyed to a segment. This lets you refit a part to my recorded voice by changing only its segment durations.
+- Drive all timing from the captions: each part is a list of caption segments, each segment's length is calculated from its word count at the pace in 02-episode-and-narration.md (`PACE` in `stage.js`, which wraps core.js's `mkScene`; core.js itself stays unchanged for the older videos), and every animation is keyed to a segment. This lets you refit a part to my recorded voice by changing only its segment durations.
 - Everything with real objects or places is 3D (three.js on a canvas under the SVG and caption layers), built in metres; 3D is always preferred. Only diagrams, term cards, title, recap and question cards, and space scenes stay 2D.
 - New places and objects go into their own zone files next to `world3d.js` (`zones3.js`, `zones9.js`, `zones11.js` ...), placed far along x, called by hooks in `world3d.js`.
 - Keep the narration only in the part files and generate the script's scene section from them, so the script and the video never disagree. After changing narration, run `render.py script` so script.md follows.
