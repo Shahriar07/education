@@ -61,8 +61,11 @@ buildV3 = function (k) {
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(0.045, K5.TY - 0.03, 0.045, lg, a * (K5.TW / 2 - 0.04), (K5.TY - 0.03) / 2, b * (K5.TD / 2 - 0.04), tbl));
   box(K5.TW - 0.08, 0.1, K5.TD - 0.08, lg, 0, K5.TY - 0.08, 0, tbl); box(0.4, 0.07, 0.01, mat('#8a5a30'), 0.25, K5.TY - 0.08, K5.TD / 2 - 0.035, tbl); cyl(0.008, 0.008, 0.02, mat('#c9a24a', { metalness: 0.8 }), 0.25, K5.TY - 0.08, K5.TD / 2 - 0.025, tbl, 8).rotation.x = Math.PI / 2;
   /* maths books, 30 x 20 cm, 1.6 cm thick: cover printed with the title (its canvas has the cover's own 3:2 proportions) */
-  const coverT = canvasTex(600, 400, (g, w, h) => { g.fillStyle = '#2c6e9e'; g.fillRect(0, 0, w, h); g.fillStyle = '#f4c542'; g.fillRect(0, 0, w, 70); g.fillStyle = '#fff'; g.font = '700 84px "Hind Siliguri"'; g.textAlign = 'center'; g.fillText('গণিত', w / 2, 210);
-    g.font = '600 46px "Hind Siliguri"'; g.fillText('ষষ্ঠ শ্রেণি', w / 2, 290); g.strokeStyle = '#fff'; g.lineWidth = 6; g.strokeRect(30, 100, w - 60, h - 130); });
+  /* a real book is portrait (20 cm wide, 30 cm tall): the cover is drawn upright on a 400 x 600 page and turned a quarter turn onto the 30 x 20 cm face,
+     so the book lies sideways on the table, its top towards the left (user's note, 2026-12-04: "gonit likha ta landscape na hoye portrait hobe") */
+  const coverT = canvasTex(600, 400, (g, w, h) => { g.fillStyle = '#2c6e9e'; g.fillRect(0, 0, w, h); g.translate(0, h); g.rotate(-Math.PI / 2); const W = h, H = w;
+    g.fillStyle = '#f4c542'; g.fillRect(0, 0, W, 80); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '700 92px "Hind Siliguri"'; g.fillText('গণিত', W / 2, 270);
+    g.font = '600 50px "Hind Siliguri"'; g.fillText('ষষ্ঠ শ্রেণি', W / 2, 360); g.strokeStyle = '#fff'; g.lineWidth = 6; g.strokeRect(30, 120, W - 60, H - 160); });
   const pageM = mat('#f3efe4'), coverM = new THREE.MeshStandardMaterial({ map: coverT, roughness: 0.6 }), backM = mat('#2c6e9e');
   const books = []; for (let i = 0; i < 12; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(K5.BW - 0.004, K5.BT, K5.BD - 0.004), [backM, pageM, coverM, backM, pageM, pageM]); b.castShadow = b.receiveShadow = true; b.visible = false; R.add(b); books.push(b); }
   /* ghost tables: the table's footprint, as pale see-through boxes, 3 across the back wall x 5 down the room */
