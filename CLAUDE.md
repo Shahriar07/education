@@ -12,6 +12,7 @@ This project lives on two computers, each with a clone of the same git repositor
 |---|---|---|
 | Project root | `D:\Personal\Self-Study\education\education` (moved here from `C:\Users\h.m.shahriar\Downloads\goti` on 2026-11-18) | `D:\Projects\AI-educational-video\education` (cloned 2026-11-25) |
 | Class six science book | `Science_compressed.pdf` in the root | `C:\Users\H M Shahriar\Downloads\books\Science_compressed-6.pdf` (the path contains spaces: always quote it). The same folder has the class 7, class 8 and class 9-10 books |
+| Class seven science book | not yet copied | `D:\Projects\AI-educational-video\Science_compressed-7.pdf` (outside the project root; 166 pages, about 60 MB, no text layer). The class 6, 8 and 9-10 books are in the same folder |
 | Python environment | `.venv` in the root | `.venv` in the root (set up 2026-11-26; chapter 9 video 1 was rendered with it) |
 | Used for | Chapters 10 and 11 | Chapter 9 (the first videos), review and backup |
 
@@ -123,6 +124,33 @@ Notes for this chapter:
 - The book numbers two figures ১১.১৫ (screwdrivers; human body).
 - Video 1 (বল ও সরল যন্ত্র কী) is finished in `class6-ch11-bol-1\`: 35 parts, 9 min 45 s, 1,122 words (2026-12-01: narration no longer cites the book; changed parts re-rendered); first render 2026-11-26, then 23 parts re-rendered after my notes and ৭খ again on 2026-11-27. New files: `zones11.js` to `zones11e.js` (rod and stones, room set with door, switch and chair, tubewell, cart, marbles, bat, microbus, rubber, tools and well, can, shil-pata, mouse, ruler) and, in `science-video-template\hand\`, `hands3d.js` with `mesh_<pose>.js` (the 3D hands). The rod of চিত্র ১১.৩ is called "শক্ত দণ্ড" and rests on a small rounded stone as in the book. On 2026-11-27 the scissors (৬ঘ), the microbus hands (৪ক-৪খ) and the marbles (৩খ) were redone and 10 parts re-rendered for the caption digit ১.
 - Video 2 (লিভার, হেলানো তল, কপিকল ও মানবদেহ, পাঠ ৪-১২) is finished in `class6-ch11-bol-2\`: 39 parts, 12 min 34 s, 1,464 words (2026-12-01: narration no longer cites the book; changed parts re-rendered. 2026-12-02: the lever rule shown in both of the book's forms, term by term with numbers, and scene 2 in the quantity colours: new parts ২ঘ to ২ছ, new file `zones11q.js`), delivered 2026-11-27. New files: `zones11f.js` (plank lever), `zones11g.js` (workshop, জাঁতি, হাতুড়ি, ঢেঁকি, shop নিক্তি), `zones11h.js` (truck, ramp and drum, bridge and stairs, jack screw, flag pole, movable pulley, wheel and axle, screwdrivers), `zones11i.js` (bottle opener, door knob, ruler and coins, and the 2D bones: skull with jaw, foot, arm); `hands3d.js` gained `mirror` and `toward`. Its `index.html` takes the digit ১ from the 700 font file for weights 400 and 600, which draw it in a looped form. Start chapter 12 from a copy of this folder.
+
+## Class seven science (from 2026-12-05; ages 12 to 13)
+
+Chapter index (from the সূচিপত্র, PDF page 5; PDF = printed + 5 checked for chapter 1):
+
+| Chapter | Name | Printed pages |
+|---|---|---|
+| 1 | নিম্নশ্রেণির জীব | 1 to 9 |
+| 2 | উদ্ভিদ ও প্রাণীর কোষীয় সংগঠন | 10 to 21 |
+| 3 | উদ্ভিদের বাহ্যিক বৈশিষ্ট্য | 22 to 31 |
+| 4 | শ্বসন | 32 to 40 |
+| 5 | পরিপাকতন্ত্র এবং রক্ত সংবহনতন্ত্র | 41 to 54 |
+| 6 | পদার্থের গঠন | 55 to 65 |
+| 7 | শক্তির ব্যবহার | 66 to 79 |
+| 8 | শব্দের কথা | 80 to 89 |
+| 9 | তাপ ও তাপমাত্রা | 90 to 100 |
+| 10 | বিদ্যুৎ ও চুম্বকের ঘটনা | 101 to 111 |
+| 11 | পারিপার্শ্বিক পরিবর্তন ও বিভিন্ন ঘটনা | 112 to 122 |
+| 12 | সৌরজগৎ ও আমাদের পৃথিবী | 123 to 134 |
+| 13 | প্রাকৃতিক পরিবেশ এবং দূষণ | 135 to 145 |
+| 14 | জলবায়ু পরিবর্তন | 146 to 160 |
+
+### Chapter 1, নিম্নশ্রেণির জীব (PDF pages 6 to 14, printed 1 to 9)
+
+- Only পাঠ ১-৭ are made into video; পাঠ ৮-৯ (স্বাস্থ্যঝুঁকি সৃষ্টিতে অণুজীবের ভূমিকা) and পাঠ ১০ (প্রতিরোধ ও প্রতিকার) are left out (my decision, 2026-12-05).
+- Microorganisms are shown as coloured pictures, and of a plant only the needed part (rule in `04-what-is-drawn.md`, 2026-12-05).
+- Brief: `class7-ch01-onujib-1\brief.md`. Start the build from a copy of `class6-ch01-biggan-3\`.
 
 ## Rules for every video
 
