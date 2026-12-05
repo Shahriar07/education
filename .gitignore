@@ -41,3 +41,4 @@ desktop.ini
 */out/sheets/
 */out/still_*.jpg
 */out/dbg_*.jpg
+**/out/render-log.txt
