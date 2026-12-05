@@ -12,7 +12,8 @@
 const M1 = { X: 11000, W: 3.6, D: 3.0, H: 2.8, TY: 0.76, TZ: -0.85 };
 const M2 = { X: 11100, W: 4.0, D: 3.2, H: 2.9, TY: 0.86, TZ: -1.0 };
 M2.MX = 0; M2.MZ = M2.TZ + 0.02;          /* microscope foot centre, bench-local x and world z */
-M2.STAGE = 0.13; M2.EYE = 0.40;          /* stage top and eyepiece top above the bench */
+M2.STAGE = 0.13; M2.EYEA = 0.7;           /* stage top above the bench; eyepiece tube tilt (40 deg toward the front) */
+M2.EYE = 0.322 + 0.108 * Math.cos(M2.EYEA); M2.EYEZ = -0.006 + 0.108 * Math.sin(M2.EYEA);   /* eyepiece top above the bench, and its z from the foot centre */
 const M3 = { X: 11200, W: 3.6, D: 3.0, H: 2.8, TY: 0.74, TZ: -0.9 };
 const M4 = { X: 11300, PR: 4.2, WY: -0.32 };   /* pond radius, water level below the yard */
 const M5 = { X: 11400, SY: 1.05 };
@@ -109,28 +110,43 @@ buildV3 = function (k) {
     box(2.2, 0.05, 0.75, mat('#2f3a3f', { roughness: 0.35 }), 0, M2.TY - 0.025, M2.TZ, G);
     box(2.1, M2.TY - 0.05, 0.68, mat('#c8b48d', { roughness: 0.7 }), 0, (M2.TY - 0.05) / 2, M2.TZ - 0.02, G);
     [-0.7, 0, 0.7].forEach(x => { box(0.66, 0.66, 0.01, mat('#b9a37a'), x, (M2.TY - 0.05) / 2, M2.TZ + 0.32, G); box(0.1, 0.015, 0.02, mat('#7d7d7d', { metalness: 0.6 }), x, M2.TY - 0.2, M2.TZ + 0.335, G); });
-    /* the microscope (school type, about 30 cm): black enamel, chrome tube and knobs. Built at the bench top, local y up */
+    /* the microscope (school type, about 40 cm, after the user's reference photo, 2026-12-06): white enamel body with a C-shaped arm on an oval foot,
+       a black eyepiece tube tilted 40 deg toward the student, a turning nosepiece with three objectives, a black square stage with two clips,
+       a condenser under the stage and a round mirror below it. The light path (mirror, stage hole, objective) is the vertical line x = 0, z = 0. */
     const ms = V.mic = new THREE.Group(); ms.position.set(M2.MX, M2.TY, M2.MZ); G.add(ms);
-    const blk = mat('#202326', { roughness: 0.35, metalness: 0.2 }), chr = mat('#d7dbe0', { metalness: 0.9, roughness: 0.18 });
-    /* horseshoe foot */
-    const foot = new THREE.Shape(); foot.moveTo(-0.07, -0.09); foot.lineTo(0.07, -0.09); foot.lineTo(0.06, 0.05); foot.quadraticCurveTo(0, 0.1, -0.06, 0.05); foot.lineTo(-0.07, -0.09);
-    const fg = new THREE.Mesh(new THREE.ExtrudeGeometry(foot, { depth: 0.02, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 2 }), blk); fg.rotation.x = -Math.PI / 2; fg.position.set(0, 0.002, 0.02); fg.castShadow = true; ms.add(fg);
-    /* pillar and curved arm at the back */
-    box(0.03, 0.12, 0.03, blk, 0, 0.08, -0.06, ms);
-    const arm = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.016, 12, 24, Math.PI * 0.55), blk); arm.rotation.set(0, Math.PI / 2, 0); arm.position.set(0, 0.2, 0.01); arm.castShadow = true; ms.add(arm);
-    /* stage with two clips, mirror under it */
-    box(0.11, 0.008, 0.11, blk, 0, M2.STAGE, 0.0, ms);
-    [-0.025, 0.025].forEach(x => box(0.006, 0.003, 0.04, chr, x, M2.STAGE + 0.006, 0.03, ms));
-    const mir = cyl(0.022, 0.022, 0.004, mat('#e8f1f6', { metalness: 1, roughness: 0.05 }), 0, 0.06, 0.0, ms, 24); mir.rotation.x = 0.5;
-    cyl(0.024, 0.024, 0.006, blk, 0, 0.058, -0.002, ms, 24).rotation.x = 0.5;
-    /* tube, nosepiece with three objectives, eyepiece */
-    cyl(0.017, 0.017, 0.16, blk, 0, 0.27, 0.0, ms, 24);
-    cyl(0.024, 0.02, 0.018, chr, 0, 0.183, 0.0, ms, 24);
-    [[0, 0.0], [0.018, 0.012], [-0.018, 0.012]].forEach(([x, z], i) => { const o = cyl(0.007, 0.006, 0.03 + i * 0.006, chr, x, 0.16 - i * 0.003, z, ms, 16); o.rotation.z = -x * 6; });
-    cyl(0.013, 0.013, 0.05, chr, 0, M2.EYE - 0.025, 0.0, ms, 24);
-    const eyeTop = cyl(0.016, 0.016, 0.006, blk, 0, M2.EYE, 0.0, ms, 24); void eyeTop;
-    /* focus knobs on both sides of the arm */
-    [-1, 1].forEach(s => { const kn = cyl(0.022, 0.022, 0.012, chr, s * 0.03, 0.2, -0.05, ms, 24); kn.rotation.z = Math.PI / 2; });
+    const wht = mat('#eef0ee', { roughness: 0.32, metalness: 0.05 }), blk = mat('#1d1f22', { roughness: 0.35, metalness: 0.2 }), chr = mat('#d7dbe0', { metalness: 0.9, roughness: 0.18 });
+    /* oval foot: a wide disc and a slightly smaller step on it */
+    const f1 = cyl(0.085, 0.088, 0.016, wht, 0, 0.008, -0.03, ms, 48); f1.scale.z = 1.25;
+    const f2 = cyl(0.07, 0.074, 0.01, wht, 0, 0.021, -0.045, ms, 48); f2.scale.z = 1.15;
+    /* pillar at the back with its tilt hinge */
+    box(0.05, 0.09, 0.05, wht, 0, 0.07, -0.085, ms);
+    [-1, 1].forEach(sx => { const h = cyl(0.012, 0.012, 0.006, chr, sx * 0.028, 0.095, -0.085, ms, 20); h.rotation.z = Math.PI / 2; });
+    /* the C-shaped arm: a broad tube along a curve from the pillar round the back up to the head */
+    const armC = new THREE.CatmullRomCurve3([[0, 0.1, -0.08], [0, 0.14, -0.125], [0, 0.21, -0.14], [0, 0.28, -0.115], [0, 0.315, -0.06]].map(q => new THREE.Vector3(...q)));
+    const armM = new THREE.Mesh(new THREE.TubeGeometry(armC, 40, 0.024, 16, false), wht); armM.scale.x = 1.45; armM.castShadow = true; ms.add(armM);
+    /* stage bracket from the arm, the black square stage with a hole, two chrome clips, the condenser under it */
+    box(0.04, 0.02, 0.07, wht, 0, M2.STAGE - 0.012, -0.07, ms);
+    box(0.12, 0.008, 0.12, blk, 0, M2.STAGE, 0.0, ms);
+    [-0.03, 0.03].forEach(x => { box(0.006, 0.003, 0.045, chr, x, M2.STAGE + 0.006, 0.028, ms); cyl(0.004, 0.004, 0.008, chr, x, M2.STAGE + 0.007, 0.05, ms, 12); });
+    cyl(0.022, 0.018, 0.024, blk, 0, M2.STAGE - 0.018, 0.0, ms, 24);
+    cyl(0.024, 0.024, 0.004, chr, 0, M2.STAGE - 0.006, 0.0, ms, 24);
+    /* round mirror on a short fork under the condenser, tilted toward the window */
+    const mg = new THREE.Group(); mg.position.set(0, 0.055, 0.0); mg.rotation.x = 0.45; ms.add(mg);
+    cyl(0.024, 0.024, 0.006, blk, 0, -0.001, 0, mg, 28); cyl(0.021, 0.021, 0.004, mat('#e8f1f6', { metalness: 1, roughness: 0.05 }), 0, 0.002, 0, mg, 28);
+    box(0.006, 0.03, 0.006, blk, 0, 0.02, -0.03, ms);
+    /* the head over the stage, the turning nosepiece and three objectives (the long one straight down over the slide) */
+    box(0.05, 0.05, 0.085, wht, 0, 0.3, -0.03, ms);
+    const np = cyl(0.032, 0.026, 0.016, blk, 0, 0.268, 0.0, ms, 28); void np;
+    cyl(0.009, 0.007, 0.05, chr, 0, 0.235, 0.0, ms, 16); cyl(0.0095, 0.0095, 0.008, blk, 0, 0.25, 0.0, ms, 16);
+    [[-1, 0.03], [1, 0.024]].forEach(([sx, L]) => { const g2 = new THREE.Group(); g2.position.set(sx * 0.017, 0.262, 0.01); g2.rotation.set(-0.25, 0, sx * 0.35); ms.add(g2);
+      cyl(0.008, 0.006, L, chr, 0, -L / 2, 0, g2, 16); cyl(0.0085, 0.0085, 0.006, blk, 0, -0.004, 0, g2, 16); });
+    /* the eyepiece tube, tilted 40 deg toward the front; its top is at (0, M2.EYE, M2.EYEZ) */
+    const eg = new THREE.Group(); eg.position.set(0, 0.322, -0.006); eg.rotation.x = M2.EYEA; ms.add(eg);
+    cyl(0.017, 0.019, 0.1, blk, 0, 0.05, 0, eg, 28); cyl(0.02, 0.02, 0.012, wht, 0, 0.006, 0, eg, 28); cyl(0.0185, 0.0185, 0.012, blk, 0, 0.102, 0, eg, 28);
+    /* coarse (large, chrome face) and fine (small, black) focus knobs on both sides of the arm */
+    [-1, 1].forEach(sx => { const k1 = cyl(0.026, 0.026, 0.012, blk, sx * 0.042, 0.27, -0.085, ms, 28); k1.rotation.z = Math.PI / 2;
+      const k1c = cyl(0.016, 0.016, 0.004, chr, sx * 0.05, 0.27, -0.085, ms, 24); k1c.rotation.z = Math.PI / 2;
+      const k2 = cyl(0.014, 0.014, 0.012, blk, sx * 0.04, 0.215, -0.12, ms, 20); k2.rotation.z = Math.PI / 2; });
     /* the slide on the stage, with the drop (shown when o.v71.lab.drop) */
     V.slide = box(0.075, 0.0012, 0.025, mat('#e9f6fa', { transparent: true, opacity: 0.6, roughness: 0.05 }), 0, M2.STAGE + 0.0047, 0.0, ms, false);
     V.drop = new THREE.Mesh(new THREE.SphereGeometry(0.004, 16, 8), mat('#b9dca4', { transparent: true, opacity: 0.8, roughness: 0.05 })); V.drop.scale.y = 0.4; V.drop.position.set(0, M2.STAGE + 0.006, 0); ms.add(V.drop);
@@ -376,9 +392,9 @@ const CV71 = {
   kTop: (h = 0.32) => ({ pos: [M1.X + 0.05, M1.TY + h, M1.TZ + 0.052], look: [M1.X + 0.05, M1.TY + 0.05, M1.TZ + 0.05], fov: 40, up: [0, 0, -1], near: 0.02 }),
   /* lab: along the bench, and an orbit round the microscope (a = 0 from the front) */
   lBench: (dx = 0) => ({ pos: [M2.X + dx, M2.TY + 0.42, M2.TZ + 1.25], look: [M2.X + dx, M2.TY + 0.12, M2.TZ], fov: 40 }),
-  lOrbit: (a, d = 0.65, y = 0.32) => ({ pos: [M2.X + M2.MX + d * Math.sin(a), M2.TY + y, M2.MZ + d * Math.cos(a)], look: [M2.X + M2.MX, M2.TY + 0.2, M2.MZ], fov: 34, near: 0.03 }),
+  lOrbit: (a, d = 0.8, y = 0.34) => ({ pos: [M2.X + M2.MX + d * Math.sin(a), M2.TY + y, M2.MZ + d * Math.cos(a)], look: [M2.X + M2.MX, M2.TY + 0.21, M2.MZ - 0.03], fov: 34, near: 0.03 }),
   /* straight down into the eyepiece, from h above it */
-  lEye: (h) => ({ pos: [M2.X + M2.MX, M2.TY + M2.EYE + h, M2.MZ + 0.0005], look: [M2.X + M2.MX, M2.TY + M2.EYE, M2.MZ], fov: 40, up: [0, 0, -1], near: 0.003 }),
+  lEye: (h) => ({ pos: [M2.X + M2.MX, M2.TY + M2.EYE + h * Math.cos(M2.EYEA), M2.MZ + M2.EYEZ + h * Math.sin(M2.EYEA)], look: [M2.X + M2.MX, M2.TY + M2.EYE, M2.MZ + M2.EYEZ], fov: 40, up: [0, Math.sin(M2.EYEA), -Math.cos(M2.EYEA)], near: 0.003 }),   /* looking down the tilted eyepiece */
   fWide: () => ({ pos: [M3.X - 0.3, 1.45, 1.4], look: [M3.X - 0.3, 0.8, M3.TZ], fov: 50, level: true }),
   fPot: (d = 0.55) => ({ pos: [M3.X + 0.05, M3.TY + 0.32, M3.TZ + d], look: [M3.X + 0.05, M3.TY + 0.08, M3.TZ], fov: 34, near: 0.03 }),
   /* pond: from the near bank, panning along x (dx) */
