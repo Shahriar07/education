@@ -11,13 +11,13 @@ part('s05_p01', { scene: 5, label: '৫ক', first: true, title: "অণুব�
   let u = '', s = '';
   if (t < S.A(1) + 2.2) {
     let cam;
-    if (t < S.A(1)) cam = S.P(0) < 0.2 ? W3.mix(CV71.lBench(0), CV71.lOrbit(-0.9), ease(S.P(0, 0, 0.2))) : CV71.lOrbit(-0.9 + 1.5 * ease(S.P(0, 0.2, 1)));
+    if (t < S.A(1)) cam = S.P(0) < 0.2 ? W3.mix(CV71.lBench(0), CV71.lOrbit(-1.5), ease(S.P(0, 0, 0.2))) : CV71.lOrbit(-1.5 + 2.1 * ease(S.P(0, 0.3, 1)));
     else cam = W3.mix(CV71.lOrbit(0.6), CV71.lEye(0.05), ease(cl((t - S.A(1)) / 2.2)));
     const P = W3.frame({ cam, v71: { lab: { drop: true } } });
     if (t < S.A(1)) { const [x, y] = P(M2.X + M2.MX, M2.TY + M2.STAGE, M2.MZ); u += labK(x + 250, y - 40, 'পুকুরের পানির ফোঁটা', 'g', S.P(0, 0.3, 0.42), 44); }
   }
-  if (t >= S.A(1) + 1.6) {
-    const o = cl((t - S.A(1) - 1.6) / 0.6), R = 215;
+  if (t >= S.A(1) + 1.9) {
+    const o = cl((t - S.A(1) - 1.9) / 0.4), R = 215;
     const fig = amoebaFig(960 + 40 * Math.sin(t * 0.2), 520 + 20 * Math.cos(t * 0.25), R, { lobes: amoLobesAt(t), t, cv: 0.5 + 0.5 * Math.sin(t * 1.4) });
     s += defs71() + eyeView(400, fig.s, o);
     u += notScale(1440, 900, o);
