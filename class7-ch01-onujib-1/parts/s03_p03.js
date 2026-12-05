@@ -19,6 +19,6 @@ part('s03_p03', { scene: 3, label: '৩গ', last: true, title: "গ্রাম
     return { gl: true, ui: u };
   }
   s += bg2(); const r = kingChart(220, [1, 1, 1, 1, 1], [1, 0.5, 0.5], 1); s += r.s; u += r.u;
-  u += `<div class="abs" style="left:${960 - 560 - 290}px;top:${220 + 172}px;width:580px;height:350px;border:8px solid #8C7AE6;border-radius:44px;opacity:${S.P(2, 0.1, 0.3).toFixed(2)}"></div>`;
+  /* kingdom 1 is picked out by brightness only, the other two dimmed: no extra frame round its card */
   return { svg: s, ui: u };
 });
