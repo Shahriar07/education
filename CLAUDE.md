@@ -150,7 +150,8 @@ Chapter index (from the সূচিপত্র, PDF page 5; PDF = printed + 5 
 
 - Only পাঠ ১-৭ are made into video; পাঠ ৮-৯ (স্বাস্থ্যঝুঁকি সৃষ্টিতে অণুজীবের ভূমিকা) and পাঠ ১০ (প্রতিরোধ ও প্রতিকার) are left out (my decision, 2026-12-05).
 - Microorganisms are shown as coloured pictures, and of a plant only the needed part (rule in `04-what-is-drawn.md`, 2026-12-05).
-- Brief: `class7-ch01-onujib-1\brief.md`. Start the build from a copy of `class6-ch01-biggan-3\`.
+- Brief: `class7-ch01-onujib-1\brief.md`. Two videos (my decision, 2026-12-05): (1) পাঠ ১-৪, (2) পাঠ ৫-৭; the class 6 pace.
+- Video 1 (অণুজীব জগৎ, ভাইরাস ও ব্যাকটেরিয়া, পাঠ ১-৪) is finished in `class7-ch01-onujib-1\`: 29 parts, 13 min 28 s, 1,016 words, style set খ; every part approved as images, rendered 2026-12-05. Its places are in `zones71.js` (x 11000 on): `M1` kitchen with a bowl of milk that sets into দই overnight (clock, window and bulb follow the hour), `M2` school lab (microscope, slide, dropper, pond-water bottle), `M3` city flat with a clay pot of দই, `M4` village ডোবা with jute bundles and a fibre rack, `M5` medicine shelf (antibiotic boxes, polio and smallpox vials), `M6` display table (stale rice, rotten and canker tomatoes, a paddy leaf with টুংরো, okra and papaya leaves healthy and curled, mouldy bread, khata), `M7` studio with a 3D bacteriophage in a picture frame; its coloured 2D microbe pictures (four bacteria shapes, virus shapes, spirogyra, amoeba, cells, the three-kingdom chart) in `micro71.js`. No hands. Start video 2 from this folder, in style set ক.
 
 ## Rules for every video
 

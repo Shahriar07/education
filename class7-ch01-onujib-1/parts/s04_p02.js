@@ -16,6 +16,6 @@ part('s04_p02', { scene: 4, label: '৪খ', title: "ভাইরাস আস�
   u += labK(1400, 720, 'ডিএনএ বা আরএনএ', 'y', S.P(2, 0.45, 0.6), 42);
   if (S.P(2, 0.3) > 0) s += `<line x1="${cx + 60}" y1="610" x2="1210" y2="640" stroke="#E9B12E" stroke-width="6" opacity="${S.P(2, 0.3, 0.45).toFixed(2)}"/>`;
   s += tickMark(cx - 300, cy - 230, 1.2, S.P(3, 0.05, 0.2));
-  u += termK('অকোষীয়', 'Acellular', S.P(3, 0.55, 0.7), 1, 1420, 860 - 60);
+  u += termK('অকোষীয়', 'Acellular', S.P(3, 0.55, 0.7), 1, 960, 230);
   return { svg: s, ui: u };
 });
