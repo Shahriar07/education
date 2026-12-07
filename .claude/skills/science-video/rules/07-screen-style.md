@@ -45,6 +45,8 @@ Set খ shades of each quantity colour (fill, border and icon, text). Text is al
 
 When a list has several quantities of one kind (the seven fundamental quantities: দৈর্ঘ্য, ভর, সময়, তাপমাত্রা, বিদ্যুৎ প্রবাহ, আলোক ঔজ্জ্বল্য, পদার্থের পরিমাণ), each gets its own colour, the same in every list, table and formula of the video: green, pink, blue, red, teal, yellow, violet; derived quantities (area, volume) orange (my note, 2026-12-03: "sat ta bisoy sat ta color dite partam").
 
+The parts of the atom keep one colour in every video of every class (class 7 chapter 6 পদার্থের গঠন included), so a student meets the same picture each year: প্রোটন and পারমাণবিক সংখ্যা red, নিউট্রন blue, ইলেকট্রন and its কক্ষপথ green, ভরসংখ্যা orange, নিউক্লিয়াস violet, তেজস্ক্রিয় রশ্মি yellow; the shades are the set's own (set খ table above; set ক the light colours). A + or − sign stays on the particle as in the book (my rule, 2026-12-08, class 8 chapter 6: "Color গুলো class 7 এ o মনে রেখো").
+
 In set খ, yellow text on a light ground is always the deep `#6E4C00` (7.8:1 on white), never a mid yellow such as `#B07A00` (3.7:1), which looked faint (my correction, 2026-12-03: "holud likhagulo light backgound e jhapsha lagche").
 
 In both sets: the caption bar stays dark; a quantity keeps its colour family (green stays green); lines and arrows drawn over a 3D picture keep the bright light colours (`#7CE38B` and the others); headings, labels and formula terms are bold (700) and sentences semi-bold (600), never 400; and a finished step is dimmed, not removed (08-diagrams-2d.md, pattern 6).
