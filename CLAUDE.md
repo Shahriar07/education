@@ -163,6 +163,7 @@ Chapters (from the সূচিপত্র, PDF page 5; PDF = printed + 5, chec
 
 - Brief and plan: `class8\science\class8-ch06-poromanu-1\brief.md`, `plan.md`. Two videos (my decision, 2026-12-08): (1) পাঠ ১-৮, (2) পাঠ ৯-১৩.
 - Decisions of 2026-12-08: চিত্র ৬.৩ shows only the needed part of the plant (pot soil, stem base, one leaf, syringe and meter); চিত্র ৬.৪ keeps the strawberry; Rutherford's gold-foil experiment, which the book does not describe, may be shown where it fits.
+- Video 1 (পরমাণুর গঠন, পারমাণবিক সংখ্যা ও আইসোটোপ, পাঠ ১-৮) is finished in `class8\science\class8-ch06-poromanu-1\`: 31 parts, 14 min 9 s, 1,085 words, style set খ; every part approved as images, rendered 2026-12-08 (7.6 min on 5 workers). Its places are in `zones81.js` (`Q8`, x 13000 on): village room with a কলসি that pours on a computed parabola, a city glass and salt shaker in `M3`, a studio for the 3D atom, a balance bench (protons, neutrons, electrons, protium and deuterium as models), a dim gold-foil lab with a round screen and 64 computed alpha tracks, a school field from above, a hospital tray, the চিত্র ৬.৩ bench (pot, stem, one leaf, syringe, probe and meter), strawberries, a museum fossil femur, a study table with paper, pencil and bowls of ছোলা, মটর and মসুর, and a চুলা with coal; its 2D atom pictures (particles with signs, nuclei, shells, key box, water drop to molecule to atom, case cards, Rutherford hyperbolas) in `atom81.js`. No hands. Start video 2 (পাঠ ৯-১৩) from this folder, in style set ক.
 
 ## Rules for every video
 
