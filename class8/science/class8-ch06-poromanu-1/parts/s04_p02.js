@@ -10,7 +10,7 @@ part('s04_p02', { scene: 4, label: '৪খ', title: "রাদারফোর্
   const t0 = S.A(1) - 1.0, tt = Math.max(0, t - t0), gap = 0.36;
   const n = Math.min(RU_P.length, Math.floor(tt / gap) + 1);
   const rise = ease(S.P(2, 0, 0.6));
-  const cam = W3.mix(CV81.ru(0.35, 1.15, 0.32, 40), CV81.ruTop(1.15, 46), rise);
+  const cam = W3.mix(CV81.ru(-0.95, 1.05, 0.62, 40), CV81.ruTop(1.15, 46), rise);
   const P = W3.frame({ cam, v81: { ru: { n: t >= t0 ? n : 0, t: tt, gap, dark: true } } });
   let s = '', u = '';
   const R = Q8.RU, X = R.X;
@@ -25,6 +25,6 @@ part('s04_p02', { scene: 4, label: '৪খ', title: "রাদারফোর্
   if (t < S.A(1)) { const [fx, fy] = P(X, R.TY + 0.16, R.TZ); u += labK(fx, fy - 110, 'সোনার পাত', 'y', 1, 44); u += labK(960, 200, 'ধনাত্মক আধানের খুব ছোট কণা', 'y', S.P(0, 0.3, 0.45), 46); }
   /* the solid-ball picture, small, with a red cross */
   if (t >= S.A(3)) { let inner = ''; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) inner += ballSvg(1640 + i * 46 + (j % 2) * 23, 270 + j * 40, 22, '#e3c46a', '#8a6a1c', 1, 'gc' + (i + 3) + (j + 3));
-    s += lens(1640, 270, 140, inner, S.P(3, 0, 0.15), 'lru2') + crossBig(1640, 270, S.P(3, 0.25, 0.45)); u += labK(1640, 460, 'নিরেট বল নয়', 'r', S.P(3, 0.35, 0.45), 46); }
+    s += lens(1640, 270, 140, inner, S.P(3, 0, 0.15), 'lru2') + crossBig(1640, 270, S.P(3, 0.25, 0.45)); u += labK(1330, 270, 'নিরেট বল নয়', 'r', S.P(3, 0.35, 0.45), 46); }
   return { gl: true, svg: s, ui: u };
 });

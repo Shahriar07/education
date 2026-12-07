@@ -195,8 +195,8 @@ buildV3 = function (k) {
     cyl(0.005, 0.005, 0.1, fr, 0, R.TY + 0.05, R.TZ, G, 12);
     box(0.006, 0.07, 0.006, fr, 0, Y0, R.TZ - 0.032, G); box(0.006, 0.07, 0.006, fr, 0, Y0, R.TZ + 0.032, G); box(0.006, 0.006, 0.07, fr, 0, Y0 + 0.032, R.TZ, G); box(0.006, 0.006, 0.07, fr, 0, Y0 - 0.032, R.TZ, G);
     const foil = new THREE.Mesh(new THREE.PlaneGeometry(0.058, 0.058), new THREE.MeshStandardMaterial({ color: '#e7b93e', metalness: 0.9, roughness: 0.25, side: THREE.DoubleSide, emissive: '#5a4210', emissiveIntensity: 0.3 })); foil.rotation.y = Math.PI / 2; foil.position.set(0, Y0, R.TZ); G.add(foil);
-    /* the round screen: a band round the foil, open where the beam comes in; inside face coated (pale green-grey) */
-    const gap = 0.22, band = new THREE.Mesh(new THREE.CylinderGeometry(R.R, R.R, R.BAND, 96, 1, true, Math.PI / 2 + gap / 2 - Math.PI, 2 * Math.PI - gap), new THREE.MeshStandardMaterial({ color: '#c9d6cf', roughness: 0.9, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
+    /* the round screen: a band round the foil, open where the beam comes in (0.5 rad = 18 cm at R 0.36, so the way in reads clearly); inside face coated (pale green-grey) */
+    const gap = 0.5, band = new THREE.Mesh(new THREE.CylinderGeometry(R.R, R.R, R.BAND, 96, 1, true, Math.PI / 2 + gap / 2 - Math.PI, 2 * Math.PI - gap), new THREE.MeshStandardMaterial({ color: '#c9d6cf', roughness: 0.9, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
     band.position.set(0, Y0, R.TZ); G.add(band); V.ruBand = band;
     /* the band's opening faces −x: three.js puts θ = 0 of a cylinder at +z, turning towards +x; the start above puts the gap at −x */
     for (let i = 0; i < 3; i++) { const a = Math.PI * 0.5 + i * 2.1; cyl(0.004, 0.004, Y0 - R.TY - R.BAND / 2, fr, R.R * Math.cos(a), (R.TY + Y0 - R.BAND / 2) / 2, R.TZ + R.R * Math.sin(a), G, 8); }
