@@ -29,7 +29,7 @@ Read at: stage 4 (building), stage 6 (rendering and joining). The files of the r
 
 - A full render of a 10-minute video takes about 30 minutes of machine time.
 - Never one long background render of every part in one process: it was stopped twice when memory ran low (chapter 10 video 3, chapter 11 video 1). Render a few parts (about 3) per `render.py clip` call, each call a fresh process, in the foreground.
-- From `class6-ch09-alo-1\` on, `render.py parallel` runs several such fresh `clip` processes at once (about 1 GB of free memory per worker; `RENDER_WORKERS` or a number sets how many), and `render-all.bat` does setup, render, join, chunks, commit, push and pull request in one click.
+- From `class6\science\class6-ch09-alo-1\` on, `render.py parallel` runs several such fresh `clip` processes at once (about 1 GB of free memory per worker; `RENDER_WORKERS` or a number sets how many), and `render-all.bat` does setup, render, join, chunks, commit, push and pull request in one click.
 
 ## Regenerating without the agent (my rule, 2026-11-28)
 
