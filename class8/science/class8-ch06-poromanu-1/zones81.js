@@ -328,8 +328,10 @@ buildV3 = function (k) {
     /* a pencil: yellow six-sided body, sharpened tip */
     const pen = V.pencil = new THREE.Group(); pen.position.set(0.2, R.TY + 0.0042, R.TZ + 0.1); pen.rotation.y = 0.5; G.add(pen);
     const pb = cyl(0.0038, 0.0038, 0.16, mat('#f2b705', { roughness: 0.5 }), 0, 0, 0, pen, 6); pb.rotation.z = Math.PI / 2;
-    const pc = new THREE.Mesh(new THREE.ConeGeometry(0.0038, 0.018, 12), mat('#e8c896')); pc.rotation.z = Math.PI / 2; pc.position.x = 0.089; pen.add(pc);
-    const pt = new THREE.Mesh(new THREE.ConeGeometry(0.0013, 0.006, 8), mat('#2a2a2a', { metalness: 0.3 })); pt.rotation.z = Math.PI / 2; pt.position.x = 0.1 + 0.001; pen.add(pt);
+    /* sharpened end, pointing along +x (rotation.z = -90° turns the cone's +y apex to +x): a bare-wood cone that narrows from the
+       body's 3.8 mm to the lead's 1.1 mm over 18 mm, then the graphite lead tapering to a point over 5 mm */
+    const pc = new THREE.Mesh(new THREE.CylinderGeometry(0.0011, 0.0038, 0.018, 18), mat('#e3c08a', { roughness: 0.85 })); pc.rotation.z = -Math.PI / 2; pc.position.x = 0.08 + 0.009; pen.add(pc);
+    const pt = new THREE.Mesh(new THREE.ConeGeometry(0.0011, 0.005, 12), mat('#3a3d42', { roughness: 0.35, metalness: 0.5 })); pt.rotation.z = -Math.PI / 2; pt.position.x = 0.098 + 0.0025; pen.add(pt);
     cyl(0.004, 0.004, 0.01, mat('#d24a4a'), -0.085, 0, 0, pen, 12).rotation.z = Math.PI / 2;
     /* the grains: ছোলা (chickpea, 9 mm, beige, with a small beak), মটর (pea, 7 mm, green), মসুর (lentil, 4 x 2 mm, orange) */
     const chM = mat('#d9b77c', { roughness: 0.7 }), moM = mat('#8bb54a', { roughness: 0.45 }), maM = mat('#e2743a', { roughness: 0.5 });
