@@ -72,9 +72,9 @@ Before sending it, check it against "Teaching checks" in `02-episode-and-narrati
 
 Rules: `02-episode-and-narration.md`. After I approve the plan, write the full script. The narration lives only in the part files; `render.py script` writes the scene section of `script.md` from them.
 
-### 4. Build the parts (**wait** after the first one)
+### 4. Build the parts as images first (**wait** until I give final approval)
 
-Rules: `03` to `09`. Start from a copy of the latest finished 3D video folder (`CLAUDE.md`, "Reference build"). Send me one finished part early (the first diagram-heavy one) so I can confirm the look before you build the rest.
+Rules: `03` to `09`. Start from a copy of the latest finished 3D video folder (`CLAUDE.md`, "Reference build"). Build every part, but render only still images at first (`render.py stills`: the key frames of each part, tiled per scene), no video. Send me the images; I say what to change; change it and send the changed images again; repeat until I give final approval. Only then render the video clips (my rule, 2026-12-03: "surute sudhu image gulo baniye amake dekhabe ... final approve hole video banabe").
 
 ### 5. Check before the full render
 

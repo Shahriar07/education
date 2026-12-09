@@ -11,8 +11,8 @@ part('s02_p02', { scene: 2, label: '২খ', title: "ভার, প্রযু�
   let s = '', u = figTag('চিত্র ১১.৪: লিভার');
   const pm = pxpm(P, [LV.X, 0.2, LV.Z]), [hx, hy] = P(...lvPt(th, -LV.A, LV.R)), [sx, sy] = P(...lvStone(th)), [cx, cy] = P(...lvContact(th));
   const N = 0.62, W = LV.M * LV.G, o0 = S.P(0, 0.4, 0.55), o1 = S.P(1, 0.15, 0.35), o2 = S.P(2, 0.25, 0.45);
-  if (t >= S.A(0)) { s += arrow2(sx, sy, sx, sy + W * N * ease(o0), o0, '#ff6b5e'); u += lab(sx + 150, sy + 90, 'ভার', 'name', o0); }
-  if (t >= S.A(1)) { const ay = hy + pm * 0.075; s += arrow2(hx, ay, hx, ay + lvForce(th) * N * ease(o1), o1, Y); u += lab(hx + 20, ay + lvForce(th) * N + 60, 'প্রযুক্ত বল', 'name', o1); }
+  if (t >= S.A(0)) { s += arrow2(sx, sy, sx, sy + W * N * ease(o0), o0, QC.load); u += labQ(sx + 150, sy + 90, 'ভার', QC.load, o0); }
+  if (t >= S.A(1)) { const ay = hy + pm * 0.075; s += arrow2(hx, ay, hx, ay + lvForce(th) * N * ease(o1), o1, QC.eff); u += labQ(hx + 20, ay + lvForce(th) * N + 60, 'প্রযুক্ত বল', QC.eff, o1); }
   if (t >= S.A(2)) { s += ringDot(cx, cy, o2); u += lab(cx + 30, cy + 150, 'ফালক্রাম', 'name', o2); }
   const tc = (i, bn, en) => t >= S.A(i) ? termCard(bn, en, S.P(i, 0.05, 0.3), 1 - S.P(i, 0.88, 1), 1460, 330, 0.7) : '';
   u += tc(0, 'ভার', 'Load') + tc(1, 'প্রযুক্ত বল', 'Effort') + tc(2, 'ফালক্রাম', 'Fulcrum');
