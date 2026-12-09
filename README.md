@@ -1,6 +1,6 @@
-# বিজ্ঞান ভিডিও সিরিজ (ষষ্ঠ শ্রেণি, NCTB)
+# বিজ্ঞান ভিডিও সিরিজ (ষষ্ঠ থেকে দশম শ্রেণি, NCTB)
 
-Animated Bangla videos for class six science. Each video turns the figures and activities of one textbook chapter into motion. The video has no voice: the narration appears as captions, and the voice is recorded later, part by part.
+Animated Bangla videos for the NCTB school curriculum, classes 6 to 10. Science comes first: so far class 6 (chapters 1, 9, 10, 11), class 7 (chapter 1) and class 8 (chapter 6); maths, English, physics, chemistry and biology are to follow, each in its own `class<N>/<subject>/` folder. Each video turns the figures and activities of one textbook chapter into motion. The video has no voice: the narration appears as captions, and the voice is recorded later, part by part.
 
 This repository holds the instructions, scripts and source code, so that any computer can read the same instructions and rebuild the same videos. The rendered videos, the textbook PDF and the Python environment are not in git (see [What is not in git](#what-is-not-in-git)).
 
@@ -20,7 +20,7 @@ A rule is changed only in its rule file (and its doc tab), as "Changing a rule" 
 |---|---|---|
 | Project root | `D:\Personal\Self-Study\education\education` | `D:\Projects\AI-educational-video\education` |
 | Textbooks | `Science_compressed.pdf` in the root | `C:\Users\H M Shahriar\Downloads\books\` (class 6 science is `Science_compressed-6.pdf`; also class 7, class 8 and class 9-10) |
-| Used for | Chapters 10 and 11 | Chapter 9, review and backup |
+| Used for | Class 6 chapters 10 and 11 | Class 6 chapters 1 and 9, class 7 chapter 1, class 8 chapter 6; review and backup |
 
 Both are clones of this repository. Pull `main` before starting, work on a branch, and merge through a pull request, so the two computers do not change the same file at once.
 
@@ -28,22 +28,34 @@ Both are clones of this repository. Pull `main` before starting, work on a branc
 
 Videos are kept by class and subject: `class<N>/<subject>/<video folder>/` (2026-12-08). Each video folder reaches the shared `science-video-template/` and `.venv/` through `../../../`. `make_video.bat` takes either the full path or the folder name alone.
 
+### ষষ্ঠ শ্রেণি, বিজ্ঞান (class 6 science)
+
 | Folder | Video | Lessons | Parts | Length | Status |
 |---|---|---|---|---|---|
 | [`class6/science/class6-ch01-biggan-1/`](class6/science/class6-ch01-biggan-1/) | বিজ্ঞান, পরীক্ষণ ও পরিমাপের একক | অধ্যায় ১, পাঠ ১-৫ | 35 | 11:15 | Finished 2026-12-03. Style set ক; built as review images first, rendered after approval; timed at my measured reading pace |
 | [`class6/science/class6-ch01-biggan-2/`](class6/science/class6-ch01-biggan-2/) | একক পদ্ধতি এবং দৈর্ঘ্য, ভর ও সময়ের পরিমাপ | অধ্যায় ১, পাঠ ৬-৯ | 30 | 12:07 | Finished 2026-12-03. Style set খ (the first) |
 | [`class6/science/class6-ch01-biggan-3/`](class6/science/class6-ch01-biggan-3/) | ক্ষেত্রফল, আয়তন ও তাপমাত্রার পরিমাপ | অধ্যায় ১, পাঠ ১০-১২ ও তাপমাত্রা | 33 | 14:09 | Finished 2026-12-04. Style set ক; last video of chapter 1 |
-| [`class7/science/class7-ch01-onujib-1/`](class7/science/class7-ch01-onujib-1/) | অণুজীব জগৎ, ভাইরাস ও ব্যাকটেরিয়া (সপ্তম শ্রেণি) | অধ্যায় ১, পাঠ ১-৪ | 29 | 13:28 | Finished 2026-12-05. Style set খ; first class 7 video |
-| [`class7/science/class7-ch01-onujib-2/`](class7/science/class7-ch01-onujib-2/) | ছত্রাক, শৈবাল, অ্যামিবা ও এন্টামিবা (সপ্তম শ্রেণি) | অধ্যায় ১, পাঠ ৫-৭ | 31 | 14:36 | Finished 2026-12-06. Style set ক; ends chapter 1 |
-| [`class8/science/class8-ch06-poromanu-1/`](class8/science/class8-ch06-poromanu-1/) | পরমাণুর গঠন, পারমাণবিক সংখ্যা ও আইসোটোপ (অষ্টম শ্রেণি) | অধ্যায় ৬, পাঠ ১-৮ | 31 | 14:09 | Finished 2026-12-08. Style set খ; places in `zones81.js`, atom pictures in `atom81.js` |
+| [`class6/science/class6-ch09-alo-1/`](class6/science/class6-ch09-alo-1/) | আলো কীভাবে চলে ও আমরা কীভাবে দেখি | অধ্যায় ৯, পাঠ ১-৩ | 32 | 9:29 | Finished; replaces `class6/science/class6-ch09-alo/`. Narration without book mentions, 2026-12-01 |
+| [`class6/science/class6-ch09-alo-2/`](class6/science/class6-ch09-alo-2/) | আলোর প্রতিফলন, দর্পণ ও প্রতিবিম্ব | অধ্যায় ৯, পাঠ ৪-১০ | 35 | 11:29 | Rendered 2026-11-28; 10 parts re-rendered 2026-12-01 (narration no longer cites the book or says হুক); waiting for notes; ends chapter 9 |
 | [`class6/science/class6-ch09-alo/`](class6/science/class6-ch09-alo/) | আলো কী ও কীভাবে চলে | অধ্যায় ৯, পাঠ ১-২ | 31 | 9:31 | Partly rendered: 20 of 31 parts (stopped at `s06_p04`). Older 2D build, see below |
 | [`class6/science/class6-ch10-goti-1/`](class6/science/class6-ch10-goti-1/) | স্থিতি ও গতি কী | অধ্যায় ১০, পাঠ ১-২ | 32 | 9:29 | Finished. Narration without book mentions, 2026-12-01 |
 | [`class6/science/class6-ch10-goti-2/`](class6/science/class6-ch10-goti-2/) | নানা প্রকার গতি | অধ্যায় ১০, পাঠ ৩-৮ | 34 | 9:45 | Finished. Narration without book mentions, 2026-12-01 |
 | [`class6/science/class6-ch10-goti-3/`](class6/science/class6-ch10-goti-3/) | দূরত্ব ও সরণ, দ্রুতি ও বেগ | অধ্যায় ১০, পাঠ ৯-১২ | 30 | 9:18 | Finished. Narration without book mentions, 2026-12-01 |
 | [`class6/science/class6-ch11-bol-1/`](class6/science/class6-ch11-bol-1/) | বল ও সরল যন্ত্র কী | অধ্যায় ১১, পাঠ ১-৩ | 35 | 9:45 | Finished. Narration without book mentions, 2026-12-01 |
 | [`class6/science/class6-ch11-bol-2/`](class6/science/class6-ch11-bol-2/) | লিভার, হেলানো তল, কপিকল ও মানবদেহ | অধ্যায় ১১, পাঠ ৪-১২ | 39 | 12:34 | Finished. Narration without book mentions, 2026-12-01; lever rule in both book forms, in colour, 2026-12-02 |
-| [`class6/science/class6-ch09-alo-1/`](class6/science/class6-ch09-alo-1/) | আলো কীভাবে চলে ও আমরা কীভাবে দেখি | অধ্যায় ৯, পাঠ ১-৩ | 32 | 9:29 | Finished; replaces `class6/science/class6-ch09-alo/`. Narration without book mentions, 2026-12-01 |
-| [`class6/science/class6-ch09-alo-2/`](class6/science/class6-ch09-alo-2/) | আলোর প্রতিফলন, দর্পণ ও প্রতিবিম্ব | অধ্যায় ৯, পাঠ ৪-১০ | 35 | 11:29 | Rendered 2026-11-28; 10 parts re-rendered 2026-12-01 (narration no longer cites the book or says হুক); waiting for notes; ends chapter 9 |
+
+### সপ্তম শ্রেণি, বিজ্ঞান (class 7 science)
+
+| Folder | Video | Lessons | Parts | Length | Status |
+|---|---|---|---|---|---|
+| [`class7/science/class7-ch01-onujib-1/`](class7/science/class7-ch01-onujib-1/) | অণুজীব জগৎ, ভাইরাস ও ব্যাকটেরিয়া | অধ্যায় ১, পাঠ ১-৪ | 29 | 13:28 | Finished 2026-12-05. Style set খ; first class 7 video |
+| [`class7/science/class7-ch01-onujib-2/`](class7/science/class7-ch01-onujib-2/) | ছত্রাক, শৈবাল, অ্যামিবা ও এন্টামিবা | অধ্যায় ১, পাঠ ৫-৭ | 31 | 14:36 | Finished 2026-12-06. Style set ক; ends chapter 1 |
+
+### অষ্টম শ্রেণি, বিজ্ঞান (class 8 science)
+
+| Folder | Video | Lessons | Parts | Length | Status |
+|---|---|---|---|---|---|
+| [`class8/science/class8-ch06-poromanu-1/`](class8/science/class8-ch06-poromanu-1/) | পরমাণুর গঠন, পারমাণবিক সংখ্যা ও আইসোটোপ | অধ্যায় ৬, পাঠ ১-৮ | 31 | 14:09 | Finished 2026-12-08. Style set খ; places in `zones81.js`, atom pictures in `atom81.js` |
 
 New videos start from a copy of the latest finished 3D video folder (see "Reference build" in `CLAUDE.md`).
 
@@ -92,7 +104,7 @@ Then copy the numbers in `hand.json` (pen tip, angle, `penPx`) into `HAND_IMG` i
 ## Setting up on a new computer
 
 1. Clone the repository.
-2. Get the class six science book (the NCTB PDF, 139 pages, scanned). On the other laptop it is `Science_compressed.pdf` in the root; on the home PC it stays in `C:\Users\H M Shahriar\Downloads\books\`. It is only needed for reading the chapters, not for rendering. Add the new computer's paths to the table in `CLAUDE.md`.
+2. Get the NCTB textbooks for the class and subject (scanned PDFs without a text layer). On the other laptop the class 6 science book is `Science_compressed.pdf` in the root; on the home PC the science books for classes 6 to 10 are in `C:\Users\H M Shahriar\Downloads\books\` and `D:\Projects\AI-educational-video\` (see `CLAUDE.md`). It is only needed for reading the chapters, not for rendering. Add the new computer's paths to the table in `CLAUDE.md`.
 3. Install Google Chrome and Python 3.
 4. Create the Python environment in the root (it stays inside the project; nothing is installed system-wide):
 
