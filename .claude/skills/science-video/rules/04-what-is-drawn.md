@@ -18,6 +18,8 @@ Read at: stage 2 (the plan: what replaces a person, tree or animal), stage 4 (bu
 - The scene matches its label: a label "গ্রামের পথ" needs a village, not a city. Show true size next to known things (a house, a road).
 - Example of what went wrong in video 1: the mango was a flat yellow blob and did not look real. A mango needs its true shape (fuller at the shoulder, a slight beak near the tip), a colour gradient (green to yellow with a red-orange blush), a highlight, a shadow and a short stem.
 - Before using an object, look at a frame of it by itself and ask whether it would pass for that object. If not, redraw it. Check mentally against how the real object looks in Bangladesh (a kolshi, a tin roof, a rickshaw, a hurricane lamp).
+- Writing printed on an object (a tape, a ruler, a sign) keeps its true proportions: the picture painted on the object has the object's own width-to-height ratio, so letters are never stretched (my correction, 2026-12-03: "scale er likha gulo spsto noy mone hocche upore niche keo tene dhoreche").
+- A ruler used to show how to read a length is a clear plastic one, so the line under or beside it shows through (my request, 2026-12-03).
 - Things with states show the state clearly: on a switchboard, off = every rocker alike; on = the pressed one flipped.
 - A classroom is laid out as a real one: the board in the middle of the front wall, open floor between the board wall and the first benches for the teacher and for walking, the teacher's table beside the board, the door in a side wall near the front, an aisle between the benches, windows, ceiling lights (my correction, 2026-12-03, with a reference picture; the classroom is `K3` in chapter 1 video 1's `zones1.js`).
 - In a room the floor and the walls have clearly different colours or patterns (tiles or wood on the floor, plain paint on the walls), so the room's shape reads at once (my correction, 2026-11-28).
@@ -29,6 +31,7 @@ Read at: stage 2 (the plan: what replaces a person, tree or animal), stage 4 (bu
 | What was wrong | Rule for every video |
 |---|---|
 | (Video 1) The mango did not look real. | Realistic objects, checked frame by frame. |
+| (Chapter 1 video 2, ১ক) The numbers on the height tape looked stretched top to bottom: a 256 x 4096 picture was painted on a 4 cm x 1.9 m tape (2026-12-03). | A texture with writing has the object's own proportions. |
 | (Motion video) Every shop on the street showed the same coloured boxes, so the fruit shop (ফল ঘর) had no fruit. I pointed this out on 2026-11-18. | Everything on screen shows what it is or what its label says: a fruit shop shows fruit, a bookshop books, a pharmacy medicine, a tea stall a kettle and glasses. Draw goods per shop type (shopGoods in world3d.js), and before the full render take a close look at every sign, shop and labelled object. |
 | (Chapter 11) The label said গ্রামের পথ but the scene was a city, and the cart looked too big. | The scene matches its label; show true size next to known things (a house, a road). |
 | (Chapter 11) On the switchboard the middle rocker looked off and the other two on. | Off = every rocker alike; on = the pressed one flipped. |

@@ -4,7 +4,7 @@ Read at: stage 4 (building), stage 6 (rendering and joining). The files of the r
 
 ## Build the video in small parts
 
-- Split every scene into short parts (shots) of roughly 10 to 30 seconds, each showing one idea. A part that grows past 30 seconds is split in two.
+- Split every scene into short parts (shots) of roughly 10 to 35 seconds, each showing one idea. A part that grows past 35 seconds is split in two (2026-12-03: 30 seconds became 35 when the pace was slowed).
 - Each part is its own source file and its own rendered clip, named by scene and part: `s03_p02.mp4`. All clips use identical size, frame rate and encoder settings.
 - The full video is made by joining the clips without re-encoding.
 - When I ask for a change, change and re-render only the affected part, then re-join. Never rebuild the whole video for a local change.
