@@ -31,6 +31,8 @@ Both are clones of this repository. Pull `main` before starting, work on a branc
 | [`class6-ch01-biggan-1/`](class6-ch01-biggan-1/) | বিজ্ঞান, পরীক্ষণ ও পরিমাপের একক | অধ্যায় ১, পাঠ ১-৫ | 35 | 11:15 | Finished 2026-12-03. Style set ক; built as review images first, rendered after approval; timed at my measured reading pace |
 | [`class6-ch01-biggan-2/`](class6-ch01-biggan-2/) | একক পদ্ধতি এবং দৈর্ঘ্য, ভর ও সময়ের পরিমাপ | অধ্যায় ১, পাঠ ৬-৯ | 30 | 12:07 | Finished 2026-12-03. Style set খ (the first) |
 | [`class6-ch01-biggan-3/`](class6-ch01-biggan-3/) | ক্ষেত্রফল, আয়তন ও তাপমাত্রার পরিমাপ | অধ্যায় ১, পাঠ ১০-১২ ও তাপমাত্রা | 33 | 14:09 | Finished 2026-12-04. Style set ক; last video of chapter 1 |
+| [`class7-ch01-onujib-1/`](class7-ch01-onujib-1/) | অণুজীব জগৎ, ভাইরাস ও ব্যাকটেরিয়া (সপ্তম শ্রেণি) | অধ্যায় ১, পাঠ ১-৪ | 29 | 13:28 | Finished 2026-12-05. Style set খ; first class 7 video |
+| [`class7-ch01-onujib-2/`](class7-ch01-onujib-2/) | ছত্রাক, শৈবাল, অ্যামিবা ও এন্টামিবা (সপ্তম শ্রেণি) | অধ্যায় ১, পাঠ ৫-৭ | 31 | 14:36 | Finished 2026-12-06. Style set ক; ends chapter 1 |
 | [`class6-ch09-alo/`](class6-ch09-alo/) | আলো কী ও কীভাবে চলে | অধ্যায় ৯, পাঠ ১-২ | 31 | 9:31 | Partly rendered: 20 of 31 parts (stopped at `s06_p04`). Older 2D build, see below |
 | [`class6-ch10-goti-1/`](class6-ch10-goti-1/) | স্থিতি ও গতি কী | অধ্যায় ১০, পাঠ ১-২ | 32 | 9:29 | Finished. Narration without book mentions, 2026-12-01 |
 | [`class6-ch10-goti-2/`](class6-ch10-goti-2/) | নানা প্রকার গতি | অধ্যায় ১০, পাঠ ৩-৮ | 34 | 9:45 | Finished. Narration without book mentions, 2026-12-01 |
