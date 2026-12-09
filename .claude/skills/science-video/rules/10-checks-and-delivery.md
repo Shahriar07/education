@@ -24,16 +24,19 @@ These caught problems before and must be done every time:
 - [ ] Experiments and set-ups are shown from the side, matching the textbook figure.
 - [ ] No complete living creature, face, silhouette, tree, plant or crop field appears.
 - [ ] Every hand does an action that is shown, is a 3D mesh at true scale, and a person's two hands are a right hand and its mirror image.
-- [ ] The video is made of separate parts of 10 to 30 seconds, and the parts list is included.
+- [ ] The video is made of separate parts of 10 to 35 seconds, and the parts list is included.
 - [ ] Bangla text renders correctly, and captions do not cover anything important.
 - [ ] The narration never cites the book ("বই বলে", "বইয়ের চিত্র", spoken figure or activity numbers) and never says "হুক"; an answer to the opening puzzle asks the puzzle again in full.
 - [ ] Title, chip and term cards follow the fixed format.
+- [ ] Every 3D part has a camera move (pan, side to top, orbit, zoom) that shows what its narration says.
 - [ ] Every "who sees what" is filmed from that person's eyes, after one outside view of who is where.
 - [ ] Every moving thing stays in view for its whole sentence, including near the end of each part.
 - [ ] Every change from the textbook (a person moved, an object replaced or left out) is listed in the delivery note and was approved.
 - [ ] Every word on screen is readable in frames shrunk to phone size (640x360), the chip included, and still readable after a low-bitrate 360p encode.
 - [ ] Diagram labels are at least 56 px and their lines at least 6 px; nothing important sits at the top or bottom edge of the frame.
 - [ ] Every sign, shop and labelled object shows what it says (a fruit shop shows fruit).
+- [ ] All text stays inside its card, panel or box; writing on objects is not stretched.
+- [ ] Each quantity of a list (the seven fundamental quantities) has its own colour, the same in every list.
 
 ## What to deliver
 
