@@ -15,7 +15,7 @@ This project lives on two computers, each with a clone of the same git repositor
 | Class seven science book | not yet copied | `D:\Projects\AI-educational-video\Science_compressed-7.pdf` (outside the project root; 166 pages, about 60 MB, no text layer). The class 6, 8 and 9-10 books are in the same folder |
 | Class eight science book | not yet copied | `D:\Projects\AI-educational-video\Secondary (BV)-2026_Class 8_Science_compressed.pdf` (outside the project root, about 41 MB; the path contains spaces and brackets: always quote it) |
 | Python environment | `.venv` in the root | `.venv` in the root (set up 2026-11-26; chapter 9 video 1 was rendered with it) |
-| Used for | Chapters 10 and 11 | Chapter 9 (the first videos), review and backup |
+| Used for | Class 6 chapters 10 and 11 | Class 6 chapters 1 and 9, class 7 chapter 1, class 8 chapter 6; review and backup |
 
 - `C:\Users\H M Shahriar\Downloads\books` on the home PC is where chapter 9 was first built (`class6-ch09-alo\`, using `template\`). Its source is now in this repository as `class6\science\class6-ch09-alo\`. Read the textbooks there, but do not build in that folder.
 
