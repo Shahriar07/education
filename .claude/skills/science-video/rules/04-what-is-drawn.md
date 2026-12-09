@@ -35,6 +35,7 @@ Read at: stage 2 (the plan: what replaces a person, tree or animal), stage 4 (bu
 
 | What was wrong | Rule for every video |
 |---|---|
+| (Class 8 chapter 6 video 1, ৩খ) The pencil's sharpened end was a cone turned the wrong way, its point inside the body, so the tip looked like a blob with a dot (2026-12-08: "pencil er matha ta thik hoy ni"). | Check a close frame of every real object by itself; a sharpened pencil narrows in bare wood to a dark graphite point. |
 | (Chapter 1 video 3, plan) The textbook's thermometer goes under the arm, which the rules did not allow to be drawn (2026-12-04). | An armpit and upper arm may be drawn for a thermometer, never a head, face or whole body. |
 | (Chapter 1 video 3, ২খ–২গ) The maths books' covers were designed landscape, the title across the long side (2026-12-04). | A book's cover is portrait; it turns with the book. |
 | (Class 7, chapter 1, 2026-12-05) A chapter about microorganisms could not be shown under the rule of no living creatures and no plants. | A microorganism is drawn as a coloured picture, called a picture in the narration; of a plant only the needed part, never the whole plant. |
