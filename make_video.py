@@ -134,8 +134,19 @@ def check(chrome_arg=None, quiet=False):
 # ---------------------------------------------------------------- videos and parts
 
 def videos():
-    return sorted(p.parent for p in ROOT.glob("*/render.py")
-                  if (p.parent / "index.html").exists() and p.parent.name != "science-video-template")
+    """Every video folder: <class>/<subject>/<video>/ (and any older one directly in the root)."""
+    return sorted((p.parent for p in [*ROOT.glob("*/render.py"), *ROOT.glob("*/*/*/render.py")]
+                   if (p.parent / "index.html").exists() and p.parent.name != "science-video-template"
+                   and ".claude" not in p.parts), key=lambda v: v.name)
+
+
+def find_video(name):
+    """A video by its path from the root (class7/science/class7-ch01-onujib-2) or by its folder name alone."""
+    f = (ROOT / name).resolve()
+    if (f / "render.py").exists():
+        return f
+    hits = [v for v in videos() if v.name == Path(name).name]
+    return hits[0] if hits else f
 
 
 def out_dir(folder):
@@ -164,22 +175,26 @@ def part_info(folder, chrome):
 # "--changed" compares the contents of the code, not file times (git sets new times on every checkout):
 # after each clip is rendered, a fingerprint of its part file and of the shared code is kept in out/make-state.json.
 
-def _digest(files):
+def _digest(files, base):
+    """Paths are taken from base (the video folder or the template), and the ../ before the template is dropped,
+    so moving a video folder to another place in the project does not change its fingerprint."""
     h = hashlib.sha256()
     for f in sorted(files):
-        h.update(str(f.relative_to(ROOT)).replace("\\", "/").encode())
-        h.update(f.read_bytes().replace(b"\r\n", b"\n"))
+        h.update(str(f.relative_to(base)).replace("\\", "/").encode())
+        h.update(re.sub(rb"(\.\./)+science-video-template", b"science-video-template",
+                        f.read_bytes().replace(b"\r\n", b"\n")))
     return h.hexdigest()[:16]
 
 
 def shared_digest(folder):
     """The code every part of the video uses: the page, stage, world, zones, drawings and the shared template."""
-    return _digest([*folder.glob("*.js"), *folder.glob("*.html"), *(ROOT / "science-video-template").rglob("*.js")])
+    tpl = ROOT / "science-video-template"
+    return _digest([*folder.glob("*.js"), *folder.glob("*.html")], folder) + _digest(list(tpl.rglob("*.js")), tpl)[:8]
 
 
 def part_digest(folder, name, shared):
     src = folder / "parts" / f"{name}.js"
-    return shared + ":" + (_digest([src]) if src.exists() else "-")
+    return shared + ":" + (_digest([src], folder) if src.exists() else "-")
 
 
 def load_state(folder):
@@ -316,10 +331,10 @@ def main():
         say("Everything needed is there.")
         return
 
-    folder = (ROOT / a.video).resolve() if a.video else choose_video()
+    folder = find_video(a.video) if a.video else choose_video()
     if not (folder / "render.py").exists():
         stop(f"{a.video} is not a video folder (no render.py). Use --list to see the videos.")
-    say(f"\nVideo: {folder.name}")
+    say(f"\nVideo: {folder.relative_to(ROOT).as_posix()}")
     info = part_info(folder, chrome)
     total = sum(length(p) for p in info)
     say(f"{len(info)} parts, {int(total // 60)} min {round(total % 60)} s")

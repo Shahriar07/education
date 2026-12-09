@@ -26,19 +26,23 @@ Both are clones of this repository. Pull `main` before starting, work on a branc
 
 ## Videos
 
+Videos are kept by class and subject: `class<N>/<subject>/<video folder>/` (2026-12-08). Each video folder reaches the shared `science-video-template/` and `.venv/` through `../../../`. `make_video.bat` takes either the full path or the folder name alone.
+
 | Folder | Video | Lessons | Parts | Length | Status |
 |---|---|---|---|---|---|
-| [`class6-ch01-biggan-1/`](class6-ch01-biggan-1/) | বিজ্ঞান, পরীক্ষণ ও পরিমাপের একক | অধ্যায় ১, পাঠ ১-৫ | 35 | 11:15 | Finished 2026-12-03. Style set ক; built as review images first, rendered after approval; timed at my measured reading pace |
-| [`class6-ch01-biggan-2/`](class6-ch01-biggan-2/) | একক পদ্ধতি এবং দৈর্ঘ্য, ভর ও সময়ের পরিমাপ | অধ্যায় ১, পাঠ ৬-৯ | 30 | 12:07 | Finished 2026-12-03. Style set খ (the first) |
-| [`class6-ch01-biggan-3/`](class6-ch01-biggan-3/) | ক্ষেত্রফল, আয়তন ও তাপমাত্রার পরিমাপ | অধ্যায় ১, পাঠ ১০-১২ ও তাপমাত্রা | 33 | 14:09 | Finished 2026-12-04. Style set ক; last video of chapter 1 |
-| [`class6-ch09-alo/`](class6-ch09-alo/) | আলো কী ও কীভাবে চলে | অধ্যায় ৯, পাঠ ১-২ | 31 | 9:31 | Partly rendered: 20 of 31 parts (stopped at `s06_p04`). Older 2D build, see below |
-| [`class6-ch10-goti-1/`](class6-ch10-goti-1/) | স্থিতি ও গতি কী | অধ্যায় ১০, পাঠ ১-২ | 32 | 9:29 | Finished. Narration without book mentions, 2026-12-01 |
-| [`class6-ch10-goti-2/`](class6-ch10-goti-2/) | নানা প্রকার গতি | অধ্যায় ১০, পাঠ ৩-৮ | 34 | 9:45 | Finished. Narration without book mentions, 2026-12-01 |
-| [`class6-ch10-goti-3/`](class6-ch10-goti-3/) | দূরত্ব ও সরণ, দ্রুতি ও বেগ | অধ্যায় ১০, পাঠ ৯-১২ | 30 | 9:18 | Finished. Narration without book mentions, 2026-12-01 |
-| [`class6-ch11-bol-1/`](class6-ch11-bol-1/) | বল ও সরল যন্ত্র কী | অধ্যায় ১১, পাঠ ১-৩ | 35 | 9:45 | Finished. Narration without book mentions, 2026-12-01 |
-| [`class6-ch11-bol-2/`](class6-ch11-bol-2/) | লিভার, হেলানো তল, কপিকল ও মানবদেহ | অধ্যায় ১১, পাঠ ৪-১২ | 39 | 12:34 | Finished. Narration without book mentions, 2026-12-01; lever rule in both book forms, in colour, 2026-12-02 |
-| [`class6-ch09-alo-1/`](class6-ch09-alo-1/) | আলো কীভাবে চলে ও আমরা কীভাবে দেখি | অধ্যায় ৯, পাঠ ১-৩ | 32 | 9:29 | Finished; replaces `class6-ch09-alo/`. Narration without book mentions, 2026-12-01 |
-| [`class6-ch09-alo-2/`](class6-ch09-alo-2/) | আলোর প্রতিফলন, দর্পণ ও প্রতিবিম্ব | অধ্যায় ৯, পাঠ ৪-১০ | 35 | 11:29 | Rendered 2026-11-28; 10 parts re-rendered 2026-12-01 (narration no longer cites the book or says হুক); waiting for notes; ends chapter 9 |
+| [`class6/science/class6-ch01-biggan-1/`](class6/science/class6-ch01-biggan-1/) | বিজ্ঞান, পরীক্ষণ ও পরিমাপের একক | অধ্যায় ১, পাঠ ১-৫ | 35 | 11:15 | Finished 2026-12-03. Style set ক; built as review images first, rendered after approval; timed at my measured reading pace |
+| [`class6/science/class6-ch01-biggan-2/`](class6/science/class6-ch01-biggan-2/) | একক পদ্ধতি এবং দৈর্ঘ্য, ভর ও সময়ের পরিমাপ | অধ্যায় ১, পাঠ ৬-৯ | 30 | 12:07 | Finished 2026-12-03. Style set খ (the first) |
+| [`class6/science/class6-ch01-biggan-3/`](class6/science/class6-ch01-biggan-3/) | ক্ষেত্রফল, আয়তন ও তাপমাত্রার পরিমাপ | অধ্যায় ১, পাঠ ১০-১২ ও তাপমাত্রা | 33 | 14:09 | Finished 2026-12-04. Style set ক; last video of chapter 1 |
+| [`class7/science/class7-ch01-onujib-1/`](class7/science/class7-ch01-onujib-1/) | অণুজীব জগৎ, ভাইরাস ও ব্যাকটেরিয়া (সপ্তম শ্রেণি) | অধ্যায় ১, পাঠ ১-৪ | 29 | 13:28 | Finished 2026-12-05. Style set খ; first class 7 video |
+| [`class7/science/class7-ch01-onujib-2/`](class7/science/class7-ch01-onujib-2/) | ছত্রাক, শৈবাল, অ্যামিবা ও এন্টামিবা (সপ্তম শ্রেণি) | অধ্যায় ১, পাঠ ৫-৭ | 31 | 14:36 | Finished 2026-12-06. Style set ক; ends chapter 1 |
+| [`class6/science/class6-ch09-alo/`](class6/science/class6-ch09-alo/) | আলো কী ও কীভাবে চলে | অধ্যায় ৯, পাঠ ১-২ | 31 | 9:31 | Partly rendered: 20 of 31 parts (stopped at `s06_p04`). Older 2D build, see below |
+| [`class6/science/class6-ch10-goti-1/`](class6/science/class6-ch10-goti-1/) | স্থিতি ও গতি কী | অধ্যায় ১০, পাঠ ১-২ | 32 | 9:29 | Finished. Narration without book mentions, 2026-12-01 |
+| [`class6/science/class6-ch10-goti-2/`](class6/science/class6-ch10-goti-2/) | নানা প্রকার গতি | অধ্যায় ১০, পাঠ ৩-৮ | 34 | 9:45 | Finished. Narration without book mentions, 2026-12-01 |
+| [`class6/science/class6-ch10-goti-3/`](class6/science/class6-ch10-goti-3/) | দূরত্ব ও সরণ, দ্রুতি ও বেগ | অধ্যায় ১০, পাঠ ৯-১২ | 30 | 9:18 | Finished. Narration without book mentions, 2026-12-01 |
+| [`class6/science/class6-ch11-bol-1/`](class6/science/class6-ch11-bol-1/) | বল ও সরল যন্ত্র কী | অধ্যায় ১১, পাঠ ১-৩ | 35 | 9:45 | Finished. Narration without book mentions, 2026-12-01 |
+| [`class6/science/class6-ch11-bol-2/`](class6/science/class6-ch11-bol-2/) | লিভার, হেলানো তল, কপিকল ও মানবদেহ | অধ্যায় ১১, পাঠ ৪-১২ | 39 | 12:34 | Finished. Narration without book mentions, 2026-12-01; lever rule in both book forms, in colour, 2026-12-02 |
+| [`class6/science/class6-ch09-alo-1/`](class6/science/class6-ch09-alo-1/) | আলো কীভাবে চলে ও আমরা কীভাবে দেখি | অধ্যায় ৯, পাঠ ১-৩ | 32 | 9:29 | Finished; replaces `class6/science/class6-ch09-alo/`. Narration without book mentions, 2026-12-01 |
+| [`class6/science/class6-ch09-alo-2/`](class6/science/class6-ch09-alo-2/) | আলোর প্রতিফলন, দর্পণ ও প্রতিবিম্ব | অধ্যায় ৯, পাঠ ৪-১০ | 35 | 11:29 | Rendered 2026-11-28; 10 parts re-rendered 2026-12-01 (narration no longer cites the book or says হুক); waiting for notes; ends chapter 9 |
 
 New videos start from a copy of the latest finished 3D video folder (see "Reference build" in `CLAUDE.md`).
 
@@ -55,9 +59,9 @@ Each video folder contains:
 
 From video 3 on, new places live in their own files next to `world3d.js` (`zones3.js`, `zones11.js`).
 
-`class6-ch09-alo/` is the older build of the light video and works differently: 2D only (SVG drawings, no three.js), using `science-video-template/core.js` and `parts.js`; the narration is in `narration.json` (`gen.py` turns it into `narration.js`), the part notes in `parts_meta.json`, and `deliver.py` writes the script, captions and parts list. Its commands are at the end of [`class6-ch09-alo/out/delivery-note.md`](class6-ch09-alo/out/delivery-note.md). Do not copy it for a new video.
+`class6/science/class6-ch09-alo/` is the older build of the light video and works differently: 2D only (SVG drawings, no three.js), using `science-video-template/core.js` and `parts.js`; the narration is in `narration.json` (`gen.py` turns it into `narration.js`), the part notes in `parts_meta.json`, and `deliver.py` writes the script, captions and parts list. Its commands are at the end of [`class6/science/class6-ch09-alo/out/delivery-note.md`](class6/science/class6-ch09-alo/out/delivery-note.md). Do not copy it for a new video.
 
-[`science-video-template/`](science-video-template/) holds the shared fonts (Hind Siliguri), `lib/three.min.js` and `core.js` (used by `class6-ch09-alo/`). Its scene files `s1.js` to `s9.js` are the first, nine-scene build of the light video, and its `render.py` is the old per-scene one: do not use them for new videos.
+[`science-video-template/`](science-video-template/) holds the shared fonts (Hind Siliguri), `lib/three.min.js` and `core.js` (used by `class6/science/class6-ch09-alo/`). Its scene files `s1.js` to `s9.js` are the first, nine-scene build of the light video, and its `render.py` is the old per-scene one: do not use them for new videos.
 
 [`science-video-template/hand/`](science-video-template/hand/) is the hand that holds the pen: a 3D model of a right hand built from real bone lengths, with one smooth skin, fitted to a photo of a real writing hand (12 measured points and the photo's whole outline), and rendered once to `hand_side.png`. Every video uses that picture through `handPen` and `handWrite` in `draw2d.js`. The first version is kept in [`hand_v1/`](science-video-template/hand_v1/).
 
@@ -106,18 +110,18 @@ Then copy the numbers in `hand.json` (pen tip, angle, `penPx`) into `HAND_IMG` i
 Run every command from inside a video folder:
 
 ```bash
-cd class6-ch10-goti-2
+cd class6/science/class6-ch10-goti-2
 ```
 
 | Command | What it does |
 |---|---|
-| `..\.venv\Scripts\python.exe -X utf8 render.py info` | Length of every part |
-| `..\.venv\Scripts\python.exe -X utf8 render.py stills s05_p03 2 8 14` | Check frames of one part at the given seconds |
-| `..\.venv\Scripts\python.exe -X utf8 render.py phone s05_p03:4 s07_p01:9` | Frames shrunk to phone size (640x360), tiled into `out\phone.png`. Every word must be readable |
-| `..\.venv\Scripts\python.exe -X utf8 render.py clip s05_p03` | Render one part to `out\s05_p03.mp4` (`clip all` renders every part, about 30 minutes: run it in the background) |
-| `..\.venv\Scripts\python.exe -X utf8 render.py join` | Join the clips without re-encoding into `out\video.mp4`, and write `out\video.srt` and `out\parts-list.md` |
-| `..\.venv\Scripts\python.exe -X utf8 render.py script` | Rewrite the scenes of `script.md` from the parts (after any narration change) |
-| `..\.venv\Scripts\python.exe -X utf8 render.py chunks` | Split the joined video at part boundaries into pieces of at most 30 MB in `out\send\`, for sending to a phone |
+| `..\..\..\.venv\Scripts\python.exe -X utf8 render.py info` | Length of every part |
+| `..\..\..\.venv\Scripts\python.exe -X utf8 render.py stills s05_p03 2 8 14` | Check frames of one part at the given seconds |
+| `..\..\..\.venv\Scripts\python.exe -X utf8 render.py phone s05_p03:4 s07_p01:9` | Frames shrunk to phone size (640x360), tiled into `out\phone.png`. Every word must be readable |
+| `..\..\..\.venv\Scripts\python.exe -X utf8 render.py clip s05_p03` | Render one part to `out\s05_p03.mp4` (`clip all` renders every part, about 30 minutes: run it in the background) |
+| `..\..\..\.venv\Scripts\python.exe -X utf8 render.py join` | Join the clips without re-encoding into `out\video.mp4`, and write `out\video.srt` and `out\parts-list.md` |
+| `..\..\..\.venv\Scripts\python.exe -X utf8 render.py script` | Rewrite the scenes of `script.md` from the parts (after any narration change) |
+| `..\..\..\.venv\Scripts\python.exe -X utf8 render.py chunks` | Split the joined video at part boundaries into pieces of at most 30 MB in `out\send\`, for sending to a phone |
 
 After a change to one part, render only that part and run `join` again.
 
@@ -128,12 +132,12 @@ Every finished video can be rebuilt from its code by one file in the project roo
 | Command | What it does |
 |---|---|
 | `make_video.bat` | Lists the videos, asks which one, renders every part, joins them and splits into 30 MB pieces |
-| `make_video.bat class6-ch10-goti-2` | The same for that video |
-| `make_video.bat class6-ch10-goti-2 --parts s05_p03 s07_p01` | Only those parts, then joins again |
-| `make_video.bat class6-ch10-goti-2 --scenes 5 7` | Every part of scenes 5 and 7, then joins again |
-| `make_video.bat class6-ch10-goti-2 --changed` | Only parts with no clip yet, or whose code changed since their clip was made (after `git pull`) |
-| `make_video.bat class6-ch10-goti-2 --mark-done` | Records the clips already in `out\` as up to date (once, for clips made before `make_video.py` existed) |
-| `make_video.bat class6-ch10-goti-2 --list` | The video's parts with their length and title |
+| `make_video.bat class6/science/class6-ch10-goti-2` | The same for that video |
+| `make_video.bat class6/science/class6-ch10-goti-2 --parts s05_p03 s07_p01` | Only those parts, then joins again |
+| `make_video.bat class6/science/class6-ch10-goti-2 --scenes 5 7` | Every part of scenes 5 and 7, then joins again |
+| `make_video.bat class6/science/class6-ch10-goti-2 --changed` | Only parts with no clip yet, or whose code changed since their clip was made (after `git pull`) |
+| `make_video.bat class6/science/class6-ch10-goti-2 --mark-done` | Records the clips already in `out\` as up to date (once, for clips made before `make_video.py` existed) |
+| `make_video.bat class6/science/class6-ch10-goti-2 --list` | The video's parts with their length and title |
 | `make_video.bat --check` | Checks Python, `.venv`, Chrome and the fonts, and stops |
 | `make_video.bat --help` | Every option |
 
