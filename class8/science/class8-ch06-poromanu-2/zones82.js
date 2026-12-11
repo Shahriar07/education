@@ -7,7 +7,7 @@
    B2 (x 14100) a studio with a cream backdrop: an atom model with three shells as in the book's figures: a violet nucleus with
        the element's symbol, green rings, faint seats for the most electrons a shell can hold (2, 8, 18 = 2n²), green electrons.
        The rings can be lifted apart (lev) to show them as levels (শক্তিস্তর), like steps.
-   The study table of video 1 (Q8.DT, zones81) gets a button phone with its back cover off and its lithium battery beside it,
+   The study table of video 1 (Q8.DT, zones81) gets a whole phone, face up, its screen showing the battery page (Li-ion),
    a khata with the 18-element table (only the book's four rows filled), and a sheet of paper with three circles and "Na" for
    the lentil model of নিজে করো (a third picture for video 1's paper). */
 const Q82 = {
@@ -115,25 +115,29 @@ buildV3 = function (k) {
     V.el = []; for (let i = 0; i < 18; i++) V.el.push(sph(0.026, em, A, 0, 0, 0, 20));
   }
 
-  /* ---------- on the study table of video 1 (Q8.DT): a button phone and its lithium battery, a khata, a sheet with "Na" ---------- */
+  /* ---------- on the study table of video 1 (Q8.DT): a whole phone showing its battery page, a khata, a sheet with "Na" ---------- */
   {
     const D = Q8.DT, G = V81.dt;
     const P = V.phone = new THREE.Group(); P.position.set(Q82.PH.x, D.TY, D.TZ + Q82.PH.z); G.add(P);
-    /* the phone, face down: 4.8 x 11.5 cm, 1.3 cm thick, dark grey; the battery bay open (a dark recess with gold contacts) */
-    box(0.048, 0.013, 0.115, mat('#2b2f36', { roughness: 0.45 }), 0, 0.0065, 0, P);
-    box(0.038, 0.002, 0.055, mat('#15171b', { roughness: 0.8 }), 0, 0.0131, 0.012, P, false);
-    [-0.006, 0, 0.006].forEach(x => box(0.003, 0.0008, 0.004, mat('#d4a637', { metalness: 0.8, roughness: 0.3 }), x, 0.0142, -0.012, P, false));
-    cyl(0.004, 0.004, 0.0015, mat('#111'), 0.012, 0.0137, -0.044, P, 16);   /* the camera lens */
-    /* the back cover, beside it */
-    box(0.047, 0.0015, 0.1, mat('#3a3f47', { roughness: 0.5 }), 0.07, 0.00075, -0.005, P);
-    /* the battery: 3.4 x 5.0 cm, 5 mm, silver with a label (picture 640 x 940, the label's own ratio) */
-    const bat = new THREE.Group(); bat.position.set(-0.055, 0, 0.01); bat.rotation.y = 0.12; P.add(bat);
-    box(0.034, 0.005, 0.05, mat('#c4c9cf', { metalness: 0.6, roughness: 0.35 }), 0, 0.0025, 0, bat);
-    const bT = canvasTex(640, 940, (g, w, h) => { g.fillStyle = '#1d3557'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.textAlign = 'center';
-      g.font = '700 120px "Hind Siliguri"'; g.fillText('লিথিয়াম', w / 2, 230); g.font = '700 100px "Hind Siliguri"'; g.fillText('আয়ন', w / 2, 370); g.fillText('ব্যাটারি', w / 2, 500);
-      g.fillStyle = '#FFC83D'; g.font = '700 96px Arial'; g.fillText('Li-ion', w / 2, 680); g.fillStyle = '#ffffff'; g.font = '700 80px Arial'; g.fillText('3.7 V', w / 2, 810); });
-    plane(0.032, 0.047, tm(bT, { roughness: 0.5 }), bat, 0, 0.0052, 0, -Math.PI / 2);
-    [-0.008, 0, 0.008].forEach(x => box(0.004, 0.0008, 0.003, mat('#d4a637', { metalness: 0.8, roughness: 0.3 }), x, 0.0054, -0.0235, bat, false));
+    /* a whole phone, face up (closed: nothing is opened, 2026-12-11): 7.4 x 15.8 cm, 8 mm, black glass front in a grey frame.
+       Its screen shows the phone's battery page (as a phone's settings do): a battery icon at 80 % and "ধরন: লিথিয়াম আয়ন (Li-ion)".
+       Screen picture 900 x 1900, the screen's own ratio (6.8 x 14.4 cm). */
+    box(0.074, 0.008, 0.158, mat('#4a4f57', { metalness: 0.5, roughness: 0.35 }), 0, 0.004, 0, P);
+    box(0.072, 0.0006, 0.156, mat('#0b0c0f', { roughness: 0.15, metalness: 0.2 }), 0, 0.0083, 0, P, false);
+    const sT = canvasTex(900, 1900, (g, w, h) => {
+      g.fillStyle = '#0f1b3d'; g.fillRect(0, 0, w, h); g.textAlign = 'center';
+      g.fillStyle = '#ffffff'; g.font = '700 110px "Hind Siliguri"'; g.fillText('ব্যাটারি', w / 2, 260);
+      /* the battery icon, upright, 80 % full */
+      const bx = w / 2 - 150, by = 430, bw = 300, bh = 560;
+      g.fillStyle = '#ffffff'; g.fillRect(w / 2 - 60, by - 50, 120, 50);
+      g.lineWidth = 22; g.strokeStyle = '#ffffff'; g.strokeRect(bx, by, bw, bh);
+      g.fillStyle = '#7CE38B'; const fh = (bh - 60) * 0.8; g.fillRect(bx + 30, by + bh - 30 - fh, bw - 60, fh);
+      g.fillStyle = '#ffffff'; g.font = '700 120px Arial'; g.fillText('80%', w / 2, 1180);
+      g.fillStyle = '#FFC83D'; g.font = '700 100px "Hind Siliguri"'; g.fillText('ধরন:', w / 2, 1420);
+      g.fillText('লিথিয়াম আয়ন', w / 2, 1560); g.font = '700 100px Arial'; g.fillText('(Li-ion)', w / 2, 1700);
+    });
+    plane(0.068, 0.144, new THREE.MeshBasicMaterial({ map: sT }), P, 0, 0.0087, 0, -Math.PI / 2);
+    cyl(0.003, 0.003, 0.0006, mat('#000'), 0, 0.0087, -0.0745, P, 16);   /* the front camera */
     P.visible = false;
 
     /* the khata, open at one page (17 x 24 cm, portrait, top away from the viewer); the table drawn in pencil */

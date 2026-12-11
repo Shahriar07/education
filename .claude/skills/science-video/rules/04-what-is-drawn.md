@@ -24,6 +24,7 @@ Read at: stage 2 (the plan: what replaces a person, tree or animal), stage 4 (bu
 - Writing printed on an object (a tape, a ruler, a sign) keeps its true proportions: the picture painted on the object has the object's own width-to-height ratio, so letters are never stretched (my correction, 2026-12-03: "scale er likha gulo spsto noy mone hocche upore niche keo tene dhoreche").
 - Writing and arranging always start at the top left, as we read: text, lists, rows of objects laid out one by one (books on a table, tiles, coins) begin at the top left and go to the right, then down (my rule, 2026-12-04: "amra sobsomoy top left side theke likha suru kori ba sajano suru kori").
 - A book is portrait, as real books are: its cover is designed upright (taller than wide) and its title runs along the book's height. When the book lies turned on a table, the cover turns with it (my correction, 2026-12-04: "gonit likha ta landscape na hoye portrait hobe").
+- A thing is shown as the student uses it, whole and closed; it is not opened or taken apart unless the lesson is about its inside. A phone's lithium battery is shown by the phone's own battery page on its screen ("ধরন: লিথিয়াম আয়ন"), not by taking off the back cover (my correction, 2026-12-11: "mobile er battery kholar proyojon nei").
 - A ruler used to show how to read a length is a clear plastic one, so the line under or beside it shows through (my request, 2026-12-03).
 - Things with states show the state clearly: on a switchboard, off = every rocker alike; on = the pressed one flipped.
 - A classroom is laid out as a real one: the board in the middle of the front wall, open floor between the board wall and the first benches for the teacher and for walking, the teacher's table beside the board, the door in a side wall near the front, an aisle between the benches, windows, ceiling lights (my correction, 2026-12-03, with a reference picture; the classroom is `K3` in chapter 1 video 1's `zones1.js`).
@@ -35,6 +36,7 @@ Read at: stage 2 (the plan: what replaces a person, tree or animal), stage 4 (bu
 
 | What was wrong | Rule for every video |
 |---|---|
+| (Class 8 chapter 6 video 2, ৩ক, ৭গ, ৮ক) A phone was shown with its back cover off and its battery beside it, only to read the word লিথিয়াম (2026-12-11). | Show a thing whole and closed, as it is used; read what is needed from its outside or its screen. |
 | (Class 8 chapter 6 video 1, ৩খ) The pencil's sharpened end was a cone turned the wrong way, its point inside the body, so the tip looked like a blob with a dot (2026-12-08: "pencil er matha ta thik hoy ni"). | Check a close frame of every real object by itself; a sharpened pencil narrows in bare wood to a dark graphite point. |
 | (Chapter 1 video 3, plan) The textbook's thermometer goes under the arm, which the rules did not allow to be drawn (2026-12-04). | An armpit and upper arm may be drawn for a thermometer, never a head, face or whole body. |
 | (Chapter 1 video 3, ২খ–২গ) The maths books' covers were designed landscape, the title across the long side (2026-12-04). | A book's cover is portrait; it turns with the book. |

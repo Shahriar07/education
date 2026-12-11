@@ -6,8 +6,8 @@ part('s09_p03', { scene: 9, label: '৯গ', last: true, title: "পরের �
   { c: "পরের ভিডিওতে নতুন অধ্যায়: পৃথিবী ও মহাকর্ষ।" }
 ], function (t, S) {
   let s = bg2(), u = '';
-  u += ladder(60, 940, 3, -1, 1, S.P(0, 0.5, 0.75), 1 - (t >= S.A(1) ? S.P(1, 0, 0.12) * 0.75 : 0));
-  if (t >= S.A(1)) u += `<div class="abs" style="left:460px;top:260px;width:1000px;opacity:${S.P(1, 0, 0.15).toFixed(2)};transform:scale(${back(S.P(1, 0, 0.15)).toFixed(3)})"><div style="background:${Y};border:6px solid #fff;border-radius:40px;padding:30px 40px 24px;text-align:center;color:#1a1a2e">` +
+  u += ladder(60, 940, 3, -1, 1, S.P(0, 0.5, 0.75), 1 - (t >= S.A(1) ? S.P(1, 0, 0.1) : 0));   /* the ladder goes before the card comes, so nothing lies on top of it */
+  if (t >= S.A(1)) u += `<div class="abs" style="left:460px;top:260px;width:1000px;opacity:${S.P(1, 0.1, 0.25).toFixed(2)};transform:scale(${back(S.P(1, 0.1, 0.25)).toFixed(3)})"><div style="background:${Y};border:6px solid #fff;border-radius:40px;padding:30px 40px 24px;text-align:center;color:#1a1a2e">` +
     `<div style="font-weight:700;font-size:56px">পরের ভিডিও</div><div style="font-weight:600;font-size:46px;margin-top:8px">অষ্টম শ্রেণি · অধ্যায় ৭</div><div style="font-weight:700;font-size:72px;line-height:1.3;margin-top:6px">পৃথিবী ও মহাকর্ষ</div></div></div>`;
   return { svg: s, ui: u };
 });
