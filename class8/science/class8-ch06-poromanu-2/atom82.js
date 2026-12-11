@@ -140,7 +140,17 @@ function elCell(y, i) { const cols = [270, 170, 120, 240], W = 800, half = i < 9
 function arcPt(a, b, k, lift = 140) { const m = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - lift], u = 1 - k; return [u * u * a[0] + 2 * u * k * m[0] + k * k * b[0], u * u * a[1] + 2 * u * k * m[1] + k * k * b[1]]; }
 
 /* the water molecule and the salt of class 7 (callbacks): small, with their names */
-function water7(x, y, s = 1, o = 1) { return molecule(x, y, 90 * s, 0, o); }
+/* the water molecule with its atoms named (2026-12-12: "panir khetre H and O likha dekhale valo hoy"): video 1's molecule (H–O–H 104.5°),
+   with O on the oxygen and H on each hydrogen, the same placement as molecule() */
+function water7(x, y, s = 1, o = 1) { if (o <= 0) return ''; const S = 90 * s, a = 104.5 * Math.PI / 360, L = 0.8 * S, rO = 0.5 * S, rH = 0.34 * S;
+  /* the hydrogens sit a little apart from the oxygen, so the letter on each ball shows whole */
+  const hp = [[x + L * Math.sin(-a), y + L * Math.cos(-a)], [x + L * Math.sin(a), y + L * Math.cos(a)]];
+  const t = (tx, ty, c, f) => `<text x="${F(tx)}" y="${F(ty + f * 0.35)}" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700" font-size="${F(f)}" fill="${C82.ink}">${c}</text>`;
+  let g = `<g opacity="${cl(o).toFixed(2)}">`;
+  hp.forEach(([hx, hy]) => { g += `<circle cx="${F(hx)}" cy="${F(hy)}" r="${F(rH)}" fill="${WAT.H}" stroke="${WAT.Hd}" stroke-width="${F(Math.max(3, S * 0.05))}"/>`; });
+  g += `<circle cx="${F(x)}" cy="${F(y)}" r="${F(rO)}" fill="${WAT.O}" stroke="${WAT.Od}" stroke-width="3"/>` + t(x, y, 'O', Math.max(40, 0.6 * S));
+  hp.forEach(([hx, hy]) => { g += t(hx + (hx - x) * 0.12, hy + (hy - y) * 0.12, 'H', Math.max(40, 0.42 * S)); });
+  return g + '</g>'; }
 /* salt broken into its atoms as in class 7: NaCl → Na + Cl (two balls, then apart); k 0..1 apart */
 function salt7(x, y, k, o = 1, r = 46) {
   if (o <= 0) return ''; const d = 50 + 120 * ease(cl(k));

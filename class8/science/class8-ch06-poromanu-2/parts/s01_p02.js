@@ -13,7 +13,7 @@ part('s01_p02', { scene: 1, label: '১খ', title: "আগে যা জেন�
   const x0 = 120, y0 = 940;
   u += ladder(x0, y0, lit, hi, 1);
   /* step 1 pictures: water molecule and salt breaking apart (above the first step) */
-  if (t < S.A(2)) { s += water7(335, 520, 1.1, S.P(0, 0.3, 0.45));
+  if (t < S.A(2)) { s += water7(335, 540, 1.4, S.P(0, 0.3, 0.45));
     u += labK(335, 390, 'পানির অণু', 'b', S.P(0, 0.35, 0.45), 42); }
   if (t >= S.A(1) && t < S.A(2)) u += `<div class="abs" style="left:640px;top:200px;width:1180px;opacity:${S.P(1, 0, 0.12).toFixed(2)}"><div style="background:#1b2b5c;border:4px solid #7FD1FF;border-radius:30px;padding:22px 34px 16px;color:#fff;font-weight:600;font-size:46px;line-height:1.4">দুই বা ততোধিক পরমাণু মিলে অণু গঠন করে।<br><span style="color:${Y};font-weight:700">কিন্তু কেন মেলে?</span></div></div>`;
   /* step 2 picture: a small atom of helium (nucleus 2 p + 2 n, two electrons) */
