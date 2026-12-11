@@ -13,6 +13,8 @@ Read at: stage 2 (the plan: what replaces a person, tree or animal), stage 4 (bu
 - Do not draw trees, plants or crop fields. A fruit such as a mango is allowed. Sky, sun, moon, stars, water, buildings and objects are allowed.
 - When a textbook figure shows a person or trees, keep the arrangement of the figure but replace the person with a single eye or a hand, and trees with a lamp post (the chapter 10 book itself lists the lamp post as a thing at rest).
 - An animal named in the book (a firefly among the bright objects) is named in the narration and shown by what it does (a small light blinking in the dark), never drawn.
+- An organ of the body (brain, spinal cord, kidney, a nerve cell) may be shown on its own, as a coloured textbook-style picture (called a picture in the narration, as a microorganism is) or as a school lab model on a bench; never inside a head with a face, and never the outline of a whole body. The brain is shown as a model inside a skull (bones are allowed); the nervous system of the whole body is shown by its parts only: the brain in the skull, the spinal cord in the backbone, and the nerves of one arm out to a hand. An insect in a textbook figure (a mosquito on the skin) is replaced by the book's own other example (a pin, a hot hurricane-lamp chimney) and only named in the narration. Something done with the mouth (blowing into limewater, breathing on a mirror) is shown by what it does, the breath coming in from outside the frame, never a mouth or a face (my decisions, 2026-12-12, class 8 chapter 5).
+- A seedling in an experiment is drawn only as far as the lesson needs: the stem tip with two or three leaves that bends, and the roots that bend, never a whole plant standing in the picture (my decision, 2026-12-12, class 8 chapter 5, চিত্র ৫.১).
 
 ## Draw real things realistically
 
@@ -36,6 +38,7 @@ Read at: stage 2 (the plan: what replaces a person, tree or animal), stage 4 (bu
 
 | What was wrong | Rule for every video |
 |---|---|
+| (Class 8 chapter 5, 2026-12-12) A chapter about the nerves, the brain and the kidneys draws a head with a face (চিত্র ৫.৪), a whole body (৫.৫), a mosquito (৫.৬) and a whole seedling (৫.১). | Organs as coloured pictures or lab models, the brain in a skull, the body by its parts; an insect replaced by the book's other example; a seedling only as far as it bends. |
 | (Class 8 chapter 6 video 2, ৩ক, ৭গ, ৮ক) A phone was shown with its back cover off and its battery beside it, only to read the word লিথিয়াম (2026-12-11). | Show a thing whole and closed, as it is used; read what is needed from its outside or its screen. |
 | (Class 8 chapter 6 video 1, ৩খ) The pencil's sharpened end was a cone turned the wrong way, its point inside the body, so the tip looked like a blob with a dot (2026-12-08: "pencil er matha ta thik hoy ni"). | Check a close frame of every real object by itself; a sharpened pencil narrows in bare wood to a dark graphite point. |
 | (Chapter 1 video 3, plan) The textbook's thermometer goes under the arm, which the rules did not allow to be drawn (2026-12-04). | An armpit and upper arm may be drawn for a thermometer, never a head, face or whole body. |

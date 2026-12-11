@@ -15,7 +15,7 @@ This project lives on two computers, each with a clone of the same git repositor
 | Class seven science book | not yet copied | `D:\Projects\AI-educational-video\Science_compressed-7.pdf` (outside the project root; 166 pages, about 60 MB, no text layer). The class 6, 8 and 9-10 books are in the same folder |
 | Class eight science book | not yet copied | `D:\Projects\AI-educational-video\Secondary (BV)-2026_Class 8_Science_compressed.pdf` (outside the project root, about 41 MB; the path contains spaces and brackets: always quote it) |
 | Python environment | `.venv` in the root | `.venv` in the root (set up 2026-11-26; chapter 9 video 1 was rendered with it) |
-| Used for | Class 6 chapters 10 and 11 | Class 6 chapters 1 and 9, class 7 chapter 1, class 8 chapter 6 (both videos); review and backup |
+| Used for | Class 6 chapters 10 and 11 | Class 6 chapters 1 and 9, class 7 chapter 1, class 8 chapter 6 (both videos) and chapter 5; review and backup |
 
 - `C:\Users\H M Shahriar\Downloads\books` on the home PC is where chapter 9 was first built (`class6-ch09-alo\`, using `template\`). Its source is now in this repository as `class6\science\class6-ch09-alo\`. Read the textbooks there, but do not build in that folder.
 
@@ -158,6 +158,11 @@ Chapter index (from the সূচিপত্র, PDF page 5; PDF = printed + 5 
 ## Class eight science (from 2026-12-08)
 
 Chapters (from the সূচিপত্র, PDF page 5; PDF = printed + 5, checked for chapters 1 and 6): 1 প্রাণিজগতের শ্রেণিবিন্যাস (1-12), 2 জীবের বৃদ্ধি ও বংশগতি (13-23), 3 ব্যাপন, অভিস্রবণ ও প্রস্বেদন (24-33), 4 উদ্ভিদের বংশ বৃদ্ধি (34-44), 5 সমন্বয় ও নিঃসরণ (45-54), 6 পরমাণুর গঠন (55-64), 7 পৃথিবী ও মহাকর্ষ (65-74), 8 রাসায়নিক বিক্রিয়া (75-88), 9 বর্তনী ও চলবিদ্যুৎ (89-97), 10 অম্ল, ক্ষারক ও লবণ (98-107), 11 আলো (108-118), 12 মহাকাশ ও উপগ্রহ (119-128), 13 খাদ্য ও পুষ্টি (129-146), 14 পরিবেশ এবং বাস্তুতন্ত্র (147-156). Chapters 1-5 and 13-14 are full of animals, plants and the body; chapter 6 was chosen first because it has no animal or person (my decision, 2026-12-08).
+
+### Chapter 5, সমন্বয় ও নিঃসরণ (PDF pages 50 to 59, printed 45 to 54)
+
+- Brief: `class8\science\class8-ch05-somonnoy-1\brief.md`. Three videos (my decision, 2026-12-12): (1) পাঠ ১-৩ উদ্ভিদে সমন্বয়, (2) পাঠ ৪-৭ স্নায়ুতন্ত্র ও মস্তিষ্ক, (3) পাঠ ৮-১২ মেরুরজ্জু, প্রতিবর্ত ও রেচনতন্ত্র; about 13 minutes each.
+- Decisions of 2026-12-12 (the drawing rules are in `04-what-is-drawn.md`): চিত্র ৫.১ shows only the stem tip with a few leaves above the cork and the roots in the bottle; the neuron, the flow chart and the excretory system (৫.২, ৫.৩, ৫.৭) are coloured textbook-style pictures; চিত্র ৫.৪ is a brain model inside a skull on a lab bench, no face; চিত্র ৫.৫ is shown by its parts only (brain in the skull, spinal cord in the backbone, one arm's nerves to a hand); in চিত্র ৫.৬ the mosquito is replaced by the pin or the hot hurricane-lamp chimney, a 3D hand jerking back; the limewater and mirror activities show the breath coming in from outside the frame.
 
 ### Chapter 6, পরমাণুর গঠন (PDF pages 60 to 69, printed 55 to 64)
 
