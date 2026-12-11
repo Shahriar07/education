@@ -41,12 +41,16 @@ function batom(x, y, A, o = 1) {
   if (A.seats) A.seats.forEach((so, i) => { if (!so) return; const n = SEAT2[i]; for (let j = 0; j < n; j++) { if (taken[i].has(j)) continue; const a = -Math.PI / 2 + j * 2 * Math.PI / n + ph * (i ? 0.75 : 1);
     s += `<circle cx="${F(x + R[i] * Math.cos(a))}" cy="${F(y + R[i] * Math.sin(a))}" r="${F(re * 0.8)}" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="6 6" opacity="${(0.55 * cl(so) * cl(orb - i)).toFixed(2)}"/>`; } });
   /* the nucleus: a violet circle with the symbol */
-  s += `<circle cx="${F(x)}" cy="${F(y)}" r="${F(r0)}" fill="${C82.nuc}" stroke="#ffffff" stroke-width="5"/>`;
-  s += `<text x="${F(x)}" y="${F(y + r0 * 0.36)}" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700" font-size="${F(r0 * 1.05)}" fill="${C82.ink}">${A.s || ''}</text>`;
+  /* A.nucl = {np, nn, k}: the nucleus opens (k 0..1) into its protons (red, +) and neutrons (blue), so they can be counted (2026-12-12) */
+  const nk = A.nucl ? cl(A.nucl.k) : 0;
+  if (nk < 1) { s += `<g opacity="${(1 - nk).toFixed(2)}"><circle cx="${F(x)}" cy="${F(y)}" r="${F(r0)}" fill="${C82.nuc}" stroke="#ffffff" stroke-width="5"/>`;
+    s += `<text x="${F(x)}" y="${F(y + r0 * 0.36)}" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700" font-size="${F(r0 * 1.05)}" fill="${C82.ink}">${A.s || ''}</text></g>`; }
+  if (nk > 0) { const N = A.nucl.np + A.nucl.nn, rn = r0 / (1.2 + Math.sqrt(N));
+    s += `<circle cx="${F(x)}" cy="${F(y)}" r="${F(r0 + 6)}" fill="${C82.nuc}" opacity="${(0.25 * nk).toFixed(2)}" stroke="${C82.nuc}" stroke-width="4"/>` + nuc2(x, y, A.nucl.np, A.nucl.nn, rn, nk); }
   let e = 0; sh.forEach((n, i) => { for (let j = 0; j < n; j++, e++) { const g = cl(nShow - e); if (g <= 0) continue;
     const a = eAng(A, i, j, n);
     s += el2(x + R[i] * Math.cos(a), y + R[i] * Math.sin(a), re * back(g), A.dimO !== undefined && A.dimO !== i ? 0.4 : 1, A.glow && A.glow[e] || 0); } });
-  if (A.q) { const c = A.q === '+' ? C82.cat : C82.an, qx = x + R[sh.length - 1] * 0.82, qy = y - R[sh.length - 1] * 0.82;
+  if (A.q) { const c = A.q === '+' ? C82.cat : C82.an, qd = (R[sh.length - 1] + 62) * 0.7071, qx = x + qd, qy = y - qd;   /* outside the last ring, clear of its electrons */
     s += `<g opacity="${cl(A.qo === undefined ? 1 : A.qo).toFixed(2)}"><circle cx="${F(qx)}" cy="${F(qy)}" r="40" fill="${c}" stroke="#fff" stroke-width="5"/><text x="${F(qx)}" y="${F(qy + 22)}" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="66" fill="${C82.ink}">${A.q}</text></g>`; }
   return s + '</g>';
 }
