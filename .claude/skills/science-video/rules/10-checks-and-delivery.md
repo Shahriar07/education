@@ -38,6 +38,8 @@ These caught problems before and must be done every time:
 - [ ] All text stays inside its card, panel or box; writing on objects is not stretched.
 - [ ] No box, label or card overlaps another, in the frame where they are all showing.
 - [ ] Each quantity of a list (the seven fundamental quantities) has its own colour, the same in every list.
+- [ ] When two counts are compared (protons and electrons), every particle counted is on screen and can be counted; every atom of a molecule picture carries its symbol.
+- [ ] The hook has one example and one main question.
 
 ## What to deliver
 
