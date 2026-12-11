@@ -7,7 +7,7 @@
    B2 (x 14100) a studio with a cream backdrop: an atom model with three shells as in the book's figures: a violet nucleus with
        the element's symbol, green rings, faint seats for the most electrons a shell can hold (2, 8, 18 = 2n²), green electrons.
        The rings can be lifted apart (lev) to show them as levels (শক্তিস্তর), like steps.
-   The study table of video 1 (Q8.DT, zones81) gets a whole phone, face up, its screen showing the battery page (Li-ion),
+   The study table of video 1 (Q8.DT, zones81) gets a whole phone (built 2026-12-11, then left out of every part: the battery taught nothing),
    a khata with the 18-element table (only the book's four rows filled), and a sheet of paper with three circles and "Na" for
    the lentil model of নিজে করো (a third picture for video 1's paper). */
 const Q82 = {
