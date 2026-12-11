@@ -1,10 +1,10 @@
-/* ১ক: the opening puzzle. A city bathroom: the toothpaste tube on the shelf, its label (সোডিয়াম ফ্লোরাইড, NaF); a sodium and a
-   fluorine atom come up beside it; one line on যৌগ with the water molecule; the question card. */
+/* ১ক: the opening puzzle, one thread only (2026-12-12: no salt, no water, no helium here). A city bathroom: the toothpaste tube,
+   its label সোডিয়াম ফ্লোরাইড (NaF). This is a যৌগ: a sodium and a fluorine atom, two different elements, side by side, then
+   held together. The question card: why do the two atoms stay together, and how do they make a compound? */
 part('s01_p01', { scene: 1, label: '১ক', first: true, title: "টুথপেস্টে সোডিয়াম ফ্লোরাইড",
-  screen: "শহরের ফ্ল্যাটের বাথরুম: সাদা টাইলের দেয়াল, ধূসর মেঝে, বেসিন, আয়না, কাচের তাকে মগে ব্রাশ আর একটা টুথপেস্টের টিউব (কোনো ব্র্যান্ড নয়)। ক্যামেরা টিউবের লেখায় নামে: \"উপাদান: সোডিয়াম ফ্লোরাইড (NaF)\"। তারপর নেভি পর্দায় দুটি পরমাণু, Na আর F; পাশে লবণ (NaCl) মনে করানো। এক লাইনে যৌগ: পানির অণু, একটা অক্সিজেন আর দুটো হাইড্রোজেন। শেষে প্রশ্ন-কার্ড।" }, [  { c: "ধরো, সকালে দাঁত মাজতে গিয়ে দেখলে, টুথপেস্টের টিউবে লেখা: সোডিয়াম ফ্লোরাইড।" },
-  { c: "সোডিয়াম ক্লোরাইড মানে লবণ, সপ্তম শ্রেণিতে পড়েছ। এটা সোডিয়ামের সঙ্গে ফ্লোরিন।" },
-  { c: "ভিন্ন মৌলের পরমাণু জোড়া লেগেই যৌগ হয়, যেমন পানি।" },
-  { c: "তাহলে পরমাণুরা জোড়া লাগে কেন, আর কীভাবে? হিলিয়াম কেন লাগে না?", d: 5.5 }
+  screen: "শহরের ফ্ল্যাটের বাথরুম: সাদা টাইলের দেয়াল, ধূসর মেঝে, বেসিন, আয়না, কাচের তাকে মগে ব্রাশ আর একটা টুথপেস্টের টিউব (কোনো ব্র্যান্ড নয়)। ক্যামেরা টিউবের লেখায় নামে: \"উপাদান: সোডিয়াম ফ্লোরাইড (NaF)\"। তারপর নেভি পর্দায় দুটি পরমাণু, সোডিয়াম (Na) আর ফ্লোরিন (F), দুই দিক থেকে এসে পাশাপাশি জোড়া লাগে; ওপরে \"যৌগ: সোডিয়াম + ফ্লোরিন\"। শেষে প্রশ্ন-কার্ড: দুটি পরমাণু একসঙ্গে থাকে কেন? কীভাবে জোড়া লেগে যৌগ গড়ে?" }, [  { c: "ধরো, সকালে দাঁত মাজতে গিয়ে দেখলে, টুথপেস্টের টিউবে লেখা: সোডিয়াম ফ্লোরাইড।" },
+  { c: "এটা একটা যৌগ। এতে দুটি ভিন্ন মৌলের পরমাণু জোড়া লেগে আছে, সোডিয়াম আর ফ্লোরিন।" },
+  { c: "কিন্তু এই দুটি পরমাণু একসঙ্গে থাকে কেন? আর কীভাবে জোড়া লেগে যৌগ গড়ে?", d: 5.5 }
 ], function (t, S) {
   let s = '', u = '';
   if (t < S.A(1) + 0.6) {
@@ -19,16 +19,14 @@ part('s01_p01', { scene: 1, label: '১ক', first: true, title: "টুথপ�
     return { gl: true, svg: s, ui: u };
   }
   s = bg2() + defs71();
-  const ph = t * 0.6, two = t < S.A(2);
-  /* Na and F, side by side */
-  const ax = two ? 620 : 470, bx = two ? 1300 : 1450, ay = two ? 560 : 520, sc = two ? 1 : 0.72;
-  s += batom(ax, ay, { s: 'Na', sh: [2, 8, 1], R: [90 * sc, 145 * sc, 200 * sc], r0: 46 * sc, re: 16 * sc, ph }, S.P(1, 0.1, 0.25) * (t >= S.A(3) ? 0.25 : 1));
-  s += batom(bx, ay, { s: 'F', sh: [2, 7], R: [90 * sc, 145 * sc], r0: 46 * sc, re: 16 * sc, ph: -ph }, S.P(1, 0.2, 0.35) * (t >= S.A(3) ? 0.25 : 1));
-  u += labK(ax, ay + 250 * sc, 'সোডিয়াম', 'w', S.P(1, 0.15, 0.3), 46) + labK(bx, ay + 250 * sc, 'ফ্লোরিন', 'w', S.P(1, 0.25, 0.4), 46);
-  if (two) { u += labK(960, 190, 'সোডিয়াম ক্লোরাইড = লবণ', 'b', S.P(1, 0.05, 0.15), 46) + labK(960, 290, 'সোডিয়াম ফ্লোরাইড = সোডিয়াম + ফ্লোরিন', 'y', S.P(1, 0.5, 0.6), 46); }
-  if (t >= S.A(2) && t < S.A(3)) { s += water7(960, 470, 1.3, S.P(2, 0.3, 0.45));
-    u += labK(960, 250, 'যৌগ: ভিন্ন মৌলের পরমাণু জোড়া লেগে', 'y', S.P(2, 0, 0.12), 48) + labK(960, 680, 'পানির অণু', 'b', S.P(2, 0.45, 0.55), 46); }
-  if (t >= S.A(3)) {
-    u += card(`<div style="font-size:56px;line-height:1.45">পরমাণুরা জোড়া লাগে <span style="color:#b8860b">কেন</span>?<br>সোডিয়াম আর ফ্লোরিন জোড়া লাগে <span style="color:#b8860b">কীভাবে</span>?<br>হিলিয়াম কেন জোড়া লাগে না?</div>`, S.P(3, 0, 0.12), 1, 330, 1300, 56); }
+  const ph = t * 0.6, q = t >= S.A(2);
+  /* Na from the left, F from the right; they come together (gap 0) while the sentence names them */
+  const m = ease(S.P(1, 0.15, 0.6)), sc = q ? 0.8 : 1, ay = q ? 640 : 560;
+  const ax = 960 - (240 + 340 * (1 - m)) * sc, bx = 960 + (200 + 340 * (1 - m)) * sc;
+  s += batom(ax, ay, { s: 'Na', sh: [2, 8, 1], R: [90 * sc, 145 * sc, 200 * sc], r0: 46 * sc, re: 16 * sc, ph }, S.P(1, 0, 0.12));
+  s += batom(bx, ay, { s: 'F', sh: [2, 7], R: [90 * sc, 145 * sc], r0: 46 * sc, re: 16 * sc, ph: -ph }, S.P(1, 0, 0.12));
+  u += labK(ax, ay + 250 * sc, 'সোডিয়াম (Na)', 'w', S.P(1, 0.1, 0.2), 46) + labK(bx, ay + 250 * sc, 'ফ্লোরিন (F)', 'w', S.P(1, 0.1, 0.2), 46);
+  if (!q) u += labK(960, 230, 'যৌগ: সোডিয়াম + ফ্লোরিন = সোডিয়াম ফ্লোরাইড', 'y', S.P(1, 0.65, 0.75), 48);
+  if (q) u += card(`<div style="font-size:58px;line-height:1.5">দুটি পরমাণু একসঙ্গে থাকে <span style="color:#b8860b">কেন</span>?<br>কীভাবে জোড়া লেগে <span style="color:#b8860b">যৌগ</span> গড়ে?</div>`, S.P(2, 0, 0.12), 1, 150, 1200, 58);
   return { svg: s, ui: u };
 });

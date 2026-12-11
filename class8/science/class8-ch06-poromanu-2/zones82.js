@@ -110,9 +110,9 @@ buildV3 = function (k) {
     V.symTex = s => V.symT[s] || (V.symT[s] = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#1a1a2e'; g.font = '700 150px "Times New Roman", serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, w / 2, h / 2 + 8); }));
     V.rings = R.R.map(r => { const t = new THREE.Mesh(new THREE.TorusGeometry(r, 0.0055, 8, 160), new THREE.MeshStandardMaterial({ color: '#7CE38B', emissive: '#7CE38B', emissiveIntensity: 0.3, transparent: true, opacity: 0.9 })); t.rotation.x = Math.PI / 2; A.add(t); return t; });
     const seatM = new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.45, roughness: 0.4, emissive: '#ffffff', emissiveIntensity: 0.1 });
-    V.seats = R.SEAT.map(n => { const a = []; for (let j = 0; j < n; j++) { const s = sph(0.014, seatM.clone(), A, 0, 0, 0, 14); s.castShadow = false; a.push(s); } return a; });
-    const em = new THREE.MeshStandardMaterial({ color: '#7CE38B', roughness: 0.3, emissive: '#3fbf58', emissiveIntensity: 0.35 });
-    V.el = []; for (let i = 0; i < 18; i++) V.el.push(sph(0.026, em, A, 0, 0, 0, 20));
+    V.seats = R.SEAT.map(n => { const a = []; for (let j = 0; j < n; j++) { const s = sph(0.012, seatM.clone(), A, 0, 0, 0, 14); s.castShadow = false; a.push(s); } return a; });
+    const em = new THREE.MeshStandardMaterial({ color: '#8CF29A', roughness: 0.25, emissive: '#3fbf58', emissiveIntensity: 0.7 });   /* brighter and bigger, so an electron stands out on its ring */
+    V.el = []; for (let i = 0; i < 18; i++) V.el.push(sph(0.034, em, A, 0, 0, 0, 20));
   }
 
   /* ---------- on the study table of video 1 (Q8.DT): a whole phone showing its battery page, a khata, a sheet with "Na" ---------- */
@@ -186,11 +186,15 @@ frameV3 = function (o) {
     V.rings.forEach((t, i) => { const g = cl(rings - i); t.visible = g > 0.01; t.scale.setScalar(Math.max(0.01, ease(g))); t.position.y = ry(i);
       t.material.emissiveIntensity = A.hi === i ? 0.9 : 0.3; t.material.opacity = 0.9 * g; });
     const seats = A.seats || [0, 0, 0];
-    V.seats.forEach((arr, i) => arr.forEach((s, j) => { const so = cl(seats[i] || 0) * cl(rings - i); s.visible = so > 0.02; const a = -Math.PI / 2 + j * 2 * Math.PI / arr.length + ph * 0.25 / (i + 1);
+    /* seats and electrons turn together (2026-12-12): one angle per shell, phS(i); electron j of n sits in seat floor(j * seats / n),
+       so the electrons are evenly spread and each sits exactly in its seat; a seat with an electron in it is hidden */
+    const phS = i => ph / Math.sqrt(i + 1), seatOf = (i, j, n) => Math.floor(j * R.SEAT[i] / n);
+    const taken = R.SEAT.map(() => new Set()); { let e0 = 0; sh.forEach((n, si) => { for (let j = 0; j < n; j++, e0++) if (cl(nShow - e0) > 0.5) taken[si].add(seatOf(si, j, n)); }); }
+    V.seats.forEach((arr, i) => arr.forEach((s, j) => { const so = cl(seats[i] || 0) * cl(rings - i); s.visible = so > 0.02 && !taken[i].has(j); const a = -Math.PI / 2 + j * 2 * Math.PI / arr.length + phS(i);
       s.position.set(R.R[i] * Math.cos(a), ry(i), R.R[i] * Math.sin(a)); s.material.opacity = 0.5 * so; }));
     /* electrons in fill order: shell by shell, each at its place on its own ring (evenly spaced, the first at the far side as in the book's top view) */
     let e = 0; sh.forEach((n, si) => { for (let j = 0; j < n; j++, e++) { const b = V.el[e]; if (!b) return; const g = cl(nShow - e); b.visible = g > 0.01;
-      const a = -Math.PI / 2 + j * 2 * Math.PI / n + ph / Math.sqrt(si + 1); b.position.set(R.R[si] * Math.cos(a), ry(si), R.R[si] * Math.sin(a)); b.scale.setScalar(Math.max(0.01, back(g))); } });
+      const a = -Math.PI / 2 + seatOf(si, j, n) * 2 * Math.PI / R.SEAT[si] + phS(si); b.position.set(R.R[si] * Math.cos(a), ry(si), R.R[si] * Math.sin(a)); b.scale.setScalar(Math.max(0.01, back(g))); } });
     for (; e < V.el.length; e++) V.el[e].visible = false; }
 };
 

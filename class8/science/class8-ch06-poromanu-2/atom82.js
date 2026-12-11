@@ -17,6 +17,13 @@ function el2(x, y, r = 20, o = 1, glow = 0) {
   s += `<line x1="${F(x - r * 0.52)}" y1="${F(y)}" x2="${F(x + r * 0.52)}" y2="${F(y)}" stroke="#1F6B2E" stroke-width="${F(Math.max(3, r * 0.2))}" stroke-linecap="round"/>`;
   return s + '</g>';
 }
+/* the angle of electron j (of n) on orbit i: when the orbit's seats are shown, the electron sits in seat floor(j * seats / n) and
+   turns with the seats (2026-12-12: "kokkho pother electron holder ar electron gulo eksathe move korle valo hoy") */
+const SEAT2 = [2, 8, 18];
+function eAng(A, i, j, n) { const ph = (A.ph || 0) * (i ? 0.75 : 1);
+  if (A.book && i === 0) return -Math.PI / 2 + j * Math.PI + (A.ph || 0);
+  if (A.seats && A.seats[i]) return -Math.PI / 2 + Math.floor(j * SEAT2[i] / n) * 2 * Math.PI / SEAT2[i] + ph;
+  return -Math.PI / 2 + j * 2 * Math.PI / n + ph; }
 /* an atom drawn as the book draws figs ৬.৫ to ৬.৭: the element's symbol in a circle (the nucleus), then one circle per orbit with its
    electrons on it. A = {s: symbol, sh: [electrons per orbit], R: [radii], r0 (nucleus radius), orb 0..n (orbits drawn so far, fractional
    = the next one drawing), n (electrons shown, in fill order; fractional = the next one growing), ph (turn, radians), book (true: the
@@ -30,21 +37,22 @@ function batom(x, y, A, o = 1) {
   for (let i = 0; i < nO; i++) { const g = cl(orb - i); if (g <= 0) continue; const L = 2 * Math.PI * R[i], w = A.hi === i ? 9 : 6;
     if (A.hi === i) s += `<circle cx="${F(x)}" cy="${F(y)}" r="${F(R[i])}" fill="none" stroke="${C82.e}" stroke-width="22" opacity=".22"/>`;
     s += `<circle cx="${F(x)}" cy="${F(y)}" r="${F(R[i])}" fill="none" stroke="${C82.e}" stroke-width="${w}" stroke-dasharray="${F(L * g)} ${F(L)}" transform="rotate(-90 ${F(x)} ${F(y)})" opacity="${A.dimO !== undefined && A.dimO !== i ? 0.35 : 0.95}"/>`; }
-  if (A.seats) A.seats.forEach((so, i) => { if (!so) return; const n = [2, 8, 18][i]; for (let j = 0; j < n; j++) { const a = -Math.PI / 2 + j * 2 * Math.PI / n + ph * (i ? 0.75 : 1);
+  const taken = SEAT2.map(() => new Set()); { let e0 = 0; sh.forEach((n, i) => { for (let j = 0; j < n; j++, e0++) if (cl(nShow - e0) > 0.5) taken[i].add(Math.floor(j * SEAT2[i] / n)); }); }
+  if (A.seats) A.seats.forEach((so, i) => { if (!so) return; const n = SEAT2[i]; for (let j = 0; j < n; j++) { if (taken[i].has(j)) continue; const a = -Math.PI / 2 + j * 2 * Math.PI / n + ph * (i ? 0.75 : 1);
     s += `<circle cx="${F(x + R[i] * Math.cos(a))}" cy="${F(y + R[i] * Math.sin(a))}" r="${F(re * 0.8)}" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="6 6" opacity="${(0.55 * cl(so) * cl(orb - i)).toFixed(2)}"/>`; } });
   /* the nucleus: a violet circle with the symbol */
   s += `<circle cx="${F(x)}" cy="${F(y)}" r="${F(r0)}" fill="${C82.nuc}" stroke="#ffffff" stroke-width="5"/>`;
   s += `<text x="${F(x)}" y="${F(y + r0 * 0.36)}" text-anchor="middle" font-family="Times New Roman, serif" font-weight="700" font-size="${F(r0 * 1.05)}" fill="${C82.ink}">${A.s || ''}</text>`;
   let e = 0; sh.forEach((n, i) => { for (let j = 0; j < n; j++, e++) { const g = cl(nShow - e); if (g <= 0) continue;
-    const a = A.book && i === 0 ? -Math.PI / 2 + j * Math.PI + ph : -Math.PI / 2 + j * 2 * Math.PI / n + ph * (i ? 0.75 : 1);
+    const a = eAng(A, i, j, n);
     s += el2(x + R[i] * Math.cos(a), y + R[i] * Math.sin(a), re * back(g), A.dimO !== undefined && A.dimO !== i ? 0.4 : 1, A.glow && A.glow[e] || 0); } });
   if (A.q) { const c = A.q === '+' ? C82.cat : C82.an, qx = x + R[sh.length - 1] * 0.82, qy = y - R[sh.length - 1] * 0.82;
     s += `<g opacity="${cl(A.qo === undefined ? 1 : A.qo).toFixed(2)}"><circle cx="${F(qx)}" cy="${F(qy)}" r="40" fill="${c}" stroke="#fff" stroke-width="5"/><text x="${F(qx)}" y="${F(qy + 22)}" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="66" fill="${C82.ink}">${A.q}</text></g>`; }
   return s + '</g>';
 }
 /* where electron j of orbit i of batom sits (for arrows and moving electrons) */
-function bpos(x, y, A, i, j) { const sh = A.sh, R = A.R || [130, 210, 290], ph = A.ph || 0, n = sh[i];
-  const a = A.book && i === 0 ? -Math.PI / 2 + j * Math.PI + ph : -Math.PI / 2 + j * 2 * Math.PI / n + ph * (i ? 0.75 : 1); return [x + R[i] * Math.cos(a), y + R[i] * Math.sin(a)]; }
+function bpos(x, y, A, i, j) { const R = A.R || [130, 210, 290];
+  const a = eAng(A, i, j, A.sh[i]); return [x + R[i] * Math.cos(a), y + R[i] * Math.sin(a)]; }
 
 /* a calculation as at school, white on navy (set ক; rule 08 pattern 8): lines [[left, right, p]], '=' under one another at x = ex */
 function calcK(y, lines, ex = 900, size = 60, o = 1, lh = 96) {

@@ -18,10 +18,13 @@ These ways of showing an idea were taken from the 3brown1blue Manim skill (MIT l
 
 8. **A calculation is written the way students write it at school**, one step per line with the `=` signs one under another: `৬৪ ইঞ্চি = (৬৪ × ২.৫৪) সেমি`, then `= ১৬২.৬ সেমি`, then `≈ ১ মিটার ৬৩ সেমি` (my correction, 2026-12-03: "amra normally likhi 64 inch = (64 * 2.54) semi = 162.6 semi").
 
+9. **Electrons ride in their seats.** When an orbit shows its places for electrons (the seats, 2, 8, 18), each electron sits in a seat and the seats and electrons turn together at one speed; a seat with an electron in it is not drawn. Electrons are bigger and brighter than their ring, so each one is seen at once (my request, 2026-12-12: "kokkho pother electron holder ar electron gulo eksathe move korle valo hoy. Onek somoy electron gulo kokkhopother moddhe valo kore dekha jay na").
+
 ## Lessons (do not repeat)
 
 | What was wrong | Rule for every video |
 |---|---|
+| (Class 8 chapter 6 video 2, ২খ–৩খ) Electrons turned at their own speed between the empty seats of their orbit, and in 3D they were small and hard to pick out on the green ring (2026-12-12). | Electrons sit in seats and turn with them; electrons are bigger and brighter than the ring. |
 | (Chapter 9 video 2, ৫গ) The angle counted up while the sentence was spoken and showed ১৯° when the narration said ৩০°; the wedge did not yet reach the ray, so the angle looked different from its number. | Finish every count before the narration says its value (find the word's time from the caption timing); the wedge reaches the ray whenever the number is shown. |
 | (Chapter 1 video 2, ৩ঘ) The conversion was written as loose chips (৬৪ ইঞ্চি × ২.৫৪ = ১৬২.৬ সেমি), not as students write it (2026-12-03). | Write a calculation as at school: one step per line, `=` signs aligned, the unit after the bracket. |
 | (Chapter 11 video 2, ২ঘ) The lever rule was one white card with plain text; বল and বলবাহু had the same yellow, and the labels on the picture were all alike, so nothing tied a term in the formula to its thing in the picture (2026-12-02). | Each quantity gets its own light colour (green, pink, red, blue), used alike for its arrow or bar, its label and its formula term, on a navy panel. |
