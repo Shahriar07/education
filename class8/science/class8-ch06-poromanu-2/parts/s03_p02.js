@@ -15,7 +15,7 @@ part('s03_p02', { scene: 3, label: '৩খ', title: "কার্বনের �
     return { gl: true, ui: u };
   }
   const n = t < S.A(3) ? 0 : 6 * S.P(3, 0.05, 0.7);
-  W3.frame({ cam: CV82.at(-0.2 + 0.1 * Math.sin(t * 0.1), 0.75, 2.0, 38), v82: { at: { sym: 'C', shells: [2, 4], n, rings: 2, seats: [0.6, 0.35, 0], ph: t * 0.35, hi: t >= S.A(3) ? (n < 2 ? 0 : 1) : -1 } } });
+  W3.frame({ cam: CV82.at(-0.2 + 0.1 * Math.sin(t * 0.1), 0.75, 2.0, 38), v82: { at: { sym: 'C', shells: [2, 4], n, rings: 2, seats: [1, 1, 0], ph: t * 0.35, hi: t >= S.A(3) ? (n < 2 ? 0 : 1) : -1 } } });
   u += valK(380, 230, 'পারমাণবিক সংখ্যা', BN(6), C82.p, S.P(1, 0, 0.15), 46);
   u += valK(380, 340, 'ইলেকট্রন', BN(6), C82.e, S.P(1, 0.55, 0.7), 46);
   if (t >= S.A(2) && t < S.A(3)) u += card(`<div style="font-size:54px">৬টি ইলেকট্রন: কোন কক্ষপথে কয়টি?</div>`, S.P(2, 0, 0.12), 1, 820, 1200, 54);

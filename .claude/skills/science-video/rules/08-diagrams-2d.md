@@ -18,7 +18,7 @@ These ways of showing an idea were taken from the 3brown1blue Manim skill (MIT l
 
 8. **A calculation is written the way students write it at school**, one step per line with the `=` signs one under another: `৬৪ ইঞ্চি = (৬৪ × ২.৫৪) সেমি`, then `= ১৬২.৬ সেমি`, then `≈ ১ মিটার ৬৩ সেমি` (my correction, 2026-12-03: "amra normally likhi 64 inch = (64 * 2.54) semi = 162.6 semi").
 
-9. **Electrons ride in their seats.** When an orbit shows its places for electrons (the seats, 2, 8, 18), each electron sits in a seat and the seats and electrons turn together at one speed; a seat with an electron in it is not drawn. Electrons are bigger and brighter than their ring, so each one is seen at once (my request, 2026-12-12: "kokkho pother electron holder ar electron gulo eksathe move korle valo hoy. Onek somoy electron gulo kokkhopother moddhe valo kore dekha jay na").
+9. **Electrons ride in their seats.** When an orbit shows its places for electrons (the seats, 2, 8, 18), each electron sits in a seat and the seats and electrons turn together at one speed; a seat with an electron in it is not drawn. Electrons are bigger and brighter than their ring, so each one is seen at once (my request, 2026-12-12: "kokkho pother electron holder ar electron gulo eksathe move korle valo hoy. Onek somoy electron gulo kokkhopother moddhe valo kore dekha jay na"). A place for an electron is always a clear white dot on its ring, in every video and every class: the first time the dots appear, a label says "সাদা বিন্দু = ইলেকট্রনের জায়গা", and when a number of electrons is worked out (2, 8, 18), that many dots fill with green electrons (my decision, 2026-12-12: "amra dot diye place bujhatam. seta likhe rakho").
 
 ## Lessons (do not repeat)
 
