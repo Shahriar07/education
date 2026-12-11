@@ -24,7 +24,12 @@ function pack2(N) {
   if (_pk2[N]) return _pk2[N];
   const P = []; for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) P.push([i + (j % 2 ? 0.5 : 0), j * 0.866]);
   P.sort((a, b) => (a[0] * a[0] + a[1] * a[1]) - (b[0] * b[0] + b[1] * b[1]) || a[1] - b[1] || a[0] - b[0]);
-  const Q = P.slice(0, N), c = [Q.reduce((s, p) => s + p[0], 0) / N, Q.reduce((s, p) => s + p[1], 0) / N];
+  /* full rings first; the last, partly filled ring takes its balls evenly spread round it, so the heap stays round (2026-12-12) */
+  const d2 = p => Math.round((p[0] * p[0] + p[1] * p[1]) * 1000);
+  let Q = []; for (let k = 0; k < P.length && Q.length < N;) { let e = k; while (e < P.length && d2(P[e]) === d2(P[k])) e++;
+    const g = P.slice(k, e).sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0])), need = N - Q.length;
+    Q = Q.concat(g.length <= need ? g : Array.from({ length: need }, (_, i) => g[Math.floor(i * g.length / need)])); k = e; }
+  const c = [Q.reduce((s, p) => s + p[0], 0) / N, Q.reduce((s, p) => s + p[1], 0) / N];
   return (_pk2[N] = Q.map(p => [p[0] - c[0], p[1] - c[1]]));
 }
 /* a nucleus of np protons and nn neutrons, nucleon radius r; halo = the violet glow of the nucleus (0..1); app = how many have come in (for building it) */
