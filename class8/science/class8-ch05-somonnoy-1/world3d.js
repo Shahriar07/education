@@ -545,7 +545,11 @@ const W3 = (function () {
     for (let i = 0; i < 256; i++) { const k = 0.5 + 0.5 * Math.sin(i / 256 * Math.PI * 24); t2.fillStyle = `rgb(${120 + 60 * k},${130 + 60 * k},${138 + 60 * k})`; t2.fillRect(i, 0, 1, 64); }
     const tt = tex(tin); tt.wrapS = tt.wrapT = THREE.RepeatWrapping; tt.repeat.set(4, 1);
     const tm = new THREE.MeshStandardMaterial({ map: tt, roughness: 0.45, metalness: 0.5, side: THREE.DoubleSide });
-    [-1, 1].forEach(s => { const r = new THREE.Mesh(new THREE.PlaneGeometry(11.4, 4.1), tm); r.position.set(0, 3.95, s * 1.75); r.rotation.x = -Math.PI / 2 + s * -0.52; r.rotation.order = 'YXZ'; r.castShadow = true; r.receiveShadow = true; H.add(r); });
+    [-1, 1].forEach(s => { const r = new THREE.Mesh(new THREE.PlaneGeometry(11.4, 4.1), tm); r.position.set(0, 3.95, s * 1.75); r.rotation.x = -Math.PI / 2 + s * 0.52; r.rotation.order = 'YXZ'; r.castShadow = true; r.receiveShadow = true; H.add(r); });
+    /* the two sides meet at the ridge (y about 4.97, z 0); the triangles under them at both ends are bamboo mat */
+    { const tri = new THREE.Shape(); tri.moveTo(-3.0, 3.0); tri.lineTo(3.0, 3.0); tri.lineTo(0, 4.92); tri.closePath();
+      const gm = new THREE.MeshStandardMaterial({ map: mt, roughness: 1, side: THREE.DoubleSide });
+      [-5, 5].forEach(gx => { const gb = new THREE.Mesh(new THREE.ShapeGeometry(tri), gm); gb.rotation.y = Math.PI / 2; gb.position.x = gx; gb.castShadow = true; gb.receiveShadow = true; H.add(gb); }); }
     // clay water pot (kolshi) by the wall, turned on a lathe
     const pts = [[0, 0], [0.16, 0.02], [0.27, 0.12], [0.3, 0.26], [0.27, 0.4], [0.16, 0.5], [0.09, 0.54], [0.09, 0.6], [0.13, 0.63]].map(p => new THREE.Vector2(p[0], p[1]));
     const k = new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(pts).getPoints(60), 64), mat('#a65a22', { roughness: 0.8 })); k.position.set(x + 4.2, 0, -5.4); k.castShadow = true; scene.add(k);

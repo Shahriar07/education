@@ -39,6 +39,7 @@ Read at: stage 2 (the plan: what replaces a person, tree or animal), stage 4 (bu
 
 | What was wrong | Rule for every video |
 |---|---|
+| (Class 8 chapter 5, ৭খ; the village house since chapter 10) The two sides of the tin roof met at the bottom, a V, instead of at the ridge (2026-12-12: "2 ta cal upore giye eksathe hoy"). | A pitched roof's two sides rise to meet at the ridge; the triangles under them at the ends are closed. Check every house from a low angle. |
 | (Class 8 chapter 5, ৩গ) A mango branch hung in the sky with no tree, its thick end inside the frame (2026-12-12). | A tree enters only as its crown from one side, branches and leaves joined to the frame's edge, the trunk outside. |
 | (Class 8 chapter 5, ২খ and every plant) Leaves crossed their stems: each blade was fixed by its tip instead of its base (2026-12-12). | The stalk starts at the stem and the blade starts at the stalk's end; check a close frame of each plant. |
 | (Class 8 chapter 5, 2026-12-12) A chapter about the nerves, the brain and the kidneys draws a head with a face (চিত্র ৫.৪), a whole body (৫.৫), a mosquito (৫.৬) and a whole seedling (৫.১). | Organs as coloured pictures or lab models, the brain in a skull, the body by its parts; an insect replaced by the book's other example; a seedling only as far as it bends. |
