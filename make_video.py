@@ -8,6 +8,9 @@ Double-click make_video.bat (it asks which video), or run from the project root:
     python make_video.py class6-ch10-goti-2 --scenes 5 7                every part of scenes 5 and 7
     python make_video.py class6-ch10-goti-2 --changed      only parts whose clip is missing or whose code changed since it was rendered
     python make_video.py class6-ch10-goti-2 --mark-done    record the clips already in out/ as up to date (once, for clips made before this file)
+    python make_video.py class8-ch05-somonnoy-2 class8-ch05-somonnoy-3     several videos, one after another
+    python make_video.py --queue                           every video listed in render-queue.txt (the approved ones), one after another;
+                                                           a finished video's line is taken out of the list
     python make_video.py --list                            the videos and their parts
     python make_video.py --check                           check Python, the .venv, Chrome and the fonts, then stop
 
@@ -19,6 +22,8 @@ Options:
     --chunk-mb MB      largest piece for sending (default 30, the phone limit)
     --allow-missing    join even if some parts have no clip yet
     --dry-run          show what would be rendered, render nothing
+    --no-1440          do not make the 2560x1440 upload copy (video_1440.mp4)
+    --no-ends          do not make ends.jpg, the sheet of one frame near the end of every part, for the check after joining
     --chrome PATH      Google Chrome to use (also CHROME_PATH)
 
 Only the Python standard library is used here. The first run creates .venv in the project root and installs
@@ -43,6 +48,7 @@ HERE = Path(__file__).resolve().parent
 # from a git worktree under .claude, the project root and the out folders are in the main checkout
 ROOT = next((p.parent for p in HERE.parents if p.name == ".claude"), HERE)
 VENV = ROOT / ".venv"
+QUEUE = ROOT / "render-queue.txt"
 VPY = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 PACKAGES = ["playwright", "imageio-ffmpeg"]
 CHROME_CANDIDATES = [
@@ -64,9 +70,13 @@ def say(*a):
     print(*a, flush=True)
 
 
+class Failed(Exception):
+    pass
+
+
 def stop(msg):
-    say("\n*** " + msg)
-    sys.exit(1)
+    """Stop the current video; with several videos the next one still runs."""
+    raise Failed(msg)
 
 
 # ---------------------------------------------------------------- environment
@@ -284,6 +294,68 @@ def render(folder, todo, chrome, workers, batch):
     return done, failed, time.time() - t0
 
 
+# ---------------------------------------------------------------- after joining
+
+def ffmpeg_exe():
+    r = subprocess.run([str(VPY), "-c", "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def ends_sheet(folder, info, cols=5):
+    """out/ends.jpg: one frame 0.6 s before the end of every part, taken from the joined video, 5 parts a row."""
+    ff, out = ffmpeg_exe(), out_dir(folder)
+    video = out / "video.mp4"
+    if not ff or not video.exists():
+        say("  (no ends.jpg: ffmpeg or video.mp4 missing)")
+        return
+    tmp = out / "ends-frames"
+    shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
+    t = 0.0
+    for i, p in enumerate(info):
+        t += length(p)
+        subprocess.run([ff, "-v", "error", "-ss", f"{max(0.0, t - 0.6):.2f}", "-i", str(video), "-frames:v", "1",
+                        "-vf", "scale=480:270", "-q:v", "3", "-y", str(tmp / f"{i:03d}.jpg")])
+    n = len(info)
+    for i in range(n, -(-n // cols) * cols):          # fill the last row so the tile filter outputs it
+        subprocess.run([ff, "-v", "error", "-f", "lavfi", "-i", "color=c=0x0f1b3d:s=480x270", "-frames:v", "1",
+                        "-y", str(tmp / f"{i:03d}.jpg")])
+    rows = -(-n // cols)
+    r = subprocess.run([ff, "-v", "error", "-framerate", "1", "-i", str(tmp / "%03d.jpg"),
+                        "-vf", f"tile={cols}x{rows}:padding=6:color=white", "-frames:v", "1", "-q:v", "3",
+                        "-y", str(out / "ends.jpg")])
+    shutil.rmtree(tmp, ignore_errors=True)
+    if r.returncode == 0:
+        say(f"  ends.jpg: {n} parts in part order, {cols} a row: " +
+            " | ".join(" ".join(p["name"] for p in info[k:k + cols]) for k in range(0, n, cols)))
+
+
+def upload_1440(folder):
+    """out/video_1440.mp4: the joined video scaled to 2560x1440 (YouTube gives 1440p uploads a better encode)."""
+    ff, out = ffmpeg_exe(), out_dir(folder)
+    if not ff or not (out / "video.mp4").exists():
+        return
+    say("Making the 2560x1440 upload copy (a few minutes) ...")
+    r = subprocess.run([ff, "-v", "error", "-i", str(out / "video.mp4"), "-vf", "scale=2560:1440:flags=lanczos",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-movflags", "+faststart", "-an", "-y", str(out / "video_1440.mp4")])
+    if r.returncode != 0:
+        say("  the 1440p copy failed; the 1080p video is fine")
+
+
+# ---------------------------------------------------------------- the queue
+
+def read_queue():
+    if not QUEUE.exists():
+        return []
+    return [l.strip() for l in QUEUE.read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]
+
+
+def take_off_queue(name):
+    lines = QUEUE.read_text(encoding="utf-8").splitlines()
+    QUEUE.write_text("\n".join(l for l in lines if l.strip() != name) + "\n", encoding="utf-8")
+
+
 # ---------------------------------------------------------------- main
 
 def choose_video():
@@ -305,7 +377,10 @@ def choose_video():
 def main():
     ap = argparse.ArgumentParser(description="Regenerate a video from its code.", formatter_class=argparse.RawDescriptionHelpFormatter,
                                  epilog=__doc__.split("Options:")[0])
-    ap.add_argument("video", nargs="?", help="video folder, e.g. class6-ch10-goti-2")
+    ap.add_argument("video", nargs="*", help="video folder(s), e.g. class6-ch10-goti-2")
+    ap.add_argument("--queue", action="store_true", help=f"render every video listed in {QUEUE.name}")
+    ap.add_argument("--no-1440", action="store_true")
+    ap.add_argument("--no-ends", action="store_true")
     ap.add_argument("--parts", nargs="+", default=[], help="part names, e.g. s05_p03")
     ap.add_argument("--scenes", nargs="+", type=int, default=[], help="scene numbers, e.g. 5 7")
     ap.add_argument("--changed", action="store_true", help="only parts whose clip is missing or whose code changed since it was rendered")
@@ -326,14 +401,48 @@ def main():
         for v in videos():
             say(v.name)
         return
-    chrome = check(a.chrome, quiet=False)
+    if (a.parts or a.scenes) and (len(a.video) > 1 or a.queue):
+        say("\n*** --parts and --scenes work with one video at a time.")
+        sys.exit(1)
+    try:
+        chrome = check(a.chrome, quiet=False)
+    except Failed as e:
+        say("\n*** " + str(e))
+        sys.exit(1)
     if a.check:
         say("Everything needed is there.")
         return
 
-    folder = find_video(a.video) if a.video else choose_video()
+    if a.queue:
+        names = read_queue()
+        if not names:
+            stop(f"{QUEUE.name} lists no video. Add one video folder per line, e.g. class8/science/class8-ch05-somonnoy-2")
+    else:
+        names = a.video or [None]
+    if len(names) > 1:
+        say(f"{len(names)} videos, one after another: " + ", ".join(Path(n).name for n in names))
+    results = []
+    for n in names:
+        folder = find_video(n) if n else choose_video()
+        try:
+            one_video(folder, a, chrome)
+            results.append((folder.name, "done"))
+            if a.queue and not a.dry_run and not a.list:
+                take_off_queue(n)
+        except Failed as e:
+            say("\n*** " + str(e))
+            results.append((folder.name, "FAILED: " + str(e).splitlines()[0]))
+    if len(names) > 1:
+        say("\nSummary:")
+        for v, r in results:
+            say(f"  {v}: {r}")
+    if any(r != "done" for _, r in results):
+        sys.exit(1)
+
+
+def one_video(folder, a, chrome):
     if not (folder / "render.py").exists():
-        stop(f"{a.video} is not a video folder (no render.py). Use --list to see the videos.")
+        stop(f"{folder} is not a video folder (no render.py). Use --list to see the videos.")
     say(f"\nVideo: {folder.relative_to(ROOT).as_posix()}")
     info = part_info(folder, chrome)
     total = sum(length(p) for p in info)
@@ -397,11 +506,19 @@ def main():
         if r.returncode != 0:
             stop("chunks failed")
     out = out_dir(folder)
-    say(f"\nDone.\n  Video:     {out / 'video.mp4'}\n  Captions:  {out / 'video.srt'}")
+    if not a.no_ends:
+        ends_sheet(folder, info)
+    if not a.no_1440:
+        upload_1440(folder)
+    say(f"\nDone: {folder.name}\n  Video:     {out / 'video.mp4'}\n  Captions:  {out / 'video.srt'}")
     if (out / "parts-list.md").exists():
         say(f"  Parts:     {out / 'parts-list.md'}")
     if (out / "send").is_dir():
         say(f"  To send:   {out / 'send'}  (pieces of at most {a.chunk_mb:g} MB, join with join-list.txt)")
+    if (out / "video_1440.mp4").exists() and not a.no_1440:
+        say(f"  Upload:    {out / 'video_1440.mp4'}  (2560x1440, for YouTube)")
+    if (out / "ends.jpg").exists() and not a.no_ends:
+        say(f"  Check:     {out / 'ends.jpg'}  (one frame near the end of every part, in order, 5 a row)")
 
 
 if __name__ == "__main__":

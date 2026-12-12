@@ -1,0 +1,4 @@
+# Videos approved as still images, waiting to be rendered. One video folder per line.
+# Render them all, without Claude:   make_video.bat --queue
+# After a fix (only changed parts):  make_video.bat --queue --changed
+# A video's line is taken out when it has been rendered, joined and split.
