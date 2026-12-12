@@ -166,7 +166,7 @@ buildV3 = function (k) {
     { const cg = new THREE.IcosahedronGeometry(0.018, 1), p = cg.attributes.position; for (let i = 0; i < p.count; i++) { const f = 1 + 0.25 * Math.sin(i * 3.1) * Math.cos(i * 1.7); p.setXYZ(i, p.getX(i) * f * 1.4, p.getY(i) * f * 0.7, p.getZ(i) * f); } cg.computeVertexNormals();
       V.fes = new THREE.Mesh(cg, std('#3b3a38', { roughness: 0.75, metalness: 0.3, flatShading: true })); V.fes.castShadow = true; G.add(V.fes); V.fes.position.set(-0.32, B + 0.012, 0.05); }
     /* -- stand 1 with test tube 1 (iron and sulfur heated; later the limestone of চিত্র ৮.১) and its burner below -- */
-    V.st1 = stand(G, 0.15, -0.05, 0.2); V.tt1 = testTube(0.15); V.st1.jaw.add(V.tt1.g); V.tt1.g.position.set(0, -0.05, 0);
+    V.st1 = stand(G, 0.15, -0.05, 0.15); V.tt1 = testTube(0.15); V.st1.jaw.add(V.tt1.g); V.tt1.g.position.set(0, -0.05, 0);
     V.tt1fill = grains(grp(0, 0.002, 0, V.tt1.g), 120, '#7d7650', 0.0016, 0.006, 0.02, 41);
     V.tt1glow = new THREE.Mesh(new THREE.SphereGeometry(0.009, 16, 12), glowM('#ff6a1e')); V.tt1glow.scale.y = 2.2; V.tt1glow.position.y = 0.016; V.tt1.g.add(V.tt1glow);
     V.lumps = grp(0, 0.004, 0, V.tt1.g); for (let i = 0; i < 6; i++) { const l = new THREE.Mesh(new THREE.IcosahedronGeometry(0.0045, 0), std('#efece4', { roughness: 0.95, flatShading: true })); l.position.set((rnd() - 0.5) * 0.008, 0.002 + i * 0.006, (rnd() - 0.5) * 0.008); V.lumps.add(l); }
@@ -180,7 +180,7 @@ buildV3 = function (k) {
     tubeAlong([[0.0, 0.012, 0.0], [0.06, 0.01, 0.02], [0.2, 0.005, 0.1]], 0.004, std('#d35400', { roughness: 0.6 }), V.bun);
     V.bunF = flame(grp(0, 0.13, 0, V.bun), '#9fd0ff', '#2f63ff'); V.bunF.scale.set(1.6, 1.6, 1.6);
     /* the burning spoon (দহন চামচ): a long handle clamped on stand 2; a cup at its end with sulfur */
-    V.st2 = stand(G, 0.55, -0.05, 0.27); V.spoon = grp(0, 0, 0, V.st2.jaw); { const h = cyl(0.002, 0.002, 0.3, metal, 0, 0, 0, V.spoon, 8); h.rotation.z = Math.PI / 2; h.position.set(0.12, 0, 0); }
+    V.st2 = stand(G, 0.55, -0.05, 0.21); V.spoon = grp(0, 0, 0, V.st2.jaw); { const h = cyl(0.002, 0.002, 0.3, metal, 0, 0, 0, V.spoon, 8); h.rotation.z = Math.PI / 2; h.position.set(0.12, 0, 0); }
     V.spoonCup = grp(0.27, -0.12, 0, V.spoon); cyl(0.002, 0.002, 0.12, metal, 0, 0.06, 0, V.spoonCup, 8);
     lathe([[0, 0], [0.008, 0], [0.012, 0.008]], std('#9aa1a8', { metalness: 0.7, roughness: 0.35, side: THREE.DoubleSide }), V.spoonCup, 20);
     V.sulf = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 10), std('#f0cf2a', { roughness: 0.6 })); V.sulf.scale.y = 0.45; V.sulf.position.y = 0.004; V.spoonCup.add(V.sulf);
@@ -432,10 +432,10 @@ frameV3 = function (o) {
     on(V.scale, 'scale'); V.scaleFe.visible = (q.lab.scaleFe || 0) > 0; V.scaleS.visible = (q.lab.scaleS || 0) > 0;
     on(V.mortar, 'mortar'); V.mortarMix.visible = !!q.lab.mortarMix; V.pestle.rotation.set(0.35 * Math.sin(q.lab.grind || 0), 0, 0.35 * Math.cos(q.lab.grind || 0)); V.pestle.position.set(0.01 * Math.sin(q.lab.grind || 0), 0.03, 0.01 * Math.cos(q.lab.grind || 0));
     on(V.paper, 'paper'); on(V.magnet, 'magnet'); on(V.fes, 'fes');
-    if (s.has('paper')) { const mx = q.lab.magX || 0, my = q.lab.magY === undefined ? 0.03 : q.lab.magY; V.magnet.position.set(-0.4 + mx, Q88.BENCH + my, 0.05); V.magnet.visible = s.has('magnet'); V.pulled.visible = !!q.lab.pulled; V.mixFe.visible = !q.lab.pulled; V.pulledG.position.set(mx, my - 0.012, 0); V.pulledG.scale.set(1, -1, 1); V.mixFe.visible = !q.lab.onlyS; V.mixS.visible = true;
+    if (s.has('paper')) { const mx = q.lab.magX || 0, my = q.lab.magY === undefined ? 0.03 : q.lab.magY; V.magnet.position.set(-0.4 + mx, Q88.BENCH + my, 0.05); V.magnet.visible = s.has('magnet'); V.pulled.visible = !!q.lab.pulled; V.mixFe.visible = !q.lab.pulled; V.pulledG.position.set(mx, my - 0.012, 0); V.pulledG.scale.set(1, -1, 1); V.mixFe.visible = !q.lab.onlyS && !q.lab.pulled; V.mixS.visible = true;
       if (q.lab.fesOnPaper) { V.fes.position.set(-0.4 + (q.lab.fesX || 0), Q88.BENCH + 0.012, 0.05); V.mixFe.visible = V.mixS.visible = V.pulled.visible = false; } else V.fes.position.set(-0.32, Q88.BENCH + 0.012, 0.05); }
     /* stand 1 and tube 1: tilt (radians), content: 'mix' | 'glow' | 'fes' | 'lime'; cork and delivery for চিত্র ৮.১ */
-    on(V.st1.g, 'st1'); V.tt1.g.rotation.z = q.lab.tilt1 || 0; V.tt1fill.visible = q.lab.tt1 === 'mix' || q.lab.tt1 === 'fes'; V.tt1fill.material.color.set(q.lab.tt1 === 'fes' ? '#4a4844' : '#7d7650');
+    on(V.st1.g, 'st1'); V.st1.cl.position.y = q.lab.jaw1 === undefined ? 0.15 : q.lab.jaw1; V.tt1.g.rotation.z = q.lab.tilt1 || 0; V.tt1fill.visible = q.lab.tt1 === 'mix' || q.lab.tt1 === 'fes'; V.tt1fill.material.color.set(q.lab.tt1 === 'fes' ? '#4a4844' : '#7d7650');
     V.tt1glow.visible = !!q.lab.glow; if (V.tt1glow.visible) V.tt1glow.material.opacity = 0.35 + 0.55 * q.lab.glow; V.lumps.visible = q.lab.tt1 === 'lime'; V.cork.visible = !!q.lab.cork;
     on(V.lamp, 'lamp'); V.lampF.visible = !!q.lab.lampOn; if (q.lab.lampPos) V.lamp.position.set(q.lab.lampPos[0], Q88.BENCH, q.lab.lampPos[1]); else V.lamp.position.set(0.21, Q88.BENCH, -0.05);
     on(V.bun, 'bun'); V.bunF.visible = !!q.lab.bunOn; if (q.lab.bunPos) V.bun.position.set(q.lab.bunPos[0], Q88.BENCH, q.lab.bunPos[1]); else V.bun.position.set(0.6, Q88.BENCH, -0.05);

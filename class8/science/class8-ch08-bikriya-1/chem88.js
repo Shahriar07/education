@@ -62,6 +62,7 @@ function count88(lhs, rhs, must = true) {
 function eq88(x, w, y, terms, o = 1, size = 70) {
   return fline(x, w, y, terms.map(([f, k, p = 1, b = 1]) => {
     if (f === '+' || f === '→' || f === '=') return [`<span style="color:${INKG};padding:0 14px">${f}</span>`, p, b];
+    if (f === '→h') return [`<span style="color:${INKG};padding:0 14px;position:relative;display:inline-block">→<span style="position:absolute;left:50%;top:-0.5em;transform:translateX(-50%);font-size:.55em;color:${C88('r')}">তাপ</span></span>`, p, b];
     if (f === '⇌') return [`<span style="color:${INKG};padding:0 14px">→</span>`, p, b];
     return [k ? cq8(fm8(f), k) : fm8(f), p, b]; }), o, size);
 }
@@ -137,7 +138,7 @@ function mol2D(cx, cy, sc, m, o = 1, opt = {}) {
   g.a.map((a, i) => [a, P2[i], i]).sort((A, B) => A[1][2] - B[1][2]).forEach(([[el], [x, y], i]) => { const r = EL88[el].r / 0.11 * sc * 0.36, id = `g${el}`;
     s += `<defs><radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".35" stop-color="${EL88[el].c}"/><stop offset="1" stop-color="${EL88[el].c}" stop-opacity="1"/></radialGradient></defs>`;
     s += `<circle cx="${F(x)}" cy="${F(y)}" r="${F(r)}" fill="url(#${id})" stroke="#0f1b3d" stroke-width="5"/>`;
-    const sz = Math.max(46, r * (el.length > 1 ? 0.95 : 1.15)); s += `<text x="${F(x)}" y="${F(y + sz * 0.36)}" text-anchor="middle" font-family="Hind Siliguri, Arial" font-weight="700" font-size="${F(sz)}" fill="${EL88[el].ink}">${el}</text>`;
+    const nm = EL88[el].lab || el, sz = Math.max(46, r * (nm.length > 2 ? 0.72 : nm.length > 1 ? 0.95 : 1.15)); s += `<text x="${F(x)}" y="${F(y + sz * 0.36)}" text-anchor="middle" font-family="Hind Siliguri, Arial" font-weight="700" font-size="${F(sz)}" fill="${EL88[el].ink}">${nm.replace(/(\d)/g, '<tspan font-size="62%" dy="0.22em">$1</tspan>')}</text>`;
     void i; });
   return s + '</g>';
 }
@@ -171,3 +172,12 @@ function cross88(cx, y, A, x, B, yv, p, o = 1, size = 110) {
   const k = ease(cl(p)); if (k > 0) { s += arrow2(cx - dx + 40, y + 150, cx - dx + 40 + (2 * dx - 10) * k, y + 150 + 110 * k, o, G88('p')); s += arrow2(cx + dx + 40, y + 150, cx + dx + 40 - (2 * dx + 10) * k, y + 150 + 110 * k, o, G88('p')); }
   return { s, u };
 }
+
+/* ---------- video 2: groups drawn as one ball (SO₄, CO₃, ClO₃), compounds by their parts, side by side ---------- */
+if (typeof EL88 !== 'undefined') Object.assign(EL88, {
+  SO4: { c: '#8C7AE6', r: 0.16, ink: '#ffffff', lab: 'SO4' }, CO3: { c: '#3FB8A8', r: 0.155, ink: '#ffffff', lab: 'CO3' }, ClO3: { c: '#2f9e8f', r: 0.16, ink: '#ffffff', lab: 'ClO3' },
+  NH4: { c: '#5d7fe0', r: 0.15, ink: '#ffffff', lab: 'NH4' } });
+const pair88 = (A, B, n = 1, d = 1.2) => ({ a: [[A, -d / 2, 0, 0], [B, d / 2, 0, 0]], b: [[0, 1, n]] });
+Object.assign(MG88, { FeS: pair88('Fe', 'S', 1, 1.25), ZnS: pair88('Zn', 'S', 1, 1.25), MgO: pair88('Mg', 'O', 2, 1.2), CuO: pair88('Cu', 'O', 2, 1.2), KCl: pair88('K', 'Cl', 1, 1.3),
+  CuSO4: pair88('Cu', 'SO4', 1, 1.45), FeSO4: pair88('Fe', 'SO4', 1, 1.45), ZnSO4: pair88('Zn', 'SO4', 1, 1.45), CaCO3: pair88('Ca', 'CO3', 1, 1.45), CuCO3: pair88('Cu', 'CO3', 1, 1.45),
+  KClO3: pair88('K', 'ClO3', 1, 1.45), NH4Cl: pair88('NH4', 'Cl', 1, 1.4), Zn: { a: [['Zn', 0, 0, 0]], b: [] }, Cu: { a: [['Cu', 0, 0, 0]], b: [] }, K: { a: [['K', 0, 0, 0]], b: [] } });
