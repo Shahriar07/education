@@ -8,7 +8,7 @@
    Plants (rule 04): only the parts the lesson needs: stems, leaves, roots, buds, flowers, fruit; never a whole tree.
    Small openings (the box hole, the gap): the sun's shadow box is tightened round the place (q.light), so the light patch is sharp. */
 const Q85B = { STU: 15100, DBX: 15200, KIT: 15300, LAB: 15400, DRK: 15500, VIL: 840 };
-PSRC.beak851 = { r: 0.054, b: 0.004, H: 0.15, lipR: 0.057 };   /* a 1.3 litre lab beaker for the nutrient solution (pour3.js) */
+PSRC.beak851 = { r: 0.068, b: 0.004, H: 0.17, lipR: 0.071 };   /* a 2.4 litre lab beaker for the nutrient solution (pour3.js) */
 let V85B = null;
 const _b85b = buildV3, _f85b = frameV3;
 
@@ -255,13 +255,13 @@ buildV3 = function (k) {
   {
     const X = Q85B.VIL;
     /* a mango branch hanging into the frame from above: no trunk shown */
-    const Bg = V.branch = new THREE.Group(); Bg.position.set(X + 4, 0, 1); scene.add(Bg);
-    const bp = rod(v(-1.6, 3.6, -0.6), v(1, -0.25, 0.2), 2.1, (s, d) => v(0, -0.5, 0.1).multiplyScalar(0.6 * s), 30); const bt = tube(Bg, mat('#5a4126', { roughness: 0.9 })); setTaper(bt, bp, 0.035, 0.012);
-    V.brLeaves = []; const twigs = [[0.35, 1], [0.55, -1], [0.72, 1], [0.86, -1], [0.98, 1]];
+    const Bg = V.branch = new THREE.Group(); Bg.position.set(X + 4, -0.7, 1); scene.add(Bg);
+    const bp = rod(v(8.2, 8.0, -0.6), v(-1, -0.7, 0.1), 8.0, (s, d) => v(0, 0.12, 0).multiplyScalar(s), 30); const bt = tube(Bg, mat('#5a4126', { roughness: 0.9 })); setTaper(bt, bp, 0.11, 0.014);
+    V.brLeaves = []; const twigs = [[0.62, 1], [0.72, -1], [0.8, 1], [0.9, -1], [0.98, 1]];
     twigs.forEach(([s, sd], i) => { const { p } = at(bp, s), tp = rod(p, v(0.4, -0.3 + 0.3 * sd, sd * 0.6).normalize(), 0.35, () => v(0, -0.6, 0), 10), tt = tube(Bg, mat('#6b5a2e')); setTaper(tt, tp, 0.008, 0.004);
       for (let j = 0; j < 4; j++) { const q = at(tp, 0.45 + 0.17 * j), yel = (i + j) % 3 === 0, b = blade(0.2, yel ? LMmy : LMm, 236); const dir = v(0.3 * sd, -0.8, 0.35 * (j % 2 ? 1 : -1)).normalize();
         aimBlade(b, q.p, dir, v(0, 1, 0.4)); Bg.add(b); V.brLeaves.push({ b, p0: q.p.clone(), q0: b.quaternion.clone(), yel, k: i * 4 + j }); } });
-    { const { p } = at(bp, 0.8); const st = tube(Bg, mat('#5b4a2a')); V.mgTop = p.clone(); setTaper(st, [p, p.clone().add(v(0.02, -0.1, 0.03)), p.clone().add(v(0.03, -0.18, 0.05))], 0.003, 0.0025, 6, 5);
+    { const { p } = at(bp, 0.86); const st = tube(Bg, mat('#5b4a2a')); V.mgTop = p.clone(); setTaper(st, [p, p.clone().add(v(0.02, -0.1, 0.03)), p.clone().add(v(0.03, -0.18, 0.05))], 0.003, 0.0025, 6, 5);
       V.mgRipe = mango(0.1, true); V.mgGreen = mango(0.1, false); V.mg0 = p.clone().add(v(0.03, -0.24, 0.05)); [V.mgRipe, V.mgGreen].forEach(m => { m.position.copy(V.mg0); Bg.add(m); }); }
     /* the bean trellis (শিমের মাচা): four bamboo poles, a frame and strings at 1.75 m, one vine with trifoliate leaves */
     const Tg = V.trel = new THREE.Group(); Tg.position.set(X + 12, 0, -1.5); scene.add(Tg);
@@ -321,7 +321,7 @@ buildV3 = function (k) {
     box(0.7, 0.26, 0.02, new THREE.MeshStandardMaterial({ map: sign }), 0, 2.08, 0.52, Sg, false);
     box(1.8, 0.01, 0.01, mat('#4a3b2c'), 0, 1.95, 0.2, Sg, false);
     V.stallBan = [];
-    [[-0.5, 0.83, 0, 0], [0, 0.83, 0.05, 0.7], [0.5, 0.83, -0.05, 2.0]].forEach(([x, y, z, r]) => { const h = bananaHand(6); h.position.set(x, y + 0.025, z); h.rotation.y = r; Sg.add(h); V.stallBan.push(h); });
+    [[-0.62, 0.83, -0.12, 0], [-0.3, 0.83, 0.1, 0.7], [0, 0.83, -0.12, 2.0], [0.3, 0.83, 0.1, 1.2], [0.62, 0.83, -0.1, 2.6], [-0.15, 0.86, 0.0, 3.6], [0.45, 0.86, 0.0, 0.3]].forEach(([x, y, z, r]) => { const h = bananaHand(6); h.position.set(x, y + 0.025, z); h.rotation.y = r; Sg.add(h); V.stallBan.push(h); });
     [-0.6, -0.2, 0.2, 0.6].forEach(x => { const h = bananaHand(5); h.position.set(x, 1.72, 0.2); h.rotation.set(0, 0, -Math.PI / 2 + 0.2); Sg.add(h); });
   }
   /* ================= the chickpea glass (নিজে করো) on the study table of the hook's room ================= */
@@ -403,13 +403,13 @@ frameV3 = function (o) {
   /* LAB: the pour (pour3.js), the solution level, the cork, and the seedling's bend */
   if (q.lab) { const s = q.lab, bt = PSRC.beak851, R2 = Math.PI * 0.057 * 0.057, lvl = ml => 0.004 + ml * 1e-6 / R2;
     V.stream.visible = false; V.beakW.visible = false;
-    if (s.pour !== undefined && s.pour < 1.2) { const r = pourAt({ src: 'beak851', V0: 900, d: -1, rest: { x: 0.24, z: 0.02 }, tgt: { x: 0, z: 0, top: 0.215, ml0: 0, lvl } }, cl(s.pour), cl(s.pourP === undefined ? s.pour : s.pourP));
+    if (s.pour !== undefined && s.pour < 1.2) { const r = pourAt({ src: 'beak851', V0: 1650, d: -1, rest: { x: 0.24, z: 0.02 }, tgt: { x: 0, z: 0, top: 0.215, ml0: 0, lvl } }, cl(s.pour), cl(s.pourP === undefined ? s.pour : s.pourP));
       V.beak.visible = true; V.beak.position.set(r.pose.x, r.pose.y, r.pose.z); V.beak.rotation.set(0, 0, r.pose.rz);
       if (r.left > 0.05) { const pos = []; pWater(bt, r.pose.rz, r.left).forEach(f => { for (let i = 1; i + 1 < f.length; i++) [f[0], f[i], f[i + 1]].forEach(p => pos.push(p[0], p[1], p[2])); });
         V.beakW.geometry.dispose(); V.beakW.geometry = new THREE.BufferGeometry(); V.beakW.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); V.beakW.geometry.computeVertexNormals(); V.beakW.visible = true; }
       if (r.stream) { V.stream.visible = true; setTaper(V.stream, r.stream.pts.map(p => v(p[0], p[1], p[2])), r.stream.r[0], r.stream.r[r.stream.r.length - 1], 20, 8); }
       setLiq(V.sol, 0.004, lvl(r.poured)); }
-    else { V.beak.visible = !!s.beakShown; setLiq(V.sol, 0.004, lvl(s.ml === undefined ? 900 : s.ml)); }
+    else { V.beak.visible = !!s.beakShown; setLiq(V.sol, 0.004, lvl(s.ml === undefined ? 1650 : s.ml)); }
     V.cork.visible = !!s.cork; V.cork.position.y = s.cork ? 0.12 * (1 - ease(cl(s.corkIn === undefined ? 1 : s.corkIn))) : 0;
     V.seed.visible = !!s.seed; if (s.seed) { const y = V.cork.position.y;
       seedling85(V.sdStem, V.sdLeaves, V.sdRoots, v(0, 0.23 + y, 0), 0.11 + 0.02 * cl(s.days || 0), v(-1, 0, 0), cl(s.bend || 0), cl(s.bend || 0), 0.125, v(0, 0.2 + y, 0)); } }
@@ -421,10 +421,10 @@ frameV3 = function (o) {
     V.brLeaves.forEach(L => { const go = s.drop && L.yel, t0 = (L.k % 5) * 0.35, tt = Math.max(0, tf - t0);
       if (!go || tt <= 0) { L.b.position.copy(L.p0); L.b.quaternion.copy(L.q0); L.b.visible = true; return; }
       /* a leaf falls at about 1 m/s once the air holds it back, swaying (rule 03 note in the plan) */
-      const y = L.p0.y - Math.min(L.p0.y - 0.01, 0.5 * 9.8 * Math.min(tt, 0.1) ** 2 + 1.0 * Math.max(0, tt - 0.1));
+      const y = L.p0.y - Math.min(L.p0.y - 0.01 + V.branch.position.y, 0.5 * 9.8 * Math.min(tt, 0.1) ** 2 + 1.0 * Math.max(0, tt - 0.1));
       L.b.position.set(L.p0.x + 0.18 * Math.sin(tt * 3 + L.k), y, L.p0.z + 0.1 * Math.cos(tt * 2.3 + L.k)); L.b.quaternion.copy(L.q0); L.b.rotateZ(0.6 * Math.sin(tt * 3 + L.k)); });
     V.mgRipe.visible = !!s.ripe; V.mgGreen.visible = !s.ripe;
-    const m = s.ripe ? V.mgRipe : V.mgGreen, tm = s.ripe && s.drop ? Math.max(0, tf - 0.8) : 0, yFloor = 0.05;
+    const m = s.ripe ? V.mgRipe : V.mgGreen, tm = s.ripe && s.drop ? Math.max(0, tf - 0.8) : 0, yFloor = 0.05 - V.branch.position.y;
     m.position.set(V.mg0.x, Math.max(yFloor, V.mg0.y - 0.5 * 9.8 * tm * tm), V.mg0.z); m.rotation.set(0, 0, tm > 0 && m.position.y <= yFloor + 1e-3 ? Math.PI / 2 : 0); }
   /* the trellis: the axil bud becomes a flower bud, then a flower (q.trel.f 0..1) */
   if (q.trel) { const f = cl(q.trel.f || 0); V.beanBud.visible = f < 0.33; V.beanFlBud.visible = f >= 0.33 && f < 0.66; V.beanFlBud.scale.set(1 + (f - 0.33) * 2, 1.6 * (1 + (f - 0.33) * 2), 1 + (f - 0.33) * 2); V.beanFl.visible = f >= 0.66; V.beanFl.scale.setScalar(2.2 * (0.4 + 0.6 * cl((f - 0.66) / 0.3))); }

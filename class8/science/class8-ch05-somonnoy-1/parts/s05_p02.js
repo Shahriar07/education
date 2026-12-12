@@ -10,7 +10,7 @@ part('s05_p02', { scene: 5, label: '৫খ', title: "চার-পাঁচ দ�
   const bend = t < S.A(1) ? 0.25 * days / 5 : t < S.A(2) ? 0.25 : 0.25 + 0.75 * ease(S.P(2, 0.05, 0.6));
   const side = CV85B.lab([bx + 0.05, by + 0.2, bz + 0.62], [bx - 0.01, by + 0.17, bz], 34), up = CV85B.lab([bx + 0.12, by + 0.62, bz + 0.5], [bx - 0.02, by + 0.18, bz], 36);
   const cam = t < S.A(2) ? side : W3.mix(side, up, ease(S.P(2, 0.55, 0.95)));
-  const P = W3.frame({ cam, sun: [-26, 13, 3], v85: { night }, v85b: { lab: { ml: 900, cork: true, seed: true, bend, days: days / 5 }, sunK: 1 - night, skyK: 1 - 0.75 * night } });
+  const P = W3.frame({ cam, sun: [-26, 13, 3], v85: { night }, v85b: { lab: { ml: 1650, cork: true, seed: true, bend, days: days / 5 }, sunK: 1 - night, skyK: 1 - 0.75 * night } });
   let s = '', u = '';
   u += `<div class="abs" style="right:60px;top:40px"><span class="fig">চিত্র ৫.১</span></div>`;
   if (t < S.A(1)) u += labK(1720, 160, 'দিন ' + BN(Math.min(5, 1 + Math.floor(days))), night > 0.5 ? 'b' : 'y', 1, 50);

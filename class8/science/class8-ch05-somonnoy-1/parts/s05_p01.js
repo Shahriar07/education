@@ -9,7 +9,7 @@ part('s05_p01', { scene: 5, label: '৫ক', first: true, title: "পরীক�
 ], function (t, S) {
   const X = Q85B.LAB, bx = -2.2 + 0.42, by = 0.875, bz = -0.3;
   const pour = t >= S.A(1) ? S.P(1, 0.05, 0.95) : 0, pourP = t >= S.A(1) ? S.P(1, 0.05, 0.95) - 1 / 30 / Math.max(1, S.A(2) - S.A(1)) / 0.9 : 0;
-  const lab = { ml: t < S.A(1) ? 0 : 900, cork: t >= S.A(2), corkIn: t >= S.A(2) ? ease(S.P(2, 0.05, 0.4)) : 0, seed: t >= S.A(2) };
+  const lab = { ml: t < S.A(1) ? 0 : 1650, cork: t >= S.A(2), corkIn: t >= S.A(2) ? ease(S.P(2, 0.05, 0.4)) : 0, seed: t >= S.A(2) };
   if (t >= S.A(1) && t < S.A(2)) { lab.pour = pour; lab.pourP = Math.max(0, pourP); }
   const close = CV85B.lab([bx + 0.55, by + 0.22, bz + 0.55], [bx + 0.05, by + 0.12, bz], 36), wide = CV85B.lab([0.6, 1.55, 1.4], [bx + 0.1, 1.15, bz], 46);
   const cam = t < S.A(3) ? W3.mix(wide, close, ease(S.P(0, 0.3, 0.8))) : W3.mix(close, wide, ease(S.P(3, 0.05, 0.6)));

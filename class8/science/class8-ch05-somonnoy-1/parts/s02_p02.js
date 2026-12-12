@@ -9,12 +9,13 @@ part('s02_p02', { scene: 2, label: '২খ', title: "ফাইটোহরমো
 ], function (t, S) {
   const { v, at } = PL85;
   /* the path: the leaf's middle, its base, then up the stem to the tip bud (room-local of the studio table) */
-  const L = V85B.twigLeaves ? V85B.twigLeaves[1] : null;
+  
   const k = t >= S.A(2) ? S.P(2, 0.05, 0.75) : 0, bud = t >= S.A(2) ? S.P(2, 0.7, 1) : 0;
   const yc = 0.95 + 0.2 * ease(k);
   const cam = t < S.A(2) ? W3.mix(CV85B.stu([0.55, 1.2, 0.75], [0, 0.98, 0], 40), CV85B.stu([0.32, 1.08, 0.48], [0, 0.98, 0], 36), ease(S.P(0, 0.2, 1))) : CV85B.stu([0.3, yc + 0.08, 0.46], [0, yc, 0], 36);
   const P = W3.frame({ cam, v85b: { stu: { twig: { bud } } } });
   let s = '', u = '';
+  const L = V85B && V85B.twigLeaves ? V85B.twigLeaves[1] : null;
   if (L) { const T = V85B.twigPts, top = T[T.length - 1], base = Q85B.STU, Y = 0.76;
     const path = [L.mid, L.tip, L.p].map(p => [p.x + base, p.y + Y, p.z]);
     const i0 = T.findIndex(p => p.y >= L.p.y); for (let i = i0; i < T.length; i++) path.push([T[i].x + base, T[i].y + Y, T[i].z]);

@@ -8,7 +8,7 @@ part('s05_p03', { scene: 5, label: '৫গ', last: true, title: "আলোকম
 ], function (t, S) {
   const X = Q85B.LAB, bx = -2.2 + 0.42, by = 0.875, bz = -0.3;
   const cam = CV85B.lab([bx + 0.42, by + 0.28, bz + 0.62], [bx - 0.12, by + 0.2, bz], 40);
-  const P = W3.frame({ cam, sun: [-26, 13, 3], v85b: { lab: { ml: 900, cork: true, seed: true, bend: 1, days: 1 } } });
+  const P = W3.frame({ cam, sun: [-26, 13, 3], v85b: { lab: { ml: 1650, cork: true, seed: true, bend: 1, days: 1 } } });
   let s = '', u = '';
   u += `<div class="abs" style="right:60px;top:40px"><span class="fig">চিত্র ৫.১</span></div>`;
   const B = (x, y, z) => P(X + bx + x, by + y, bz + z), L = [0.881, -0.411, -0.1];

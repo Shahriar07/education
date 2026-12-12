@@ -74,7 +74,7 @@ const PL85 = (() => {
      along +y, its face along +z. j = the canvas row of the stalk joint (206 for the heart leaf, 236 for the oval). */
   function bladeGeo(L, j = 206, cup = 0.22, arch = 0.18) {
     const geo = new THREE.PlaneGeometry(L, L, 10, 10), p = geo.attributes.position;
-    const y0 = L * (0.5 - (256 - j) / 256);       /* plane y of the joint */
+    const y0 = L * (0.5 - j / 256);       /* plane y of the joint (canvas row j; canvas top = plane top) */
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) - y0, u = x / L, w = y / L;
       p.setXYZ(i, x, y, L * (cup * u * u * 2 - arch * Math.max(0, w) * Math.max(0, w) - 0.06 * Math.abs(u))); }
     geo.computeVertexNormals(); return geo;

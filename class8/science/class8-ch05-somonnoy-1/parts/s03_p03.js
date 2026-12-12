@@ -17,9 +17,9 @@ part('s03_p03', { scene: 3, label: '৩গ', last: true, title: "ইথিলি
       const [gx, gy] = P(Q85B.KIT + 0.02, 1.2, 0.02); u += labK(gx + 220, gy - 20, 'ইথিলিন গ্যাস', 'r', o, 46); }
   } else {
     const tf = Math.max(0, t - S.A(2) - 1.2);
-    const cam = W3.mix(CV85B.vil([2.4, 1.7, 7.2], [3.6, 1.9, 1], 46), CV85B.vil([2.7, 1.5, 6.2], [3.8, 1.7, 1], 46), ease(S.P(2, 0, 1)));
+    const cam = W3.mix(CV85B.vil([4.0, 1.6, 7.4], [5.2, 1.9, 1], 50), CV85B.vil([4.3, 1.5, 6.6], [5.3, 1.75, 1], 52), ease(S.P(2, 0, 1)));
     const P = W3.frame({ cam, v85b: { branch: { ripe: true, drop: true, fall: tf } } });
-    if (tf > 0.8) { const [mx, my] = P(Q85B.VIL + 4 + 0.47, 0.25, 1.05); u += labK(mx + 140, my - 60, 'পাকা আম', 'o', S.P(2, 0.2, 0.3), 44); }
+    if (tf > 0.8) { const m0 = V85B.mg0, [mx, my] = P(Q85B.VIL + 4 + m0.x, 0.25, 1 + m0.z); u += labK(mx + 200, Math.min(my - 60, 840), "পাকা আম", "o", S.P(2, 0.2, 0.3), 44); }
     u += labK(1500, 240, 'ঝরা ত্বরান্বিত', 'r', S.P(2, 0.55, 0.65), 46);
     u += termK('ইথিলিন', 'Ethylene', S.P(2, 0.75, 0.85), 1, 700, 300, 0.85);
   }
