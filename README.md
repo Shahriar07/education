@@ -55,6 +55,7 @@ Videos are kept by class and subject: `class<N>/<subject>/<video folder>/` (2026
 
 | Folder | Video | Lessons | Parts | Length | Status |
 |---|---|---|---|---|---|
+| [`class8/science/class8-ch05-somonnoy-1/`](class8/science/class8-ch05-somonnoy-1/) | উদ্ভিদে সমন্বয় ও হরমোন | অধ্যায় ৫, পাঠ ১-৩ | 25 | 12:13 | Finished 2026-12-12. Style set খ; plant toolkit `PL85` in `zones851.js`, places in `zones851b.js`, 2D helpers in `bio851.js` |
 | [`class8/science/class8-ch06-poromanu-1/`](class8/science/class8-ch06-poromanu-1/) | পরমাণুর গঠন, পারমাণবিক সংখ্যা ও আইসোটোপ | অধ্যায় ৬, পাঠ ১-৮ | 31 | 14:09 | Finished 2026-12-08. Style set খ; places in `zones81.js`, atom pictures in `atom81.js` |
 | [`class8/science/class8-ch06-poromanu-2/`](class8/science/class8-ch06-poromanu-2/) | ইলেকট্রন বিন্যাস ও আয়ন | অধ্যায় ৬, পাঠ ৯-১৩ | 28 | 13:33 | Finished 2026-12-11, re-rendered 2026-12-12 after notes. Style set ক; places in `zones82.js`, atom pictures in `atom82.js` |
 
