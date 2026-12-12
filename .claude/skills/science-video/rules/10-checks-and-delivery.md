@@ -9,7 +9,7 @@ These caught problems before and must be done every time:
 1. Stills of every part before the full render: 2 to 4 frames per part, tiled into one sheet (`render.py stills`).
 2. A close look at every sign, shop and labelled object, and at every real object by itself.
 3. A phone-size sheet (`render.py phone`, 640x360 per frame) in which every word must be readable, the chip included. Then the same frames encoded as a 640x360 H.264 clip at a low bitrate (about 400 kbps, like YouTube's 360p) and looked at again: every label, angle number and thin line must still read (my rule, 2026-11-28: most students watch on a phone at 360p).
-4. After joining, one frame per part taken from the joined video near the end of each part.
+4. After joining, one frame per part taken from the joined video near the end of each part. `make_video.py` makes this sheet itself after every join (`out\ends.jpg`, five parts a row in part order), so I check it when I render without Claude; before that, Claude looks at a still near the end of every part while building (2026-12-12).
 
 ## Checklist before sending
 
@@ -38,8 +38,15 @@ These caught problems before and must be done every time:
 - [ ] All text stays inside its card, panel or box; writing on objects is not stretched.
 - [ ] No box, label or card overlaps another, in the frame where they are all showing.
 - [ ] Each quantity of a list (the seven fundamental quantities) has its own colour, the same in every list.
+- [ ] When two counts are compared (protons and electrons), every particle counted is on screen and can be counted; every atom of a molecule picture carries its symbol.
+- [ ] The hook has one example and one main question.
+- [ ] Every thing placed in or on another (a straw in a glass, a sunshade over a window) is positioned from the other's measurements and checked in a close side frame.
+- [ ] Dimmed text still reads (at least 85 %).
 
 ## What to deliver
+
+Claude delivers items 1, 3 (from `render.py info`) and 5 when a video's images are approved, and puts the video into `render-queue.txt`; items 2 and 4, the pieces for sending and `ends.jpg` come from my own render with `make_video.bat --queue` (SKILL.md, stages 6 and 7; my rule, 2026-12-12).
+
 
 1. The script as a doc: a details table (title, textbook reference, length, narration style, visual rule), the table of textbook figures and where each is animated, then every scene and part with an "On screen" paragraph and the Bangla narration, then recording notes and a glossary (Bangla term, English, first used in which part).
 2. The full video as one MP4, and the separate clip for every part. Also an upload copy of the full video scaled to 2560x1440 (`video_1440.mp4`, scaled from the joined 1080p video): YouTube generally gives 1440p uploads a better encode, so text stays sharper when students watch at lower qualities (my rule, 2026-11-28). The clips stay 1080p.

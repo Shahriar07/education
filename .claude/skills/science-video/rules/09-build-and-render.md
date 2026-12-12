@@ -41,6 +41,7 @@ Every finished video must be regenerable from its code without the AI agent, by 
 - Chrome is taken from `CHROME_PATH` when it is set; nothing depends on the agent, on a path of one computer, or on a file outside the project.
 - Every file a part needs is in the video folder or in `science-video-template\`, so the fingerprint of `--changed` sees every change.
 - Before a video is delivered, run `make_video.bat <video folder> --changed --dry-run` once to see that it is found and its parts are listed.
+- Rendering is mine, not Claude's (my rule, 2026-12-12): an approved video goes into `render-queue.txt` in the project root, one video folder per line, and `make_video.bat --queue` renders, joins and splits every video in it, makes the 1440p upload copy and `out\ends.jpg`, and takes the finished video off the list. So nothing a video needs may depend on a step Claude does by hand after rendering.
 
 ## Lessons (do not repeat)
 

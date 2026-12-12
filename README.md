@@ -55,7 +55,11 @@ Videos are kept by class and subject: `class<N>/<subject>/<video folder>/` (2026
 
 | Folder | Video | Lessons | Parts | Length | Status |
 |---|---|---|---|---|---|
+| [`class8/science/class8-ch05-somonnoy-1/`](class8/science/class8-ch05-somonnoy-1/) | উদ্ভিদে সমন্বয় ও হরমোন | অধ্যায় ৫, পাঠ ১-৩ | 25 | 12:13 | Finished 2026-12-12. Style set খ; plant toolkit `PL85` in `zones851.js`, places in `zones851b.js`, 2D helpers in `bio851.js` |
 | [`class8/science/class8-ch06-poromanu-1/`](class8/science/class8-ch06-poromanu-1/) | পরমাণুর গঠন, পারমাণবিক সংখ্যা ও আইসোটোপ | অধ্যায় ৬, পাঠ ১-৮ | 31 | 14:09 | Finished 2026-12-08. Style set খ; places in `zones81.js`, atom pictures in `atom81.js` |
+| [`class8/science/class8-ch06-poromanu-2/`](class8/science/class8-ch06-poromanu-2/) | ইলেকট্রন বিন্যাস ও আয়ন | অধ্যায় ৬, পাঠ ৯-১৩ | 28 | 13:33 | Finished 2026-12-11, re-rendered 2026-12-12 after notes. Style set ক; places in `zones82.js`, atom pictures in `atom82.js` |
+| [`class8/science/class8-ch07-mohakorsho-1/`](class8/science/class8-ch07-mohakorsho-1/) | মহাকর্ষ, অভিকর্ষ ও অভিকর্ষজ ত্বরণ | অধ্যায় ৭, পাঠ ১-৩ | 27 | 14:08 | Approved as images 2026-12-12, ready to render (in `render-queue.txt`). Style set ক; places in `zones87.js`, 2D helpers in `grav87.js` |
+| [`class8/science/class8-ch07-mohakorsho-2/`](class8/science/class8-ch07-mohakorsho-2/) | ভর, ওজন ও ওজনহীনতা | অধ্যায় ৭, পাঠ ৪-৮ | 28 | 12:47 | Approved as images 2026-12-12, ready to render (in `render-queue.txt`). Style set খ; ends chapter 7; 2D spring balance in `grav87b.js` |
 
 New videos start from a copy of the latest finished 3D video folder (see "Reference build" in `CLAUDE.md`).
 
@@ -151,16 +155,21 @@ Every finished video can be rebuilt from its code by one file in the project roo
 | `make_video.bat class6/science/class6-ch10-goti-2 --changed` | Only parts with no clip yet, or whose code changed since their clip was made (after `git pull`) |
 | `make_video.bat class6/science/class6-ch10-goti-2 --mark-done` | Records the clips already in `out\` as up to date (once, for clips made before `make_video.py` existed) |
 | `make_video.bat class6/science/class6-ch10-goti-2 --list` | The video's parts with their length and title |
+| `make_video.bat --queue` | Every video listed in `render-queue.txt` (the videos approved as images), one after another; a finished video is taken off the list |
+| `make_video.bat --queue --changed` | The same, but only parts whose code changed (after Claude fixed a video and put it back in the queue) |
+| `make_video.bat class8-ch05-somonnoy-2 class8-ch05-somonnoy-3` | Several videos, one after another |
 | `make_video.bat --check` | Checks Python, `.venv`, Chrome and the fonts, and stops |
 | `make_video.bat --help` | Every option |
 
-Other options: `--workers N` (parts rendered at once; the default comes from the CPU count and free memory, at most 6), `--batch N` (parts per Chrome process, default 3), `--no-join`, `--no-chunks`, `--chunk-mb MB`, `--allow-missing` (join even if a part has no clip), `--dry-run` (show what would be rendered), `--chrome PATH`.
+Other options: `--workers N` (parts rendered at once; the default comes from the CPU count and free memory, at most 6), `--batch N` (parts per Chrome process, default 3), `--no-join`, `--no-chunks`, `--chunk-mb MB`, `--allow-missing` (join even if a part has no clip), `--dry-run` (show what would be rendered), `--no-1440` (no upload copy), `--no-ends` (no end-frame sheet), `--chrome PATH`.
 
 What it does:
 
 - The first run creates `.venv` in the project root and installs `playwright` and `imageio-ffmpeg` into it (internet needed once). Only Python 3 and Google Chrome must be installed.
 - It calls the video's own `render.py` (`info`, `clip`, `join`, `chunks`), so a video is always rebuilt by the code that made it. Parts are rendered several at a time, at most 3 per fresh Chrome process, so memory does not run out; a part that fails is tried once more on its own.
 - It joins only when every part has a clip, and says which parts are missing.
+- After joining it makes `out\video_1440.mp4` (2560x1440, for YouTube) and `out\ends.jpg` (one frame 0.6 s before the end of every part, five a row in part order: look at it for anything cut off or covered at the end of a part).
+- With several videos, a video that fails does not stop the others; a summary at the end says which ones were done.
 - `--changed` compares a fingerprint of each part's code (its part file and the shared page, world, zone and template files) with the one recorded when its clip was made, in `out\make-state.json` (not in git). Logs are in `out\make-*.log`.
 
 ## What is not in git
