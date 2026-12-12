@@ -263,6 +263,26 @@ buildV3 = function (k) {
         aimBlade(b, q.p, dir, v(0, 1, 0.4)); Bg.add(b); V.brLeaves.push({ b, p0: q.p.clone(), q0: b.quaternion.clone(), yel, k: i * 4 + j }); } });
     { const { p } = at(bp, 0.86); const st = tube(Bg, mat('#5b4a2a')); V.mgTop = p.clone(); setTaper(st, [p, p.clone().add(v(0.02, -0.1, 0.03)), p.clone().add(v(0.03, -0.18, 0.05))], 0.003, 0.0025, 6, 5);
       V.mgRipe = mango(0.1, true); V.mgGreen = mango(0.1, false); V.mg0 = p.clone().add(v(0.03, -0.24, 0.05)); [V.mgRipe, V.mgGreen].forEach(m => { m.position.copy(V.mg0); Bg.add(m); }); }
+    /* the crown of the same tree coming in from the right edge (only branches and leaves, the trunk stays outside the frame): more
+       branches from beyond x 8.5 (local), each with leaf twigs whose leaves gather at the twig ends, as mango leaves do. One blade
+       geometry is shared by all these leaves. */
+    { const hs = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+      const LMs = [LMm, leafMat(ovalTex('#2a6e2c', '#4f9a43', 0.2, 9)), leafMat(ovalTex('#1d5a22', '#3a8136', 0.2, 9))], wood = mat('#5a4126', { roughness: 0.9 }), twigM = mat('#6b5a2e');
+      const geo = PL85.bladeGeo(0.22, 236), M = [[], [], []], dmy = new THREE.Object3D();
+      /* branches from beyond the right edge: [x, y, z, rise, length] in the branch group's frame (world y = y - 0.7) */
+      const B2 = [[9.5, 7.4, 0.5, -0.3, 4.2], [9.5, 6.4, -0.3, -0.28, 4.6], [9.5, 5.4, 0.9, -0.2, 4.2], [9.5, 4.6, -0.1, -0.12, 3.8], [9.5, 3.9, 1.6, -0.05, 3.2], [9.5, 3.3, 0.6, 0.02, 2.8], [9.5, 2.8, 2.2, 0.05, 2.4]];
+      const paths = B2.map(([x, y, z, dy, L], bi) => { const pts = rod(v(x, y, z), v(-1, dy, 0.08 * (bi % 2 ? 1 : -1)), L, (s2) => v(0, -0.3, 0).multiplyScalar(s2), 24), t = tube(Bg, wood); setTaper(t, pts, 0.1 - 0.01 * bi, 0.014); return [pts, L, 0.08, 1]; });
+      paths.push([bp, 8.0, 0.02, 0.98]);   /* the main branch too; no leaves right round the mango, so it stays in sight */
+      paths.forEach(([pts, L, sA, sB], bi) => {
+        const nT = Math.round(L * (sB - sA) / 0.07);
+        for (let k = 0; k < nT; k++) { const r = hs(bi * 100 + k), s2 = sA + (sB - sA) * k / nT, { p } = at(pts, s2), sd = k % 2 ? 1 : -1;
+          const d0 = v(-0.5 + 0.7 * r, -0.35 + 0.9 * hs(bi * 100 + k + 50), sd * (0.4 + 0.5 * r)).normalize(), tp = rod(p, d0, 0.25 + 0.3 * r, () => v(0, -0.5, 0), 6);
+          const tip = tp[tp.length - 1], td = tip.clone().sub(tp[tp.length - 2]).normalize();
+          if (tip.distanceTo(V.mg0) < 0.45 || p.distanceTo(V.mg0) < 0.35) continue;
+          { const tt = tube(Bg, twigM); setTaper(tt, tp, 0.008, 0.004, 5, 4); tt.castShadow = false; }
+          for (let j = 0; j < 9; j++) { const a2 = j / 9 * Math.PI * 2 + r * 3, side = v(Math.cos(a2), 0, Math.sin(a2)), dir = td.clone().multiplyScalar(0.5).addScaledVector(side, 0.85).add(v(0, -0.5 - 0.35 * hs(k * 9 + j + bi), 0)).normalize();
+            aimBlade(dmy, tip, dir, v(0, 1, 0).addScaledVector(dir, -0.2)); dmy.scale.setScalar(1.0 + 0.45 * hs(bi * 1000 + k * 10 + j)); dmy.updateMatrix(); M[(j + k + bi) % 3].push(dmy.matrix.clone()); } } });
+      M.forEach((ms, i) => { const im = new THREE.InstancedMesh(geo, LMs[i].m, ms.length); ms.forEach((m, k) => im.setMatrixAt(k, m)); im.customDepthMaterial = LMs[i].dm; im.castShadow = true; im.receiveShadow = true; Bg.add(im); }); }
     /* the bean trellis (শিমের মাচা): four bamboo poles, a frame and strings at 1.75 m, one vine with trifoliate leaves */
     const Tg = V.trel = new THREE.Group(); Tg.position.set(X + 12, 0, -1.5); scene.add(Tg);
     const bam = mat('#b9955a', { roughness: 0.8 }); [[-0.6, -0.5], [0.6, -0.5], [-0.6, 0.5], [0.6, 0.5]].forEach(([x, z]) => cyl(0.025, 0.028, 1.85, bam, x, 0.925, z, Tg));
