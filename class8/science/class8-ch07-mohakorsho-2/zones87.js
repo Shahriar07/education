@@ -338,6 +338,17 @@ buildV3 = function (k) {
     box(0.5, 0.025, 0.025, std('#c7ccd2', { metalness: 0.6 }), -0.6, 1.585, 0, G); cyl(0.015, 0.015, 1.6, std('#c7ccd2', { metalness: 0.6 }), -0.36, 0.8, 0, G, 8);
     V.hillW = weight1(); G.add(V.hillW);
   }
+  /* far village houses on the yard's horizon (seen only in the village): brick or bamboo walls under tin roofs that rise to a ridge */
+  {
+    const G = V.farVil = new THREE.Group(); V.scene.add(G); G.visible = false;
+    const tin = std('#8d979e', { metalness: 0.4, roughness: 0.5, side: THREE.DoubleSide }), walls = ['#b9875a', '#c9a77a', '#a8744a', '#d2b48c'];
+    const roofGeo = (w, d, h) => { const sh = new THREE.Shape(); sh.moveTo(-d / 2 - 0.3, 0); sh.lineTo(0, h); sh.lineTo(d / 2 + 0.3, 0); sh.lineTo(-d / 2 - 0.3, 0); const g = new THREE.ExtrudeGeometry(sh, { depth: w + 0.6, bevelEnabled: false }); g.translate(0, 0, -(w + 0.6) / 2); return g; };
+    let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 26; i++) { const a = Math.PI - 1.0 + 2.0 * (i / 25) + 0.04 * r(), R = 60 + 70 * r(), x = 840 + R * Math.cos(a), z = -4 + R * Math.sin(a);
+      const w = 6 + 4 * r(), d = 4 + 2 * r(), h = 2.6 + 0.6 * r(), H = new THREE.Group(); H.position.set(x, 0, z); H.rotation.y = r() * Math.PI; G.add(H);
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), std(walls[i % 4], { roughness: 0.95 })); b.position.y = h / 2; H.add(b);
+      const ro = new THREE.Mesh(roofGeo(w, d, 1.4), tin); ro.rotation.y = Math.PI / 2; ro.position.y = h; H.add(ro); }
+  }
   V.all = [V.roof, V.shop, V.mall, V.cab, V.moon, V.tbl, V.hill];
 };
 
@@ -349,6 +360,9 @@ frameV3 = function (o) {
   const V = V87, q = o.v87 || {};
   V.roof.visible = !!q.roof; V.shop.visible = !!q.shop; V.mall.visible = !!q.lift; V.cab.visible = !!q.cab; V.moon.visible = !!q.moon; V.tbl.visible = !!q.tbl; V.hill.visible = !!q.hill;
   /* yard: the ball (q.toss = seconds since the throw), rain (q.rain = seconds) */
+  /* in the village yard the city's buildings (the street zone, wholly west of x 760) are hidden, so no town stands beside the village */
+  if (!V.cityObjs) { V.cityObjs = []; const bb = new THREE.Box3(); V.scene.children.forEach(o => { if (o.isLight || o.isCamera || V.all.includes(o)) return; bb.setFromObject(o); if (isFinite(bb.max.x) && bb.max.x < 760 && bb.min.x > -400) V.cityObjs.push(o); }); }
+  { const vil = q.toss !== undefined || q.rain !== undefined || !!q.village; V.farVil.visible = vil; V.cityObjs.forEach(o => { if (vil) { if (o.userData.v87 === undefined) o.userData.v87 = o.visible; o.visible = false; } else if (o.userData.v87 !== undefined) { o.visible = o.userData.v87; delete o.userData.v87; } }); }
   V.tball.visible = q.toss !== undefined;
   if (V.tball.visible) { const t = q.toss; V.tball.position.set(TOSS87.x, t < 0 ? TOSS87.y0 : TOSS87.y(Math.min(t, TOSS87.T)) + 0.034, TOSS87.z); V.tball.rotation.set(t * 6, t * 2, 0); }
   V.bucket.visible = q.rain !== undefined; V.rain.forEach(d => d.visible = q.rain !== undefined);

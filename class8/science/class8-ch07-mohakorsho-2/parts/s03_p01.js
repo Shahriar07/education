@@ -13,7 +13,7 @@ part('s03_p01', { scene: 3, label: '৩ক', first: true, title: "ওজন ক�
   const P = W3.frame({ cam: cs, v87: { toss: tp } });
   let s = '', u = '';
   const by = tp < 0 ? TOSS87.y0 : TOSS87.y(Math.min(tp, T)) + 0.034, [bx, byy] = P(X, by, Z), byc = Math.min(byy, 720);
-  s += `<circle cx="${F(bx)}" cy="${F(byy)}" r="34" fill="none" stroke="#E9B12E" stroke-width="6"/>`;
+  s += `<circle cx="${F(bx)}" cy="${F(byy)}" r="34" fill="none" stroke="#E9B12E" stroke-width="6"/>`; u += labK(bx + 110, byy, 'বল', 'y', 1, 42);
   if (t < S.A(1)) u += card(`<div style="font-size:58px">উপরে ছোড়া বল আবার নিচে ফিরে আসে কেন?</div>`, S.P(0, 0, 0.1), 1, 170, 1300, 58);
   else { const o = S.P(1, 0.1, 0.25); s += farrow(bx + 60, byc - 40, bx + 60, byc + 120, o, 'W'); u += labK(bx + 300, byc + 40, 'পৃথিবীর টান', 'p', o, 46); }
   if (t >= S.A(2)) u += termK('ওজন', 'Weight', S.P(2, 0.45, 0.6), 1, 640, 330);
