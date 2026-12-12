@@ -77,7 +77,7 @@ function mass2D(cx, cy, r, name, k = 'm', o = 1) { if (o <= 0) return ''; const 
   return `<g opacity="${cl(o).toFixed(2)}"><circle cx="${F(cx)}" cy="${F(cy + r * 0.12)}" r="${F(r)}" fill="#000" opacity=".2"/><circle cx="${F(cx)}" cy="${F(cy)}" r="${F(r)}" fill="${c}" stroke="${SETK ? '#0f1b3d' : '#fff'}" stroke-width="5"/>` +
     `<circle cx="${F(cx - r * 0.3)}" cy="${F(cy - r * 0.3)}" r="${F(r * 0.25)}" fill="#fff" opacity=".35"/><text x="${F(cx)}" y="${F(cy + r * 0.28)}" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="${F(Math.max(40, r * 0.75))}" fill="#1a1a2e">${name}</text></g>`; }
 /* a force arrow on the 2D ground: from (x1,y1) to (x2,y2), the force colour */
-const farrow = (x1, y1, x2, y2, o = 1, k = 'F') => arrow2(x1, y1, x2, y2, o, GL(k));
+const farrow = (x1, y1, x2, y2, o = 1, k = 'F') => arrow2(x1, y1, x2, y2, o, SETK ? GL(k) : GCl(k));
 /* a speed meter: a vertical bar that fills to v of vmax, the value below */
 function meter(x, y, h, v, vmax, label, k = 'v', o = 1) {
   if (o <= 0) return { s: '', u: '' }; const f = Math.max(0, Math.min(1, v / vmax));

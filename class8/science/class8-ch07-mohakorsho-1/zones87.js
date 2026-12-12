@@ -174,6 +174,11 @@ buildV3 = function (k) {
       const beam = V.dpBeam = grp(0, 0.42, 0, V.daripalla); box(0.5, 0.012, 0.012, br, 0, 0, 0, beam);
       V.dpPans = [-0.25, 0.25].map(x => { const pg = grp(x, 0, 0, beam); [0, 2.1, 4.2].forEach(a => { const s = cyl(0.0012, 0.0012, 0.25, std('#555'), 0.05 * Math.cos(a) / 2, -0.125, 0.05 * Math.sin(a) / 2, pg, 4); s.rotation.z = 0; });
         const pan = new THREE.Mesh(new THREE.SphereGeometry(0.09, 24, 8, 0, Math.PI * 2, Math.PI * 0.62, Math.PI * 0.38), std('#b08d3c', { metalness: 0.7, roughness: 0.35, side: THREE.DoubleSide })); pan.position.y = -0.25 + 0.073; pg.add(pan); return pg; }); }
+    /* a lump of dough on the left pan (it can be pressed flat: same mass), a 250 g weight on the right pan; a milk tin on the counter */
+    V.dough = new THREE.Mesh(new THREE.SphereGeometry(0.045, 24, 16), std('#efe2c4', { roughness: 0.9 })); V.dough.position.y = -0.25 + 0.03 + 0.03; V.dpPans[0].add(V.dough);
+    V.dpW = cyl(0.022, 0.025, 0.035, std('#2f3337', { metalness: 0.5 }), 0, -0.25 + 0.035, 0, V.dpPans[1], 20);
+    { const tt = labelTex(0.3, 0.12, (c, w, h) => { c.fillStyle = '#1f6fb3'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = `bold ${Math.round(h * 0.32)}px "Hind Siliguri"`; c.textAlign = 'center'; c.fillText('গুঁড়া দুধ', w * 0.5, h * 0.45); c.fillStyle = '#ffd23f'; c.fillText('১ কেজি', w * 0.5, h * 0.85); });
+      V.tin = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.15, 32), [texM(tt, { metalness: 0.3, roughness: 0.4 }), std('#c9ccd1', { metalness: 0.8 }), std('#c9ccd1', { metalness: 0.8 })]); V.tin.position.set(0.35, 1.0 + 0.075, 0.85); V.tin.rotation.y = Math.PI; V.tin.castShadow = true; G.add(V.tin); }
     /* the spring balance on a hook bar over the counter, with the 1 kg rice packet */
     box(1.2, 0.03, 0.03, std('#6b6f74', { metalness: 0.6 }), 1.2, 2.2, 0.9, G);
     cyl(0.01, 0.01, 1.2, std('#6b6f74', { metalness: 0.6 }), 1.75, 1.6, 0.9, G, 8);
@@ -354,11 +359,11 @@ frameV3 = function (o) {
     if (t < 0) { V.stone.position.set(X - 0.2, 16.08, Z - 0.02); V.paper.position.set(X + 0.2, 16.07, Z - 0.02); V.paper.rotation.set(-Math.PI / 2, 0, 0); }
     else { V.stone.position.set(X - 0.2, DROP87.stone(t), Z + 0.15); const pp = DROP87.paper(t); V.paper.position.set(X + 0.2 + pp.x, pp.y, Z + 0.2); V.paper.rotation.set(-Math.PI / 2 + pp.rx, 0, pp.rz); } }
   /* shop: the rice packet on the balance (q.shop.load in kg, 0..1, the packet coming down onto the hook) */
-  if (q.shop) { const ld = q.shop.load === undefined ? 1 : q.shop.load; V.shopBal.set(ld); hang87(V.shopBal, V.shopPack); V.shopPack.rotation.y = 0.1 * Math.sin((q.shop.sw || 0)); V.shopL.intensity = 0.9;
-    if (V.dpBeam) V.dpBeam.rotation.z = q.shop.dp || 0; }
+  if (q.shop) { const ld = q.shop.load === undefined ? 1 : q.shop.load; V.shopBal.set(ld); hang87(V.shopBal, V.shopPack); V.shopPack.visible = q.shop.pack !== false; V.shopPack.rotation.y = 0.1 * Math.sin((q.shop.sw || 0)); V.shopL.intensity = 0.9;
+    if (V.dpBeam) V.dpBeam.rotation.z = q.shop.dp || 0; const fl = q.shop.flat || 0; V.dough.scale.set(1 + 0.8 * fl, 1 - 0.6 * fl, 1 + 0.8 * fl); V.dough.position.y = -0.25 + 0.03 + 0.03 * (1 - 0.6 * fl); }
   else V.shopL.intensity = 0;
   /* lift: q.lift = {y: car floor height (m), read: N on the balance} */
-  if (q.lift) { const y = q.lift.y || 0, r = q.lift.read === undefined ? 9.8 : q.lift.read; V.car.position.y = y; V.liftBal.set(r); hang87(V.liftBal, V.liftW, q.lift.float || 0);
+  if (q.lift) { const y = q.lift.y || 0, r = q.lift.read === undefined ? 9.8 : q.lift.read; V.car.position.y = y; V.liftBal.set(r); hang87(V.liftBal, V.liftW, q.lift.float || 0); V.liftW.rotation.y = q.lift.ry === undefined ? -2.85 : q.lift.ry;
     const top = 4 * 4.5, cy = y + 2.6; V.cable.visible = !q.lift.cut; V.cable.position.y = (cy + top) / 2; V.cable.scale.y = Math.max(0.01, top - cy); V.carL.intensity = 0.7; V.mallL.intensity = 0.8; }
   else { V.carL.intensity = 0; V.mallL.intensity = 0; }
   /* cabin: q.cab = {t} seconds, things drift slowly */
