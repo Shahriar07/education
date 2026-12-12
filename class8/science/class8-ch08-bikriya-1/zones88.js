@@ -230,7 +230,7 @@ buildV3 = function (k) {
     V.wirePath = [[-0.034, 0.017, 0], [-0.08, 0.01, -0.03], [-0.07, 0.006, -0.12], [-0.008, 0.012, -0.16], [0.008, 0.012, -0.16], [0.08, 0.006, -0.12], [0.09, 0.01, -0.03], [0.033, 0.017, 0]];
     /* -- the electrolysis tank (চিত্র ৮.৪): glass tank 0.22 × 0.12 × 0.14 m, salt water, two zinc rods on a bar, wires to a battery -- */
     V.ely = grp(-0.6, B, 0.0, G);
-    { const tk = box(0.22, 0.14, 0.12, glassM(), 0, 0.07, 0, V.ely, false); tk.renderOrder = 4; V.elyW = box(0.212, 0.1, 0.112, liqM('#d8ecf5'), 0, 0.052, 0, V.ely, false); V.elyW.renderOrder = 3;
+    { const tk = box(0.22, 0.14, 0.12, glassM(), 0, 0.07, 0, V.ely, false); tk.renderOrder = 4; V.elyW = box(0.212, 0.1, 0.112, std('#9fd0ea', { transparent: true, opacity: 0.28, roughness: 0.1, depthWrite: false }), 0, 0.052, 0, V.ely, false); V.elyW.renderOrder = 3;
       box(0.26, 0.012, 0.03, std('#8a6a48'), 0, 0.15, 0, V.ely); V.rodA = box(0.014, 0.15, 0.014, std('#8e9aa6', { metalness: 0.6, roughness: 0.4 }), -0.065, 0.08, 0, V.ely); V.rodC = box(0.014, 0.15, 0.014, std('#8e9aa6', { metalness: 0.6, roughness: 0.4 }), 0.065, 0.08, 0, V.ely);
       const bt = grp(0, 0.3, -0.02, V.ely); V.batt = bt; box(0.12, 0.05, 0.04, std('#2b2f36', { roughness: 0.5 }), 0, 0, 0, bt); const bl = label(0.12, 0.05, (c, w, h) => { c.fillStyle = '#2b2f36'; c.fillRect(0, 0, w, h); c.fillStyle = '#f2c230'; c.fillRect(0, h * 0.7, w, h * 0.3); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = `bold ${Math.round(h * 0.42)}px Arial`; c.fillText('+          −', w / 2, h * 0.52); }, 256);
       plane(0.12, 0.05, texM(bl), bt, 0, 0, 0.0205);

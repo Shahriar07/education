@@ -8,12 +8,12 @@ part('s03_p01', { scene: 3, label: '৩ক', first: true, title: "সালফ�
 ], function (t, S) {
   let s = '', u = '';
   const m = S.P(2, 0, 0.35), burn = S.P(2, 0.3, 0.55);
-  const lab = { show: ['st2', 'spoon', 'lamp'], lampOn: t >= S.A(1), lampPos: [0.82, -0.05], melt: m, sulfBurn: burn > 0 ? 0.6 + 0.4 * burn : 0 };
+  const lab = { show: ['st2', 'spoon', 'lamp'], lampOn: t >= S.A(1), lampPos: [0.85, -0.05], melt: m, sulfBurn: burn > 0 ? 0.6 + 0.4 * burn : 0 };
   const k = ease(S.P(1, 0, 0.6));
   const cam = W3.mix(CV88.lab([0.68, 1.25, 0.75], [0.68, 1.02, -0.05], 38), CV88.lab([0.8, 1.13, 0.42], [0.8, 1.03, -0.05], 32), k);
   const P = W3.frame({ cam, v88: { lab } });
   if (t < S.A(1)) u += card(`<div style="font-size:58px">কোনো কিছু পুড়তে কী লাগে?</div>`, S.P(0, 0.05, 0.2), 1, 760, 1100, 58);
-  if (t >= S.A(1) && t < S.A(2)) { const r = tag3(P, [Q88.LAB + 0.82, 1.05, -0.05], -320, -120, 'দহন চামচে সালফার', 'y', S.P(1, 0.3, 0.45), 44); s += r.s; u += r.u; }
+  if (t >= S.A(1) && t < S.A(2)) { const r = tag3(P, [Q88.LAB + 0.85, 1.0, -0.05], -360, -120, 'দহন চামচে সালফার', 'y', S.P(1, 0.3, 0.45), 44); s += r.s; u += r.u; }
   if (t >= S.A(2)) { const r = tag3(P, [Q88.LAB + 0.82, 1.08, -0.05], 300, -180, 'ঝাঁঝালো গন্ধ', 'v', S.P(2, 0.55, 0.7), 44); s += r.s; u += r.u;
     const r2 = tag3(P, [Q88.LAB + 0.82, 1.06, -0.05], -320, -140, 'নীল শিখা', 'b', S.P(2, 0.35, 0.5), 44); s += r2.s; u += r2.u; }
   if (t >= S.A(3)) { count88(['S', 'O2'], ['SO2']); u += fpanel(440, 800, 1040, 150, S.P(3, 0.3, 0.4)) + eq88(440, 1040, 822, [['S', 'b', S.P(3, 0.4, 0.5)], ['+', 0, S.P(3, 0.45, 0.55)], ['O2', 'b', S.P(3, 0.5, 0.6)], ['→h', 0, S.P(3, 0.6, 0.7)], ['SO2', 'g', S.P(3, 0.7, 0.8)]], 1, 76); }
