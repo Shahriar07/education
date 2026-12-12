@@ -9,14 +9,14 @@ part('s03_p02', { scene: 3, label: '৩খ', title: "জিব্বেরেল
 ], function (t, S) {
   const grow = t >= S.A(1) ? ease(S.P(1, 0.25, 1)) : 0, drop = t >= S.A(3) ? S.P(3, 0.05, 0.3) : 0, sprout = t >= S.A(3) ? ease(S.P(3, 0.3, 0.85)) : 0;
   let cam;
-  if (t < S.A(3)) { const ly = 0.83 + 0.12 * ease(cl((t - S.A(1)) / (S.A(3) - S.A(1)))); cam = CV85B.stu([0.08, ly + 0.03, 0.78], [0, ly, -0.05], 34); }
-  else cam = W3.mix(CV85B.stu([0.08, 0.98, 0.78], [0, 0.95, -0.05], 34), CV85B.stu([0.05, 0.98, 0.5], [0, 0.78, 0.2], 32), ease(S.P(3, 0, 0.3)));
+  if (t < S.A(3)) cam = W3.mix(CV85B.stu([0.08, 0.86, 0.7], [0, 0.84, -0.05], 36), CV85B.stu([0.08, 0.95, 1.0], [0, 0.9, -0.05], 38), ease(cl((t - S.A(1)) / (S.A(2) - S.A(1)))));
+  else cam = W3.mix(CV85B.stu([0.08, 0.95, 1.0], [0, 0.9, -0.05], 38), CV85B.stu([0.05, 0.98, 0.5], [0, 0.78, 0.2], 32), ease(S.P(3, 0, 0.3)));
   const P = W3.frame({ cam, v85b: { stu: { gib: { grow, drop, sprout } } } });
   let s = '', u = '';
   const st = V85B.gibStems; if (st && st[0].top !== undefined && t < S.A(3)) {
-    [['খাটো', 'w'], ['খাটো + জিব্বেরেলিন', 't'], ['সাধারণ', 'w']].forEach(([nm, k], i) => { const x = [-0.26, 0, 0.26][i], [lx, ly] = P(Q85B.STU + x, 0.76, 0.03); u += labK(lx, ly + 60, nm, k, i === 1 ? (t >= S.A(1) ? S.P(1, 0, 0.15) : 0) : S.P(0, 0.1, 0.25), 42); });
+    [['খাটো', 'w'], ['খাটো + জিব্বেরেলিন', 't'], ['সাধারণ', 'w']].forEach(([nm, k], i) => { const x = [-0.26, 0, 0.26][i], [lx, ly] = P(Q85B.STU + x, 0.76, 0.03); u += labK(lx, Math.min(ly + 60, 900), nm, k, i === 1 ? (t >= S.A(1) ? S.P(1, 0, 0.15) : 0) : S.P(0, 0.1, 0.25), 42); });
     /* node and internode labels on the dwarf stem */
-    const n0 = st[0].nodes[2], nn = new THREE.Vector3(); n0.getWorldPosition(nn); const [nx, ny] = P(nn.x, nn.y, nn.z);
+    const n0 = st[0].nodes[0], nn = new THREE.Vector3(); n0.getWorldPosition(nn); const [nx, ny] = P(nn.x, nn.y, nn.z);
     u += labK(nx - 230, ny, 'পর্ব', 'w', S.P(0, 0.5, 0.62) * (t < S.A(1) ? 1 : 0), 42); s += t < S.A(1) ? arrow2(nx - 150, ny, nx - 18, ny, S.P(0, 0.5, 0.62), '#55607a') : '';
     const m = st[0].segs[3], mm = new THREE.Vector3(); m.getWorldPosition(mm); const [ix, iy] = P(mm.x, mm.y, mm.z);
     u += labK(ix - 260, iy - 10, 'পর্বমধ্য', 'w', S.P(0, 0.75, 0.87) * (t < S.A(1) ? 1 : 0), 42); s += t < S.A(1) ? arrow2(ix - 150, iy - 10, ix - 18, iy - 4, S.P(0, 0.75, 0.87), '#55607a') : '';

@@ -269,17 +269,17 @@ buildV3 = function (k) {
     box(1.3, 0.04, 0.04, bam, 0, 1.78, -0.5, Tg); box(1.3, 0.04, 0.04, bam, 0, 1.78, 0.5, Tg); box(0.04, 0.04, 1.1, bam, -0.6, 1.8, 0, Tg); box(0.04, 0.04, 1.1, bam, 0.6, 1.8, 0, Tg);
     for (let i = -2; i <= 2; i++) box(0.006, 0.006, 1.0, mat('#c8b88a'), i * 0.24, 1.8, 0, Tg, false);
     const vp = rod(v(-0.6, 0.02, 0.52), v(0.05, 1, 0), 2.3, (s, d) => s < 0.72 ? v(0, 0, 0) : v(1.2, -0.6, -0.4).multiplyScalar(3), 50);
-    V.vinePts = vp; const vt = tube(Tg, stemM); setTaper(vt, vp.map((p, i) => p.clone().add(v(0.03 * Math.cos(i * 0.9), 0, 0.03 * Math.sin(i * 0.9)))), 0.004, 0.0025);
+    V.vinePts = vp; const vt = tube(Tg, stemM); setTaper(vt, vp.map((p, i) => p.clone().add(v(0.004 * Math.cos(i * 0.9), 0, 0.004 * Math.sin(i * 0.9)))), 0.004, 0.0025);
     V.beanLeaves = []; [0.2, 0.34, 0.48, 0.6, 0.7, 0.8, 0.9].forEach((s, i) => { const { p } = at(vp, s), sd = i % 2 ? 1 : -1, dir = v(sd * 0.7, 0.35, 0.6).normalize(), L = 0.08, pj = p.clone().addScaledVector(dir, L);
       const pt = tube(Tg, stemM); setTaper(pt, [p, p.clone().addScaledVector(dir, L * 0.5).add(v(0, 0.01, 0)), pj], 0.0018, 0.0015, 6, 5);
       [[0, 0], [1, 1.1], [-1, -1.1]].forEach(([k, a]) => { const b = blade(0.085, LMb, 236), d2 = dir.clone().applyAxisAngle(v(0, 1, 0), a * 0.9).add(v(0, -0.25, 0)).normalize(); aimBlade(b, pj, d2, v(0, 1, 0.3)); Tg.add(b); void k; });
       V.beanLeaves.push({ p, pj, dir, s }); });
     /* the leaf whose axil grows the flower: the fourth leaf (s 0.6) */
     { const L = V.beanLeaves[3]; V.axil = L.p.clone().add(v(0, 0.012, 0.012));
-      V.beanBud = budG(0.006, '#7aa040'); V.beanBud.position.copy(V.axil); Tg.add(V.beanBud);
-      V.beanFlBud = budG(0.008, '#b77ab8'); V.beanFlBud.position.copy(V.axil).add(v(0, 0.01, 0.01)); Tg.add(V.beanFlBud);
+      V.beanBud = budG(0.009, '#7aa040'); V.beanBud.position.copy(V.axil); Tg.add(V.beanBud);
+      V.beanFlBud = budG(0.012, '#b77ab8'); V.beanFlBud.position.copy(V.axil).add(v(0, 0.01, 0.01)); Tg.add(V.beanFlBud);
       /* a bean flower: the standard petal, two wings, a keel */
-      const F = V.beanFl = new THREE.Group(); F.position.copy(V.axil).add(v(0, 0.012, 0.02)); Tg.add(F);
+      const F = V.beanFl = new THREE.Group(); F.position.copy(V.axil).add(v(0, 0.02, 0.03)); Tg.add(F); F.userData.s = 2.2;
       const std = new THREE.Mesh(new THREE.CircleGeometry(0.016, 24), new THREE.MeshStandardMaterial({ color: '#c58ad0', side: THREE.DoubleSide, roughness: 0.6 })); std.position.set(0, 0.008, -0.004); std.rotation.x = -0.3; F.add(std);
       [-1, 1].forEach(sd => { const w = new THREE.Mesh(new THREE.SphereGeometry(0.008, 12, 8), mat('#9b5aa8')); w.scale.set(0.7, 1, 1.3); w.position.set(sd * 0.007, 0, 0.006); F.add(w); });
       const kl = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), mat('#efe3f2')); kl.scale.set(0.8, 0.8, 1.6); kl.position.set(0, -0.004, 0.01); F.add(kl);
@@ -303,7 +303,7 @@ buildV3 = function (k) {
       const roots = half ? [0, 1, 2, 3, 4, 5].map(() => tube(g, rootM)) : [];
       V.cut.push({ g, roots, half, zc, Hh, cp }); });
     /* a cut branch that heals: a thick stem in a pot, with the stub of a cut side branch; the cut face closes with callus */
-    { const g = new THREE.Group(); g.position.set(0.85, 0.52, 0.45); Ng.add(g); V.heal = g;
+    { const g = new THREE.Group(); g.position.set(0.66, 0.52, 0.1); Ng.add(g); V.heal = g;
       const pb = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.18, 32), new THREE.MeshStandardMaterial({ color: '#a85a33', roughness: 0.9 })); pb.position.y = 0.09; pb.castShadow = true; g.add(pb);
       const st = tube(g, mat('#6b5a2e', { roughness: 0.85 })); setTaper(st, [v(0, 0.17, 0), v(0, 0.4, 0), v(0.01, 0.62, 0)], 0.016, 0.012, 10, 10);
       const sb = new THREE.Group(); sb.position.set(0, 0.42, 0); sb.rotation.z = -0.9; g.add(sb);
@@ -364,7 +364,7 @@ function seedling85(stem, leaves, roots, base, L, h, b, br, rootL = 0, rootBase 
     roots.forEach((r, i) => { const a = i * 2 * Math.PI / roots.length + 0.4, sp = v(Math.cos(a) * 0.25, 0, Math.sin(a) * 0.25), Lr = rootL * (0.75 + 0.25 * ((i * 3) % 4) / 3);
       const rp = [rb.clone()], q = rb.clone();
       for (let k = 0; k < 24; k++) { const s = (k + 0.5) / 24, th = 0.9 * br * sstep(0.2, 1, s), d = v(sp.x + Math.sin(th) * -h.x, -Math.cos(th), sp.z + Math.sin(th) * -h.z).normalize(); q.addScaledVector(d, Lr / 24); rp.push(q.clone()); }
-      setTaper(r, rp, 0.0012, 0.0007, 24, 5); }); }
+      setTaper(r, rp, 0.0022, 0.0012, 24, 5); }); }
   return pts;
 }
 
@@ -414,7 +414,7 @@ frameV3 = function (o) {
     V.seed.visible = !!s.seed; if (s.seed) { const y = V.cork.position.y;
       seedling85(V.sdStem, V.sdLeaves, V.sdRoots, v(0, 0.23 + y, 0), 0.11 + 0.02 * cl(s.days || 0), v(-1, 0, 0), cl(s.bend || 0), cl(s.bend || 0), 0.125, v(0, 0.2 + y, 0)); } }
   /* DRK: the seedling bends towards the gap */
-  if (q.drk) { const s = q.drk, base = v(-0.45, V.drkPot.userData.soilY, -0.25), h = v(-0.85, 0, 0.53).normalize();
+  if (q.drk) { const s = q.drk, base = v(-0.45, V.drkPot.userData.soilY, -0.25), h = v(-0.98, 0, 0.2).normalize();
     seedling85(V.drStem, V.drLeaves, null, base, 0.18 + 0.03 * cl(s.bend || 0), h, cl(s.bend || 0), 0); }
   /* the village branch: leaves and the mango fall (q.branch = {fall: seconds since letting go, ripe: true|false, drop: true}) */
   if (q.branch) { const s = q.branch, tf = s.fall || 0;
@@ -427,7 +427,7 @@ frameV3 = function (o) {
     const m = s.ripe ? V.mgRipe : V.mgGreen, tm = s.ripe && s.drop ? Math.max(0, tf - 0.8) : 0, yFloor = 0.05;
     m.position.set(V.mg0.x, Math.max(yFloor, V.mg0.y - 0.5 * 9.8 * tm * tm), V.mg0.z); m.rotation.set(0, 0, tm > 0 && m.position.y <= yFloor + 1e-3 ? Math.PI / 2 : 0); }
   /* the trellis: the axil bud becomes a flower bud, then a flower (q.trel.f 0..1) */
-  if (q.trel) { const f = cl(q.trel.f || 0); V.beanBud.visible = f < 0.33; V.beanFlBud.visible = f >= 0.33 && f < 0.66; V.beanFlBud.scale.set(1 + (f - 0.33) * 2, 1.6 * (1 + (f - 0.33) * 2), 1 + (f - 0.33) * 2); V.beanFl.visible = f >= 0.66; V.beanFl.scale.setScalar(0.4 + 0.6 * cl((f - 0.66) / 0.3)); }
+  if (q.trel) { const f = cl(q.trel.f || 0); V.beanBud.visible = f < 0.33; V.beanFlBud.visible = f >= 0.33 && f < 0.66; V.beanFlBud.scale.set(1 + (f - 0.33) * 2, 1.6 * (1 + (f - 0.33) * 2), 1 + (f - 0.33) * 2); V.beanFl.visible = f >= 0.66; V.beanFl.scale.setScalar(2.2 * (0.4 + 0.6 * cl((f - 0.66) / 0.3))); }
   /* the nursery: roots grow from the cutting's base in the cut pot; the cut face of the branch closes */
   if (q.nur) { const s = q.nur, gr = cl(s.roots || 0);
     V.cut.forEach(c => { c.roots.forEach((r, i) => { r.visible = gr > 0.02; if (!r.visible) return; const a = -1.2 + i * 0.48, L = 0.06 * gr * (0.7 + 0.3 * ((i * 5) % 3) / 2), p0 = v(0, 0.035 + 0.006 * (i % 3), c.zc + 0.004);

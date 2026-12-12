@@ -9,7 +9,7 @@ part('s03_p01', { scene: 3, label: '৩ক', first: true, title: "অক্স�
   const bend = t >= S.A(2) ? ease(S.P(2, 0.25, 0.95)) : 0, aux = t >= S.A(3) ? S.P(3, 0.25, 0.45) : 0, days = t >= S.A(2) ? Math.min(4, 1 + Math.floor(4 * S.P(2, 0.25, 0.95))) : 0;
   const far = CV85B.dbx([0.35, 1.35, 1.45], [0.05, 1.0, -0.05], 40), near = CV85B.dbx([0.4, 1.05, 0.42], [0.2, 0.93, -0.05], 34);
   const cam = t < S.A(2) ? W3.mix(CV85B.dbx([0.6, 1.5, 2.0], [0, 1.0, 0], 42), far, ease(S.P(0, 0, 1))) : W3.mix(far, near, ease(S.P(2, 0.05, 0.3)));
-  const from = V85B.lampHead.toArray(), to = [Q85B.DBX + 0.25, 0.93, -0.05];
+  const from = [Q85B.DBX - 0.53, 1.115, -0.05], to = [Q85B.DBX + 0.25, 0.93, -0.05];
   const P = W3.frame({ cam, v85b: { dbx: { bend, aux }, light: { from, to, R: 1.5 }, sunK: 1.5, skyK: 0.22 } });
   let s = '', u = '';
   /* rays: from the lamp through the hole, parallel (the lamp is the light source, the sun light points the same way) */
