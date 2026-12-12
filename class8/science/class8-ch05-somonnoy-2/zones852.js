@@ -3,10 +3,11 @@
    N1 (x 16000) a narrow lane (গলি) between city houses: street cricket; a taped tennis ball flies on a parabola to your eyes.
    N2 (x 16100) a bedroom in a city flat at night: bed with a কাঁথা, a wall clock, a window onto the night.
    N3 (x 16200) a village canal with a bamboo সাঁকো (no trees or plants, rule 04).
-   CNS a school model on the lab bench of class 7 (M2, zones71): a skull whose cap lifts off, a brain model inside it (cerebrum in
-       two halves, midbrain, cerebellum, pons, medulla) and the spinal cord running down a backbone of vertebrae, with a pair of nerves
-       at each vertebra (চিত্র ৫.৪ and ৫.৫ by their parts, rule 04, decision of 2026-12-12). Its face looks to −x, so a camera at +z
-       sees it from the side, as the book's figure does.
+   CNS (x 16300) a glowing nervous-system model in a dark studio, as in a medical photograph (my notes of 2026-12-12): a pink folded
+       brain (cerebrum in two halves, midbrain, cerebellum, pons, medulla) with no skull, the glowing spinal cord inside a see-through
+       backbone, a pair of nerves at each vertebra, and one arm's nerve out to the fingers of a see-through hand; a light pulse runs
+       along the routes hand-brain, brain-hand, hand-cord, cord-hand (চিত্র ৫.৪ and ৫.৫ by their parts, rule 04). The brain's front
+       looks to −x, so a camera at +z sees it from the side, as the book's figure does.
    PH a phone with an exam result on the study table of chapter 6 (Q8.DT); LT a letter on the village-room table (Q8.VR);
    KH a khata on the study table whose page shows a brain drawing growing (নিজে করো of video 2).
    Model colours: bone cream, brain pink-grey; a part being named takes its quantity's light colour (C852). */
@@ -14,7 +15,7 @@ const Q852 = {
   LN: { X: 16000, W: 3.4, BALL_R: 0.034 },
   BR: { X: 16100, W: 3.8, D: 3.2, H: 2.8 },
   CN: { X: 16200, WY: -0.6, HALF: 3.4 },
-  CNS: { X: M2.X + 0.62, Z: M2.TZ - 0.04, BASE: M2.TY }
+  CNS: { X: 16300, Z: 0, BASE: 0.75 }
 };
 /* the colours of the parts of the nervous system, the same in both videos (plan): light shades over a 3D picture */
 const C852 = { sens: '#7FD1FF', mot: '#FF8FD0', syn: '#FFC83D', cer: '#7CE38B', mid: '#FF6B5E', cbl: '#B9A8FF', pons: '#9C8BF0', med: '#D4C9FF', cord: '#FFE08A' };
@@ -38,101 +39,149 @@ buildV3 = function (k) {
   let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const txt = (w, h, f) => canvasTex(w, h, f);
 
-  /* ================= CNS: skull, brain, spinal cord and backbone ================= */
+  /* ================= CNS: a glowing nervous-system model in a dark studio (my notes of 2026-12-12: no skull, a realistic pink brain
+     as in a photograph, the nerves glowing as in a medical picture; rule 04: no body outline, the system by its parts: brain, spinal
+     cord in a see-through backbone, nerve pairs, and one arm's nerves out to a see-through hand) ================= */
   {
+    /* the studio: a dark navy floor and a curved backdrop that glows a little in the middle (unlit, like a photo background) */
+    { const S = new THREE.Group(); S.position.set(Q852.CNS.X, 0, Q852.CNS.Z); scene.add(S); V.studio = S;
+      const bgT = txt(1024, 512, (g, w, h) => { const r = g.createRadialGradient(w * 0.5, h * 0.42, 20, w * 0.5, h * 0.5, w * 0.62); r.addColorStop(0, '#24345e'); r.addColorStop(0.55, '#0f1a36'); r.addColorStop(1, '#070c1c'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+      const bd = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 7, 64, 1, true), new THREE.MeshBasicMaterial({ map: bgT, side: THREE.BackSide }));
+      bd.position.set(0, 3.0, 0); S.add(bd);
+      { const top = new THREE.Mesh(new THREE.CircleGeometry(3.2, 48), new THREE.MeshBasicMaterial({ color: '#070c1c', side: THREE.DoubleSide })); top.rotation.x = Math.PI / 2; top.position.y = 6.4; S.add(top); }
+      const fl = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshStandardMaterial({ color: '#0b1226', roughness: 0.6, metalness: 0.2 })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.001; fl.receiveShadow = true; S.add(fl);
+      /* a low black plinth the model stands on */
+      const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, Q852.CNS.BASE, 48), new THREE.MeshStandardMaterial({ color: '#141a2a', roughness: 0.35, metalness: 0.4 })); pl.position.y = Q852.CNS.BASE / 2; pl.castShadow = pl.receiveShadow = true; S.add(pl);
+      /* studio lights: a soft key from the front left and a cool rim from behind, so the brain reads in the dark */
+      V.keyL = new THREE.PointLight('#fff1e6', 1.4, 4, 1.6); V.keyL.position.set(-0.9, Q852.CNS.BASE + 1.2, 1.2); S.add(V.keyL);
+      V.rimL = new THREE.PointLight('#8fb8ff', 1.0, 4, 1.6); V.rimL.position.set(0.6, Q852.CNS.BASE + 1.0, -1.1); S.add(V.rimL); }
+
     const G = V.cns = new THREE.Group(); G.position.set(Q852.CNS.X, Q852.CNS.BASE + 0.80, Q852.CNS.Z); G.rotation.y = -Math.PI / 2; scene.add(G);
-    const bone = mat('#eadfc6', { roughness: 0.75, side: THREE.DoubleSide }), boneD = mat('#cbbd9e', { roughness: 0.8 }), dark = mat('#3b2f26', { roughness: 1 });
-    /* a part of the brain: material that can take a highlight colour */
-    const brainMat = (c, vc = true) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.62, vertexColors: vc, transparent: true, opacity: 1 }); m.userData.base = new THREE.Color(c); return m; };
-    /* an ellipsoid with grooves (sulci) where a sum of waves crosses zero; dark in the grooves (vertex colours) */
-    function folded(rx, ry, rz, depth, freq, seed, flatSide = 0, seg = 96) {
+    /* a part of the brain: wet pink tissue as in a photograph; a part being named is tinted towards its colour */
+    const brainMat = (c, vc = true) => { const m = new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.5, vertexColors: vc, transparent: true, opacity: 1 }); m.userData.base = new THREE.Color(c); return m; };
+    /* an ellipsoid with winding grooves (sulci) where a sum of waves crosses zero; deep red-brown in the grooves */
+    function folded(rx, ry, rz, depth, freq, seed, flatSide = 0, seg = 220, nw = 3) {
       const geo = new THREE.SphereGeometry(1, seg, Math.round(seg * 0.66)), p = geo.attributes.position, col = [];
-      const a = [], s0 = seed; let q = s0; const r2 = () => (q = (q * 16807) % 2147483647) / 2147483647;
-      for (let i = 0; i < 5; i++) { const t = r2() * 6.28, u = r2() * 2 - 1, w = Math.sqrt(1 - u * u); a.push([w * Math.cos(t), u, w * Math.sin(t), freq * (0.7 + 0.6 * r2()), r2() * 6.28]); }
+      const a = []; let q = seed; const r2 = () => (q = (q * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < nw; i++) { const t = r2() * 6.28, u = r2() * 2 - 1, w = Math.sqrt(1 - u * u); a.push([w * Math.cos(t), u, w * Math.sin(t), freq * (0.7 + 0.6 * r2()), r2() * 6.28]); }
       for (let i = 0; i < p.count; i++) {
         let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-        let f = 0; a.forEach(([ax, ay, az, k, ph]) => { f += Math.sin(k * (ax * x + ay * y + az * z) + ph + 0.6 * Math.sin(2.3 * k * (az * x - ax * z))); });
-        const g = Math.exp(-(f * f) / 0.18);                  /* 1 in a groove, 0 on a fold */
-        const d = 1 - depth * g;
-        if (flatSide && x * flatSide < 0) x *= 0.32;             /* the flat inner face of a hemisphere */
-        if (y < -0.35) y = -0.35 + (y + 0.35) * 0.62;             /* a flatter base */
+        /* domain warp: bend the coordinates by a slow field so the zero lines wind like real sulci */
+        const wx = x + 0.22 * Math.sin(5.1 * y + 3.3 * z + seed), wy = y + 0.22 * Math.sin(4.7 * z + 2.9 * x + seed * 0.7), wz = z + 0.22 * Math.sin(5.3 * x + 3.1 * y + seed * 1.3);
+        let f = 0; a.forEach(([ax, ay, az, k, ph]) => { f += Math.sin(k * (ax * wx + ay * wy + az * wz) + ph); });
+        const g = Math.exp(-(f * f) / 0.07);                    /* 1 in a groove, 0 on a fold: thin dark grooves */
+        const bulge = 1 + 0.02 * Math.min(1, Math.abs(f) * 0.9);  /* each fold rounded between its grooves */
+        const d = (1 - depth * g) * bulge;
+        if (flatSide && x * flatSide < 0) x *= 0.32;              /* the flat inner face of a hemisphere */
+        if (y < -0.45) y = -0.45 + (y + 0.45) * 0.7;              /* a flatter base */
         p.setXYZ(i, x * rx * d, y * ry * d, z * rz * d);
-        const c = 1 - 0.42 * g; col.push(c, c * 0.97, c * 0.97);
+        col.push(1 - 0.45 * g, 1 - 0.7 * g, 1 - 0.68 * g);
       }
       geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals(); return geo;
     }
     /* brain (model-local: +z front, +y up, x to the side) */
     const B = V.brain = new THREE.Group(); G.add(B);
     V.parts = {};
-    const cerM = brainMat('#e8b4a8'); V.parts.cer = [cerM];
-    [-1, 1].forEach((s, i) => { const h = new THREE.Mesh(folded(0.0345, 0.054, 0.084, 0.055, 9, 11 + i * 7, -s), cerM); h.position.set(s * 0.0355, 0.046, 0.004); h.castShadow = h.receiveShadow = true; B.add(h); });
-    const cblM = brainMat('#d9a597'); V.parts.cbl = [cblM];
-    { const geo = new THREE.SphereGeometry(1, 72, 48), p = geo.attributes.position, col = [];
-      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = Math.sin(y * 38 + z * 6), g = Math.exp(-(f * f) / 0.08), d = 1 - 0.07 * g;
-        p.setXYZ(i, x * 0.049 * d, y * 0.025 * d, z * 0.031 * d); const c = 1 - 0.38 * g; col.push(c, c, c); }
+    const cerM = brainMat('#f2aea4'); V.parts.cer = [cerM];
+    [-1, 1].forEach((s, i) => { const h = new THREE.Mesh(folded(0.0345, 0.054, 0.084, 0.05, 13, 11 + i * 7, -s), cerM); h.position.set(s * 0.0355, 0.04, 0.004); h.castShadow = h.receiveShadow = true; B.add(h); });
+    const cblM = brainMat('#e9a198'); V.parts.cbl = [cblM];
+    { const geo = new THREE.SphereGeometry(1, 96, 64), p = geo.attributes.position, col = [];
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = Math.sin(y * 46 + z * 6), g = Math.exp(-(f * f) / 0.08), d = 1 - 0.08 * g;
+        p.setXYZ(i, x * 0.049 * d, y * 0.025 * d, z * 0.031 * d); col.push(1 - 0.35 * g, 1 - 0.58 * g, 1 - 0.56 * g); }
       geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
       const m = new THREE.Mesh(geo, cblM); m.position.set(0, 0.006, -0.048); m.rotation.x = -0.25; m.scale.set(0.88, 0.85, 0.84); m.castShadow = true; B.add(m); }
-    const midM = brainMat('#d39a8e', false); V.parts.mid = [midM];
+    const midM = brainMat('#e8a198', false); V.parts.mid = [midM];
     { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0135, 0.026, 24), midM); m.position.set(0, 0.011, -0.006); m.rotation.x = 0.35; B.add(m); }
-    const ponsM = brainMat('#dba79a', false); V.parts.pons = [ponsM];
-    { const m = sph(0.0165, ponsM, B, 0, -0.011, -0.004, 32); m.scale.set(1.05, 0.95, 0.9); }
-    const medM = brainMat('#d6a092', false); V.parts.med = [medM];
-    { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0115, 0.0085, 0.036, 24), medM); m.position.set(0, -0.039, -0.016); m.rotation.x = 0.28; B.add(m); }
+    const ponsM = brainMat('#eda69c', false); V.parts.pons = [ponsM];
+    { const m = sph(0.0165, ponsM, B, 0, -0.012, -0.008, 32); m.scale.set(1.0, 1.05, 1.15); }
+    const medM = brainMat('#eaa298', false); V.parts.med = [medM];
+    { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0068, 0.04, 32), medM); m.position.set(0, -0.042, -0.018); m.rotation.x = 0.32; B.add(m);
+      const c = sph(0.0068, medM, B, 0, -0.0605, -0.0245, 20); void c; }
     /* meninges: a thin see-through skin over the brain */
+    V.cerShine = 0;
     V.menM = new THREE.MeshStandardMaterial({ color: '#f1d2c4', roughness: 0.4, transparent: true, opacity: 0, depthWrite: false });
     { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), V.menM); m.scale.set(0.074, 0.058, 0.093); m.position.set(0, 0.044, 0.002); B.add(m); V.men = m; }
-    /* skull: the cranium cut level at y = 0.072, the cap above it lifts off; the face below the front */
-    const CR = [0.077, 0.071, 0.101], CY = 0.046, TH = Math.acos((0.072 - CY) / CR[1]);
-    const shell = (t0, t1) => { const g = new THREE.SphereGeometry(1, 64, 40, 0, Math.PI * 2, t0, t1 - t0); g.scale(CR[0], CR[1], CR[2]); return g; };
-    const low = new THREE.Mesh(shell(TH, Math.PI - 0.42), bone); low.position.y = CY; low.castShadow = true; G.add(low); V.skullLow = low;
-    const cap = V.cap = new THREE.Group(); G.add(cap);
-    { const m = new THREE.Mesh(shell(0, TH), bone); m.position.y = CY; m.castShadow = true; cap.add(m);
-      /* the cut rim: a flat ring 4 mm thick */
-      const rr = Math.sin(TH), ring = new THREE.Mesh(new THREE.RingGeometry(0.93, 1.0, 64), boneD); ring.rotation.x = Math.PI / 2; ring.scale.set(CR[0] * rr, CR[2] * rr, 1); ring.position.y = 0.072; cap.add(ring); }
-    { const rr = Math.sin(TH), ring = new THREE.Mesh(new THREE.RingGeometry(0.93, 1.0, 64), boneD); ring.rotation.x = -Math.PI / 2; ring.scale.set(CR[0] * rr, CR[2] * rr, 1); ring.position.y = 0.0721; G.add(ring); V.rimLow = ring; }
-    /* face: upper jaw, cheek bones, eye sockets, nose opening, teeth, lower jaw */
-    const face = new THREE.Group(); G.add(face); V.face = face;
-    { const m = sph(1, bone, face, 0, -0.028, 0.068, 40); m.scale.set(0.047, 0.04, 0.036); }
-    { const m = sph(1, bone, face, 0, 0.012, 0.083, 40); m.scale.set(0.058, 0.03, 0.022); }   /* brow */
-    [-1, 1].forEach(s => { const o = sph(1, dark, face, s * 0.024, -0.002, 0.094, 24); o.scale.set(0.0175, 0.016, 0.008);
-      tubeOf([v(s * 0.042, -0.018, 0.07), v(s * 0.06, -0.016, 0.04), v(s * 0.068, -0.012, 0.005)], 0.0055, bone, face, 12, 8);   /* cheek arch */
-      tubeOf([v(s * 0.008, -0.088, 0.083), v(s * 0.03, -0.085, 0.066), v(s * 0.048, -0.074, 0.03), v(s * 0.052, -0.066, 0.002), v(s * 0.054, -0.03, -0.004)], 0.0065, bone, face, 20, 8); });   /* lower jaw */
-    { const m = sph(1, bone, face, 0, -0.09, 0.083, 24); m.scale.set(0.016, 0.012, 0.01); }   /* chin */
-    { const n = sph(1, dark, face, 0, -0.03, 0.1, 18); n.scale.set(0.011, 0.016, 0.006); }      /* nose opening */
-    for (let i = -7; i <= 7; i++) { if (!i) continue; const a = i * 0.13, R = 0.04; [-0.058, -0.066].forEach((y, j) => { const t = new THREE.Mesh(new THREE.BoxGeometry(0.0055, 0.008, 0.006), mat('#f4ecd8', { roughness: 0.4 }));
-      t.position.set(R * Math.sin(a), y, 0.05 + R * Math.cos(a) * 0.95 - (j ? 0.002 : 0)); t.rotation.y = a; face.add(t); }); }
-    /* the backbone: vertebrae along a gentle S, discs between them; the spinal cord through their canals; nerve pairs */
-    const N = 22, ys = [], zs = []; let y = -0.07;
+
+    /* the backbone as see-through blue bone (as an X-ray picture shows it), so the glowing cord inside is seen */
+    const ghost = new THREE.MeshPhysicalMaterial({ color: '#a9c8ee', roughness: 0.3, transparent: true, opacity: 0.26, depthWrite: false, emissive: '#1e3a6e', emissiveIntensity: 0.35, side: THREE.DoubleSide });
+    const N = 22; let y = -0.07;
     const curve = yy => -0.024 + 0.02 * Math.sin((yy + 0.07) / 0.62 * Math.PI * 1.6);
-    const cordPts = [v(0, -0.056, -0.02)];
+    const cordPts = [v(0, -0.06, -0.0245), v(0, -0.068, -0.03)];
     V.verts = []; V.nerves = [];
-    const nerveM = new THREE.MeshStandardMaterial({ color: '#f3d97a', roughness: 0.5, emissive: '#000' });
-    V.cordM = new THREE.MeshStandardMaterial({ color: '#f1e3b8', roughness: 0.45, emissive: '#000' }); V.nerveM = nerveM;
+    const nerveM = V.nerveM = new THREE.MeshStandardMaterial({ color: '#ffbf5a', roughness: 0.5, emissive: '#ff9a2e', emissiveIntensity: 0.55 });
+    V.cordM = new THREE.MeshStandardMaterial({ color: '#ffd27a', roughness: 0.45, emissive: '#ffa53a', emissiveIntensity: 0.6 });
     for (let i = 0; i < N; i++) {
       const f = i / (N - 1), r = 0.011 + 0.016 * f * f + 0.004 * f, h = 0.011 + 0.012 * f, gap = 0.004 + 0.002 * f;
       const z = curve(y - h / 2), vg = new THREE.Group(); vg.position.set(0, y - h / 2, z); G.add(vg); V.verts.push(vg);
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.04, h, 24), bone); body.castShadow = true; vg.add(body);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.04, h, 24), ghost); body.renderOrder = 4; vg.add(body);
       const cz = -(r + 0.0085);   /* the canal centre behind the body */
-      const arch = new THREE.Mesh(new THREE.TorusGeometry(0.0085, 0.0032 + 0.0015 * f, 8, 20, Math.PI), bone); arch.rotation.set(Math.PI / 2, 0, Math.PI); arch.position.set(0, 0, cz); vg.add(arch);
-      [-1, 1].forEach(s => { const pd = new THREE.Mesh(new THREE.BoxGeometry(0.0045, h * 0.7, 0.012), bone); pd.position.set(s * 0.0088, 0, cz + 0.003); vg.add(pd);
-        const tp = new THREE.Mesh(new THREE.BoxGeometry(0.018 + 0.008 * f, 0.005, 0.006), bone); tp.position.set(s * (0.018 + 0.004 * f), 0, cz); tp.rotation.z = s * 0.15; vg.add(tp); });
-      const sp = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.007, 0.022 + 0.008 * f), bone); sp.position.set(0, -0.004, cz - 0.017); sp.rotation.x = 0.55; vg.add(sp);
-      if (i < N - 1) { const dk = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.98, r * 0.98, gap, 20), mat('#c9dbe2', { roughness: 0.5 })); dk.position.set(0, -h / 2 - gap / 2, 0); vg.add(dk); }
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(0.0085, 0.0032 + 0.0015 * f, 8, 20, Math.PI), ghost); arch.rotation.set(Math.PI / 2, 0, Math.PI); arch.position.set(0, 0, cz); arch.renderOrder = 4; vg.add(arch);
+      [-1, 1].forEach(s => { const tp = new THREE.Mesh(new THREE.BoxGeometry(0.018 + 0.008 * f, 0.005, 0.006), ghost); tp.position.set(s * (0.018 + 0.004 * f), 0, cz); tp.rotation.z = s * 0.15; tp.renderOrder = 4; vg.add(tp); });
+      const sp = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.007, 0.022 + 0.008 * f), ghost); sp.position.set(0, -0.004, cz - 0.017); sp.rotation.x = 0.55; sp.renderOrder = 4; vg.add(sp);
       cordPts.push(v(0, y - h / 2, z + cz));
-      /* a pair of spinal nerves leaving just below each vertebra, sideways and a little down */
-      const ny = y - h - gap / 2, nz = curve(ny) - (r + 0.0085);
-      [-1, 1].forEach(s => { const t = tubeOf([v(0, ny, nz), v(s * 0.02, ny - 0.002, nz + 0.003), v(s * 0.04, ny - 0.008, nz + 0.006), v(s * 0.055, ny - 0.016, nz + 0.01)], 0.0018, nerveM, G, 10, 6); V.nerves.push(t); });
+      /* a pair of spinal nerves leaving just below each vertebra, out to the side and down, each splitting once */
+      const ny = y - h - gap / 2, nz = curve(ny) - (r + 0.0085), L = 0.07 + 0.05 * f;
+      [-1, 1].forEach(s => { if (s > 0 && i === 4) return;   /* the arm's nerve leaves here (below) */
+        const p1 = v(s * L * 0.55, ny - 0.012, nz + 0.012);
+        V.nerves.push(tubeOf([v(0, ny, nz), v(s * 0.02, ny - 0.002, nz + 0.003), p1], 0.0016, nerveM, G, 10, 6));
+        V.nerves.push(tubeOf([p1, v(s * L * 0.8, ny - 0.03, nz + 0.03), v(s * L, ny - 0.05, nz + 0.04)], 0.0011, nerveM, G, 10, 5));
+        V.nerves.push(tubeOf([p1, v(s * L * 0.85, ny - 0.02, nz - 0.01), v(s * L * 1.05, ny - 0.03, nz - 0.03)], 0.0011, nerveM, G, 10, 5)); });
+      if (i === 4) V.entry = v(0, ny, nz);
       y -= h + gap;
     }
     V.cordEnd = y;
     V.cord = tubeOf(cordPts, 0.0058, V.cordM, G, 120, 12);
-    /* the stand: an oval wooden base and a steel rod behind the column */
-    const baseY = y - 0.03;
-    { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 0.025, 40), mat('#6e4527', { roughness: 0.55 })); b.scale.set(1, 1, 0.75); b.position.set(0, baseY, -0.03); b.castShadow = b.receiveShadow = true; G.add(b);
-      const rod = cyl(0.004, 0.004, -baseY - 0.04, mat('#b8bec4', { metalness: 0.8, roughness: 0.3 }), 0, baseY / 2 - 0.02, -0.085, G, 12); void rod; }
-    V.cnsBaseY = baseY - 0.0125;
-    /* the model stands on the bench: shift the group so its base sits on the bench top */
+    V.cordPts = cordPts;
+
+    /* one arm (the side towards the side camera, +x) hanging and bent a little forward: its nerve from the cord to the fingers,
+       inside a see-through blue forearm and hand (an X-ray picture, not a person: the arm ends above the elbow, rule 05) */
+    { const e = V.entry, sh = v(0.15, e.y - 0.02, e.z + 0.03), el = v(0.17, sh.y - 0.27, sh.z + 0.04), wr = v(0.15, el.y + 0.02, el.z + 0.25);
+      const hd = wr.clone().sub(el).normalize();                       /* the hand goes on along the forearm */
+      const pc = wr.clone().add(hd.clone().multiplyScalar(0.05));      /* the middle of the palm */
+      V.armPts = [v(0, e.y, e.z), v(0.05, e.y - 0.006, e.z + 0.01), sh, el, wr, pc];
+      V.nerves.push(tubeOf(V.armPts, 0.0024, nerveM, G, 80, 8));
+      /* side branches along the arm */
+      [[sh, el, 0.35, 1], [sh, el, 0.7, -1], [el, wr, 0.4, 1], [el, wr, 0.75, -1]].forEach(([a, b, k, s]) => { const p = a.clone().lerp(b, k);
+        V.nerves.push(tubeOf([p, p.clone().add(v(0.015 * s, -0.02, 0.025 * s)), p.clone().add(v(0.02 * s, -0.05, 0.03 * s))], 0.0011, nerveM, G, 8, 5)); });
+      /* the hand: palm facing the body (−x), fingers on along the forearm; a nerve branch into each finger */
+      const side = v(1, 0, 0), up = hd.clone(), across = side.clone().cross(up).normalize();   /* across: thumb side to little finger */
+      const tips = []; V.fingerTips = tips;
+      [-1.5, -0.5, 0.5, 1.5].forEach((j, i) => { const L = [0.075, 0.085, 0.08, 0.065][i], base = pc.clone().add(up.clone().multiplyScalar(0.045)).add(across.clone().multiplyScalar(0.019 * j));
+        tips.push(base.clone().add(up.clone().multiplyScalar(L - 0.008)).add(across.clone().multiplyScalar(0.004 * j))); });
+      const thumbTip = pc.clone().add(across.clone().multiplyScalar(-0.055)).add(up.clone().multiplyScalar(0.035)).add(side.clone().multiplyScalar(-0.012)); tips.unshift(thumbTip);
+      tips.forEach((tp, i) => V.nerves.push(tubeOf([pc, pc.clone().lerp(tp, 0.5).add(side.clone().multiplyScalar(-0.002)), tp], 0.0012, nerveM, G, 12, 6)));
+      V.indexTip = tips[1];
+      /* see-through skin over the arm and hand */
+      const skinG = new THREE.MeshPhysicalMaterial({ color: '#8fb6ea', roughness: 0.35, transparent: true, opacity: 0.2, depthWrite: false, emissive: '#16305c', emissiveIntensity: 0.4 });
+      const limb = (a, b, r0, r1) => { const d = b.clone().sub(a), m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, d.length(), 24, 1, true), skinG);
+        m.position.copy(a.clone().add(b).multiplyScalar(0.5)); m.quaternion.setFromUnitVectors(v(0, 1, 0), d.normalize()); m.renderOrder = 5; G.add(m);
+        const j = new THREE.Mesh(new THREE.SphereGeometry(r1, 20, 14), skinG); j.position.copy(b); j.renderOrder = 5; G.add(j); return m; };
+      /* the upper arm fades out towards the shoulder (an arm part, not a body) */
+      limb(sh.clone().lerp(el, 0.45), el, 0.036, 0.033); limb(el, wr, 0.033, 0.024);
+      { const palm = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), skinG); palm.scale.set(0.014, 0.048, 0.042); palm.position.copy(pc.clone().add(up.clone().multiplyScalar(0.005)));
+        palm.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(side, up, across)); palm.renderOrder = 5; G.add(palm); }
+      tips.forEach((tp, i) => { const b0 = i === 0 ? pc.clone().add(across.clone().multiplyScalar(-0.03)) : pc.clone().add(up.clone().multiplyScalar(0.04)).add(across.clone().multiplyScalar(0.019 * (i - 2.5)));
+        const d = tp.clone().sub(b0), r = i === 0 ? 0.0095 : 0.0082, m = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.005, d.length() - r), 6, 14), skinG);
+        m.position.copy(b0.clone().add(tp).multiplyScalar(0.5)); m.quaternion.setFromUnitVectors(v(0, 1, 0), d.normalize()); m.renderOrder = 5; G.add(m); });
+    }
+
+    /* the pulse: a bright bead with a short fading trail, and a small light that moves with it */
+    V.pulse = []; for (let i = 0; i < 2; i++) { const pg = new THREE.Group(); G.add(pg); const beads = [];
+      for (let j = 0; j < 7; j++) { const m = new THREE.Mesh(new THREE.SphereGeometry(j ? 0.0045 * (1 - j / 9) : 0.0075, 16, 12), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 1, depthTest: false })); m.renderOrder = 9; pg.add(m); beads.push(m); }
+      const halo = new THREE.Mesh(new THREE.SphereGeometry(0.016, 16, 12), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.35, depthTest: false, blending: THREE.AdditiveBlending })); halo.renderOrder = 9; pg.add(halo);
+      const pl = new THREE.PointLight('#ffffff', 0, 0.25, 2); pg.add(pl); V.pulse.push({ g: pg, beads, halo, pl }); pg.visible = false; }
+    /* the routes: polylines in model-local metres */
+    { const up = V.cordPts.slice(0, 7).reverse();                      /* from the arm's entry up the cord to the brain stem */
+      const brain = [v(0, -0.04, -0.016), v(0, 0.0, -0.006), v(0, 0.04, 0.004)];
+      const arm = [V.indexTip, ...V.armPts.slice().reverse()];          /* fingertip to the entry */
+      V.routes = { 'hand-cord': arm, 'cord-brain': [V.armPts[0], ...up.slice(1), ...brain] };
+      V.routes['hand-brain'] = [...arm, ...V.routes['cord-brain'].slice(1)];
+      ['hand-cord', 'cord-brain', 'hand-brain'].forEach(k => { V.routes[k.split('-').reverse().join('-')] = V.routes[k].slice().reverse(); }); }
+
+    V.cnsBaseY = V.cordEnd - 0.03 - 0.0125;
+    /* the model stands on its plinth: a thin clear rod from the plinth to the backbone's lower end */
     G.position.y = Q852.CNS.BASE - V.cnsBaseY;
+    { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.045, 12), new THREE.MeshPhysicalMaterial({ color: '#cfe6ff', roughness: 0.1, transparent: true, opacity: 0.5 })); rod.position.set(0, V.cnsBaseY + 0.0225, curve(V.cordEnd) - 0.02); G.add(rod); }
     V.cnsY = G.position.y;
     /* a new wall chart for this lab, over the old one: "স্নায়ুতন্ত্র" (heading only) */
     const ch = new THREE.MeshBasicMaterial({ map: txt(512, 360, (g, w, h) => { g.fillStyle = '#fffdf5'; g.fillRect(0, 0, w, h); g.fillStyle = '#7a3f98'; g.fillRect(0, 0, w, 92); g.fillStyle = '#fff'; g.font = '700 60px "Hind Siliguri"'; g.textAlign = 'center'; g.fillText('স্নায়ুতন্ত্র', w / 2, 68);
@@ -164,8 +213,13 @@ buildV3 = function (k) {
       while (z > -48) { const w = 5 + ((i * 37) % 4), hgt = 9 + ((i * 53) % 3) * 3, m = new THREE.MeshStandardMaterial({ map: facade(w, hgt, walls[i % walls.length], 100 + i), roughness: 0.95 });
         const b = box(1.2, hgt, w, mat(walls[i % walls.length]), s * (L.W / 2 + 0.6), hgt / 2, z - w / 2, G);
         plane(w, hgt, m, G, s * (L.W / 2 - 0.004), hgt / 2, z - w / 2, 0, -s * Math.PI / 2); void b;
-        /* a small balcony slab on the first floor */
-        box(0.6, 0.08, w * 0.5, mat('#bdb6a8'), s * (L.W / 2 - 0.3), 3.2, z - w / 2, G);
+        /* a concrete sunshade (সানশেড) just above every window, from the same numbers that paint the windows on the facade:
+           floors 3 m, window top at 0.28 of the floor from its top, window 52 px = 0.81 m wide, n windows evenly along the wall;
+           the facade's left edge runs to +z on the right wall (s = 1) and to −z on the left wall (my note of 2026-12-12) */
+        { const fl = Math.round(hgt / 3), n = Math.max(1, Math.round(w / 2.2)), zc = z - w / 2, shadeM = mat('#bdb6a8', { roughness: 0.9 });
+          for (let f = 0; f < fl; f++) for (let j = 0; j < n; j++) { if (f === fl - 1 && j === 0) continue;
+            const top = hgt - (f * 3 + 3 * 0.28), wz = zc + s * ((j + 0.5) * w / n - w / 2);
+            box(0.42, 0.07, 1.1, shadeM, s * (L.W / 2 - 0.21), top + 0.1, wz, G); } }
         z -= w + 0.02; i++; } zc = z; });
     void zc;
     /* electric wires across the lane */
@@ -314,23 +368,32 @@ function khataDraw852(k, words) {
 frameV3 = function (o) {
   _f852(o);
   const V = V852, q = o.v852 || {};
-  V.cns.visible = !!q.cns; V.chart.visible = !!q.cns || !!q.chart; V.lane.visible = !!q.lane; V.bed.visible = !!q.bed; V.canal.visible = !!q.canal;
+  V.cns.visible = V.studio.visible = !!q.cns; V.chart.visible = !!q.chart; V.keyL.intensity = q.cns ? 1.4 : 0; V.rimL.intensity = q.cns ? 1.0 : 0; V.lane.visible = !!q.lane; V.bed.visible = !!q.bed; V.canal.visible = !!q.canal;
   V.phone.visible = !!q.phone; V.letter.visible = !!q.letter; V.khata.visible = !!q.khata;
   if (typeof V81 !== 'undefined' && V81 && V81.kol) { V81.kol.visible = !q.letter; if (V81.vglass) V81.vglass.visible = !q.letter; }
   /* the old study-table things of chapter 6 (paper, pencil, grains) are put away when this video uses the table */
   if ((q.phone || q.khata) && typeof V81 !== 'undefined' && V81) { V81.dt.children.forEach(c => { if (c.geometry && c.geometry.type === 'PlaneGeometry' && c.material && c.material.map && V81.paperT && Object.values(V81.paperT).includes(c.material.map)) c.visible = false; }); if (V81.pencil) V81.pencil.visible = false; }
   else if (typeof V81 !== 'undefined' && V81 && V81.dt) { V81.dt.children.forEach(c => { if (c.geometry && c.geometry.type === 'PlaneGeometry') c.visible = true; }); if (V81.pencil) V81.pencil.visible = true; }
   /* CNS model */
+  V.pulse.forEach(p => p.g.visible = false);
   if (q.cns) { const s = q.cns, hi = s.hi || {};
-    V.cap.position.set(0, 0.11 * ease(cl(s.cap || 0)), -0.09 * ease(cl(s.cap || 0))); V.cap.rotation.x = -0.5 * ease(cl(s.cap || 0)); V.cap.visible = (s.cap || 0) < 0.999;
+    if (typeof V85 !== 'undefined' && V85) { if (V85.sun) V85.sun.intensity = 0.25; if (V85.hemi) V85.hemi.intensity = 0.35; }
     V.menM.opacity = 0.42 * cl(s.men || 0);
     ['cer', 'mid', 'cbl', 'pons', 'med'].forEach(k => V.parts[k].forEach(m => { const h = cl(hi[k] || 0), c = new THREE.Color(C852[k]);
-      m.color.copy(m.userData.base).lerp(c, 0.75 * h); m.emissive = m.emissive || new THREE.Color(); m.emissive.copy(c).multiplyScalar(0.28 * h);
+      if (k === 'cer') { m.color.copy(m.userData.base); m.emissive.set('#ff5a78').multiplyScalar(0.3 * h); }   /* the cerebrum keeps its real pink: a named part only glows */
+      else { m.color.copy(m.userData.base).lerp(c, 0.18 * h); m.emissive.copy(c).multiplyScalar(0.32 * h); }
+      if (k === 'cer') m.emissive.add(new THREE.Color('#ff5a78').multiplyScalar(0.35 * cl(s.shine || 0)));
       m.opacity = k === 'cer' ? 1 - 0.72 * cl(s.see || 0) : 1; m.depthWrite = m.opacity > 0.99; }));
-    const hc = cl(hi.cord || 0); V.cordM.color.set('#f1e3b8').lerp(new THREE.Color(C852.cord), hc); V.cordM.emissive.set(C852.cord).multiplyScalar(0.35 * hc);
-    const hn = cl(hi.nerve || 0); V.nerveM.emissive.set('#ffd34d').multiplyScalar(0.5 * hn);
-    V.skullLow.visible = V.face.visible = V.rimLow.visible = s.skull !== false; if (s.skull === false) V.cap.visible = false;
-    V.verts.forEach(g => g.visible = s.spine !== false); }
+    const hc = cl(hi.cord || 0); V.cordM.emissiveIntensity = 0.6 + 0.9 * hc;
+    const hn = cl(hi.nerve || 0); V.nerveM.emissiveIntensity = 0.55 + 0.9 * hn;
+    V.verts.forEach(g => g.visible = s.spine !== false);
+    /* pulses: { r: route, k: 0..1 along it, c: colour } */
+    (s.pulse || []).forEach((pu, i) => { const P = V.pulse[i], R = V.routes[pu.r]; if (!P || !R || pu.k <= 0 || pu.k >= 1.001) return; P.g.visible = true;
+      const L = []; let tot = 0; for (let j = 1; j < R.length; j++) { tot += R[j].distanceTo(R[j - 1]); L.push(tot); }
+      const at = k => { const d = cl(k) * tot; let j = 0; while (j < L.length - 1 && L[j] < d) j++; const d0 = j ? L[j - 1] : 0, f = (d - d0) / Math.max(1e-6, L[j] - d0); return R[j].clone().lerp(R[j + 1], cl(f)); };
+      const c = new THREE.Color(pu.c || '#ffffff');
+      P.beads.forEach((b, j) => { b.position.copy(at(pu.k - j * 0.012)); b.material.color.copy(j ? c : new THREE.Color('#ffffff').lerp(c, 0.35)); b.material.opacity = j ? 0.85 * (1 - j / 7) : 1; b.visible = pu.k - j * 0.012 > 0; });
+      P.halo.position.copy(P.beads[0].position); P.halo.material.color.copy(c); P.pl.position.copy(P.beads[0].position); P.pl.color.copy(c); P.pl.intensity = 1.2; }); }
   /* lane: the ball */
   V.ball.visible = !!(q.lane && q.lane.ball !== undefined);
   if (V.ball.visible) { const p = BALL852.at(q.lane.ball); V.ball.position.set(...p); V.ball.rotation.set(q.lane.ball * 30, q.lane.ball * 12, 0); }

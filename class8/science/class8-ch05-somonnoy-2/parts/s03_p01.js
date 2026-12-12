@@ -12,7 +12,7 @@ part('s03_p01', { scene: 3, label: '৩ক', first: true, title: "মস্ত�
   if (zk < 1) {
     const a = CV852.bench(), b = CV71.lOrbit(0.35, 0.6, 0.45), c = CV71.lEye(0.16);
     const cam = zk < 0.5 ? W3.mix(a, b, ease(zk * 2)) : W3.mix(b, c, ease(zk * 2 - 1));
-    W3.frame({ cam, sun: [-6, 20, 14], v71: { lab: {} }, v852: { cns: { cap: 0 } } });
+    W3.frame({ cam, sun: [-6, 20, 14], v71: { lab: {} } });
     if (t < S.A(1)) u += card(`<div style="font-size:62px">মস্তিষ্ক কী দিয়ে তৈরি?</div>`, S.P(0, 0, 0.12), 1, 200, 1100, 62);
     return { gl: true, svg: s, ui: u };
   }

@@ -40,6 +40,8 @@ These caught problems before and must be done every time:
 - [ ] Each quantity of a list (the seven fundamental quantities) has its own colour, the same in every list.
 - [ ] When two counts are compared (protons and electrons), every particle counted is on screen and can be counted; every atom of a molecule picture carries its symbol.
 - [ ] The hook has one example and one main question.
+- [ ] Every thing placed in or on another (a straw in a glass, a sunshade over a window) is positioned from the other's measurements and checked in a close side frame.
+- [ ] Dimmed text still reads (at least 85 %).
 
 ## What to deliver
 

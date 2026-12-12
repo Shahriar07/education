@@ -12,7 +12,7 @@ part('s06_p02', { scene: 6, label: '৬খ', title: "কেস ২ ও ৩: ম�
   const cam = W3.mix(CV852.head(0, -0.02, 0.36), CV852.head(0.2, -0.07, 0.3), o);
   const st = t < S.A(1) ? 0 : t < S.A(2) ? 1 : t < S.A(3) ? 2 : 3, sub = t >= S.A(2) && t < S.A(3) ? (S.P(2, 0, 1) < 0.45 ? 'cbl' : 'pons') : null;
   const hi = st === 0 ? { mid: 1 } : st === 1 ? { cbl: 1, pons: 1, med: 1 } : st === 2 ? { [sub]: 1 } : { med: 1 };
-  const P = W3.frame({ cam, sun: [-6, 20, 14], v71: { lab: {} }, v852: { cns: { cap: 1, see: 0.7, hi, skull: false } } });
+  const P = W3.frame({ cam, sun: [-6, 20, 14], v852: { cns: { see: 0.7, hi } } });
   const pt = { mid: BW(0, 0.012, -0.006), cbl: BW(0, 0.006, -0.06), pons: BW(0, -0.011, 0.01), med: BW(0, -0.045, -0.016) };
   const lab1 = (k, w, kk, dx, dy, a) => { const [x, y] = P(...pt[k]); const l = ptLab(x, y, x + dx, y + dy, w, kk, a, 46); s += l.s; u += l.u; };
   if (st === 0) { lab1('mid', 'মধ্যমস্তিষ্ক', 'mid', -420, -200, S.P(0, 0.1, 0.25)); ['দৃষ্টি', 'শ্রবণ'].forEach((w, i) => { u += labK(1400 + i * 260, 300, w, 'r', S.P(0, 0.5 + i * 0.1, 0.6 + i * 0.1), 48); }); }

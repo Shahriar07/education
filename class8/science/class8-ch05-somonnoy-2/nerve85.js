@@ -54,7 +54,7 @@ function defBox(y, head, pieces, o = 1, w = 1560, size = 50) {
   const st = SETK ? 'background:#1b2b5c;border:4px solid #33488c;color:#fff' : 'background:#fff;border:4px solid #e6dcc6;color:#0f1b3d;box-shadow:0 10px 26px rgba(15,27,61,.1)';
   return `<div class="abs" style="left:${(1920 - w) / 2}px;top:${y}px;width:${w}px;box-sizing:border-box;${st};border-radius:34px;padding:26px 40px 20px;opacity:${cl(o).toFixed(2)}">` +
     (head ? `<div style="font-weight:700;font-size:${size}px;color:${SETK ? Y : '#145C54'};margin-bottom:10px">${head}</div>` : '') +
-    `<div style="font-weight:600;font-size:${size - 4}px;line-height:1.5">` + pieces.map(([h, k, p, b = 1]) => `<span style="opacity:${(cl(p) * b).toFixed(2)};${k ? `color:${NT(k)};font-weight:700` : ''}">${h}</span>`).join(' ') + `</div></div>`;
+    `<div style="font-weight:700;font-size:${size - 4}px;line-height:1.5">` + pieces.map(([h, k, p, b = 1]) => `<span style="opacity:${(cl(p) * b).toFixed(2)};${k ? `color:${NT(k)};font-weight:700` : ''}">${h}</span>`).join(' ') + `</div></div>`;
 }
 /* a dot (a message) running along a polyline, k = 0..1 */
 function runDot(pts, k, c, o = 1, r = 15) {

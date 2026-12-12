@@ -56,6 +56,7 @@ In both sets: the caption bar stays dark; a quantity keeps its colour family (gr
 
 | What was wrong | Rule for every video |
 |---|---|
+| (Class 8 chapter 5 video 2, ২গ) The finished parts of a definition were dimmed to 55 % in light blue on navy, and the banner touched the box; it could not be read (2026-12-12: "font ta valo vabe dekha jacche na"). | A finished piece of text is dimmed to no less than 85 % and stays bold; a box sits clear of the banner above it. |
 | (Class 8 chapter 6 video 2, ৯ক, ৯খ, ৯গ) The "ভেবে বলো" banner sat on the first question row and touched the chip; the last row touched the label under it; the next-video card lay over the dimmed ladder (2026-12-11). | A banner, the chip, list rows and a new card never touch: space them from their real heights, and remove what a new card would cover. |
 | (Class 8 chapter 6 video 1, ৩ক, ৬ক) The প্রোটন and ইলেকট্রন boxes under each atom were placed 300 px apart though each was about 300 to 360 px wide, so they ran over each other; in ৬ক the case card also covered them (2026-12-08). | Space boxes from their real width and height; look at the frame where all of them show. |
 | (Class 7 chapter 1 video 1, ৩খ, ৩গ) In the three-kingdom chart the third card was taller (its example took two lines), and in ৩গ a second frame round the first card gave it a double border (2026-12-05). | Cards in one row have one height; a card is picked out by brightness, never by an extra frame. |

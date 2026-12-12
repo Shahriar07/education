@@ -1,27 +1,16 @@
-/* ২ঘ: the three divisions as three cards of one size; then the central one on the lab bench: the brain model in the skull and the
-   spinal cord in the backbone (চিত্র ৫.৫ by its parts, rule 04). The camera goes round the model. */
-part('s02_p04', { scene: 2, label: '২ঘ', last: true, title: "স্নায়ুতন্ত্রের তিন ভাগ",
-  screen: "তিনটি একই মাপের কার্ড: ১ কেন্দ্রীয়, ২ প্রান্তীয়, ৩ স্বয়ংক্রিয় স্নায়ুতন্ত্র। তারপর ল্যাবের বেঞ্চে মডেল: করোটি (খুলির উপরের হাড় খোলা যায়) আর মেরুদণ্ডের হাড়ের সারি, ভেতরে মেরুরজ্জু, দুই পাশে স্নায়ু। ক্যামেরা মডেলের চারপাশে ঘোরে। লেবেল: মস্তিষ্ক (করোটির ভেতরে), মেরুরজ্জু (মেরুদণ্ডের ভেতরে)।" }, [
-  { c: "স্নায়ুতন্ত্রের তিনটি ভাগ: কেন্দ্রীয়, প্রান্তীয় আর স্বয়ংক্রিয় স্নায়ুতন্ত্র।" },
-  { c: "কেন্দ্রীয় স্নায়ুতন্ত্র হলো মস্তিষ্ক আর মেরুরজ্জু।" },
-  { c: "এই মডেলে দেখো, মস্তিষ্ক থাকে মাথার খুলি বা করোটির ভেতরে।" },
-  { c: "আর মেরুরজ্জু থাকে মেরুদণ্ডের ভেতরে, পিঠ বরাবর।" }
+/* ২ঘ: the book's definition, in its own words, built in three pieces as they are spoken; the piece being spoken bright, the finished ones
+   dimmed (pattern 6). Under it the three jobs as three chips in their colours. */
+part('s02_p04', { scene: 2, label: '২ঘ', title: "স্নায়ুতন্ত্রের সংজ্ঞা",
+  screen: "নেভি প্যানেলে বইয়ের সংজ্ঞা তিন টুকরোয় গড়ে ওঠে: 'প্রাণিদেহের যে তন্ত্র দেহের বিভিন্ন অঙ্গের সংযোগ রক্ষা করে (নীল), বিভিন্ন জৈবিক কার্যাবলির সমন্বয় সাধন করে (হলুদ) এবং উদ্দীপনায় সাড়া দিয়ে উপযুক্ত প্রতিবেদন সৃষ্টি করার মাধ্যমে পরিবেশের সাথে সম্পর্ক রক্ষা করে (গোলাপি), তাকে স্নায়ুতন্ত্র বলে।' নিচে তিনটি চিপ: সংযোগ রক্ষা, সমন্বয় সাধন, উদ্দীপনায় সাড়া।" }, [
+  { c: "স্নায়ুতন্ত্র দেহের বিভিন্ন অঙ্গের সংযোগ রক্ষা করে।" },
+  { c: "বিভিন্ন জৈবিক কাজের সমন্বয় সাধন করে।" },
+  { c: "আর উদ্দীপনায় সাড়া দিয়ে পরিবেশের সাথে সম্পর্ক রক্ষা করে।" }
 ], function (t, S) {
-  let s = '', u = '';
-  if (t < S.A(1)) { s += bg2();
-    u += banner2('স্নায়ুতন্ত্রের তিন ভাগ', S.P(0, 0, 0.15), 1, 150, '✦');
-    u += `<div class="abs cards" style="top:380px">` + ['কেন্দ্রীয়', 'প্রান্তীয়', 'স্বয়ংক্রিয়'].map((w, i) => { const p = S.P(0, 0.12 + i * 0.18, 0.3 + i * 0.18); return `<div class="card" style="height:300px;width:520px;opacity:${cl(p * 3).toFixed(2)};transform:scale(${back(p).toFixed(3)})"><div class="num">${BN(i + 1)}</div><div style="text-align:center;font-size:56px;line-height:1.3"><span style="color:${i ? '#fff' : Y}">${w}</span><br>স্নায়ুতন্ত্র</div></div>`; }).join('') + `</div>`;
-    return { svg: s, ui: u }; }
-  /* the model: orbit from the front-left to the side, then down the backbone */
-  const a = t < S.A(3) ? -0.5 + 0.5 * ease(S.P(1, 0, 1) * 0.4 + S.P(2, 0, 1) * 0.6) : 0;
-  const X = Q852.CNS.X, Z = Q852.CNS.Z, YM = CNSY852;
-  const d = 0.95, look = t < S.A(3) ? [X, YM - 0.12 + 0.12 * S.P(2, 0, 0.5), Z] : [X, YM - 0.12 - 0.2 * ease(S.P(3, 0, 0.6)), Z];
-  const cam = { pos: [X + d * Math.sin(a) - 0.02, look[1] + 0.12, Z + d * Math.cos(a)], look, fov: 40, near: 0.02 };
-  const cap = t >= S.A(2) ? ease(S.P(2, 0.2, 0.6)) : 0;
-  const P = W3.frame({ cam, sun: [-6, 20, 14], v71: { lab: {} }, v852: { cns: { cap, men: 0, hi: { cord: t >= S.A(3) ? S.P(3, 0.2, 0.4) : 0, cer: t >= S.A(2) && t < S.A(3) ? S.P(2, 0.5, 0.7) : 0 } } } });
-  u += whoTag('কেন্দ্রীয় স্নায়ুতন্ত্র: মডেল', 1, 1);
-  const [bx, by] = P(X, YM + 0.05, Z), [cx, cy] = P(X, YM - 0.4, Z - 0.03);
-  if (t >= S.A(2)) { const l = ptLab(bx, by, bx - 420, by - 120, 'মস্তিষ্ক (করোটির ভেতরে)', 'cer', S.P(2, 0.65, 0.78), 44); s += l.s; u += l.u; }
-  if (t >= S.A(3)) { const l = ptLab(cx, cy, cx + 360, cy - 40, 'মেরুরজ্জু', 'cord', S.P(3, 0.4, 0.55), 44); s += l.s; u += l.u; }
-  return { gl: true, svg: s, ui: u };
+  let s = bg2(), u = banner2('সংজ্ঞা', S.P(0, 0, 0.2), 1, 135, '✎');
+  const cur = t < S.A(1) ? 0 : t < S.A(2) ? 1 : 2, dm = i => (i === cur ? 1 : 0.85);
+  u += defBox(330, '', [['প্রাণিদেহের যে তন্ত্র', '', S.P(0, 0, 0.2), dm(0)], ['দেহের বিভিন্ন অঙ্গের সংযোগ রক্ষা করে,', 'sens', S.P(0, 0.15, 0.35), dm(0)],
+    ['বিভিন্ন জৈবিক কার্যাবলির সমন্বয় সাধন করে', 'syn', t >= S.A(1) ? S.P(1, 0, 0.2) : 0, dm(1)], ['এবং উদ্দীপনায় সাড়া দিয়ে উপযুক্ত প্রতিবেদন সৃষ্টি করার মাধ্যমে পরিবেশের সাথে সম্পর্ক রক্ষা করে,', 'mot', t >= S.A(2) ? S.P(2, 0, 0.2) : 0, dm(2)],
+    ['তাকে <b>স্নায়ুতন্ত্র</b> বলে।', '', t >= S.A(2) ? S.P(2, 0.5, 0.65) : 0, 1]], 1, 1600, 54);
+  [['সংযোগ রক্ষা', 'b', 0], ['সমন্বয় সাধন', 'y', 1], ['উদ্দীপনায় সাড়া', 'p', 2]].forEach(([w, k, i]) => { if (t < S.A(i)) return; u += labK(480 + i * 480, 870, w, k, S.P(i, 0.4, 0.55) * (i === cur ? 1 : 0.6), 52); });
+  return { svg: s, ui: u };
 });
